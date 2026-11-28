@@ -5,6 +5,7 @@ A small static site for my Pokémon TCG decks:
 - **Meta** (`index.html`): the top 10 decks of the current Standard format (ranks 11 to 20 fold out below them), a countdown to the next set change, the latest major event, and a "who beats who" chart (grid or list) from Limitless and Trainer Hill.
 - **Guides** (`guides.html`, `guide.html?id=…`): one long page per top-20 deck, in numbered chapters. First how to play it: the reference list, every card's job, the first turns, the middle game, closing, key decisions, three turn-by-turn playthroughs and a matchup cheat sheet. Then its streamed matches from Limitless, with links that open at the match. Then how every top-10 deck beats it: real win rates, a plan per matchup, streamed games for that pair, and a quick simulation.
 - **My decks** (`decks.html`): decks I've built or made up, with simplified lists.
+- **Points** (`points.html`): my Championship Points for the season, each Best Finish Limit as slots (League Challenges 4, League Cups 4, Regionals/Specials/Internationals 5 shared), Ace Trainer progress, and what my next finish would add.
 - **Deck page** (`deck.html?id=…`): setup odds, and every matchup against the top 10 with dropdowns for setup, turn plan, why simulated games were won or lost, and gameplay suggestions.
 
 No build step and no dependencies: plain HTML, CSS and JavaScript modules reading JSON from `data/`.
@@ -48,7 +49,9 @@ Add placings to the deck's `results` list. They show as medals under the deck na
 ]
 ```
 
-`date`, `players` and `note` are optional; when any finish has one, the deck page lists every finish under the medals.
+`event` must be a CP event: League Challenge, League Cup, Regional, Special or International (the names `data/championship.json` knows). `date`, `players` and `note` are optional; when any finish has one, the deck page lists every finish under the medals. `players` lets the Points page check the kicker (for example, 2nd at a League Challenge only pays with 4+ players).
+
+The Points page adds up every deck's `results`. A finish with a deck that isn't on the site goes in the `extra` list in `data/championship.json`. When a new season starts, update the CP tables, BFLs and `season`/`start` there.
 
 ### Log real games
 

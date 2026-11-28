@@ -449,3 +449,30 @@ table.heat.focused thead th.hl { color: var(--ink); font-weight: 800; }
 .trophy .event { color: var(--ink-soft); }
 .trophy .event::before { content: '· '; }
 .results-list { margin: 8px 0 0; padding-left: 20px; }
+
+/* Points page */
+.meter { height: 12px; background: var(--even); border-radius: 999px; overflow: hidden; }
+.meter > span { display: block; height: 100%; background: var(--frame); border-radius: 999px; }
+.bfl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.bfl-card { background: var(--surface); border: 6px solid var(--frame); border-radius: var(--radius-card); padding: 14px 16px; }
+.bfl-top .small { white-space: nowrap; }
+.bfl-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.bfl-top h3 { font-size: 1.05rem; margin: 0; }
+.bfl-sum { margin: 4px 0 10px; font-size: 1.4rem; font-weight: 800; font-stretch: 112%; }
+.slots { display: flex; flex-wrap: wrap; gap: 6px; }
+.slot { width: 52px; height: 52px; border-radius: var(--radius-small); border: 2px dashed var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--muted); line-height: 1.1; }
+.slot.filled { border-style: solid; color: var(--ink); background: var(--even); }
+.slot.filled.p1 { background: #fff4cc; border-color: var(--frame); }
+.slot.filled.p2 { background: #eef1f5; border-color: #b9c2cf; }
+.slot.filled.p3 { background: #f7e6d8; border-color: #d39a6a; }
+.slot b { font-size: 1.05rem; }
+.slot small { font-size: 0.7rem; }
+table.finishes td small { color: var(--muted); }
+@media (max-width: 480px) {
+  .site-head .wrap { gap: 8px; padding: 0 12px; }
+  .wordmark { font-size: 0.95rem; white-space: nowrap; }
+  .nav { gap: 0; }
+  .nav a { padding: 6px 7px; font-size: 0.82rem; }
+}
+table.finishes td, table.finishes th { text-align: left; vertical-align: top; }
+table.finishes td:last-child, table.finishes th:last-child { text-align: right; }

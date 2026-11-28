@@ -1,6 +1,7 @@
 // Sanity checks for the data files. Usage: node tools/check.mjs
 import { readFileSync, readdirSync } from 'node:fs';
 import { parseList, countCards } from '../assets/js/decklist.js';
+import { tierFor } from '../assets/js/cp.js';
 import { splitChapters } from '../assets/js/markdown.js';
 import { formatState } from '../assets/js/common.js';
 
@@ -21,6 +22,9 @@ for (const [id, a] of Object.entries(A)) {
   if (!mdl?.attackers?.length) problems.push(`archetype ${id}: no attackers`);
   if (!mdl?.speed?.first || !mdl?.speed?.second) problems.push(`archetype ${id}: no speed curve`);
 }
+const CP = read('data/championship.json');
+for (const t of CP.tiers) if (!CP.groups.some((g) => g.id === t.group)) problems.push(`data/championship.json: tier ${t.id} has unknown group ${t.group}`);
+for (const [i, r] of (CP.extra || []).entries()) if (!tierFor(r.event, CP)) problems.push(`data/championship.json: extra[${i}] event "${r.event}" isn't a CP event`);
 const index = read('data/decks/index.json');
 const files = readdirSync(new URL('data/decks/', root)).filter((f) => f.endsWith('.json') && f !== 'index.json');
 for (const f of files) {
@@ -37,6 +41,7 @@ for (const f of files) {
   for (const [i, r] of (d.results || []).entries()) {
     if (!Number.isInteger(r.place) || r.place < 1) problems.push(`${where}: results[${i}] needs a whole-number place`);
     if (r.date && !/^\d{4}-\d{2}-\d{2}$/.test(r.date)) problems.push(`${where}: results[${i}] date should be YYYY-MM-DD`);
+    if (!tierFor(r.event, CP)) problems.push(`${where}: results[${i}] event "${r.event}" isn't a CP event in data/championship.json (use League Challenge, League Cup, Regional, Special or International)`);
   }
 }
 for (const id of index) if (!files.includes(`${id}.json`)) problems.push(`data/decks/index.json lists "${id}" but the file is missing`);
