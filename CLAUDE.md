@@ -17,7 +17,8 @@ Use both Limitless and Trainer Hill for meta data.
 2. Look up card text for every Pokémon and fill `pokemon` (hp, ex, evolvesFrom), `lines`, and `model` (attackers with HP, prizes, type, Weakness, Energy attached, damage; easy gust targets on the bench; `setupFragility` for evolution decks). Copy the shape of `data/decks/example-hammerpult.json`.
 3. Set `archetypeRef` to the closest meta deck id if there is one.
 4. Run `node tools/sim-cli.mjs <id>` and use its output plus the archetype profiles to write `gameplan` and `matchups` (setup, turns, tips) for each top-10 deck. Keep claims to card text and real data; say "estimate" where it is one.
-5. Run `node tools/check.mjs` (must pass), then commit. Ask Ian whether to push to `main` or open a PR if he hasn't said.
+5. Tournament finishes go in `results` (`{ place, event, date?, players?, note? }`); game-by-game scores go in `record`.
+6. Run `node tools/check.mjs` (must pass), then commit. Ask Ian whether to push to `main` or open a PR if he hasn't said.
 
 Don't add Ian's decks from the claude.ai project docs unless he asks.
 

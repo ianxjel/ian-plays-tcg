@@ -38,6 +38,18 @@ By hand:
    - `gameplan` and `matchups`: the written setup, turn plan and tips. Matchup keys are meta deck ids from `data/archetypes.json`.
 3. Check it: `node tools/check.mjs` and `node tools/sim-cli.mjs my-deck-id`.
 
+### Log tournament finishes
+
+Add placings to the deck's `results` list. They show as medals under the deck name and on the My decks card:
+
+```json
+"results": [
+  { "place": 1, "event": "Challenge", "date": "2026-11-21", "players": 24 }
+]
+```
+
+`date`, `players` and `note` are optional; when any finish has one, the deck page lists every finish under the medals.
+
 ### Log real games
 
 Add results to the deck's `record` list and the deck page shows them in the "Your games" column:

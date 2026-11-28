@@ -1,4 +1,4 @@
-import { loadJSON, h, pct, fmtDate, winRate, heatColor, markNav, showError, prizeMap } from './common.js';
+import { loadJSON, h, pct, fmtDate, winRate, heatColor, markNav, showError, prizeMap, trophies, ordinal } from './common.js';
 import { parseList, simplify, countCards, goldfish } from './decklist.js';
 import { simulateMatchup, hashSeed, FACTOR_TEXT, FACTOR_ADVICE } from './sim.js';
 
@@ -53,6 +53,7 @@ function hero(fmt, simple, counts) {
     'div',
     h('p', { style: { margin: '0 0 8px' } }, h('span.status' + (D.status === 'ready' ? '.ready' : D.status === 'retired' ? '.retired' : ''), D.status || 'testing'), ' ', h('span.small', `${fmt.name}, added ${fmtDate(D.created)}`)),
     h('h1', D.name),
+    resultsBlock(),
     h('p.lede', { style: { marginTop: '12px' } }, D.summary),
     gp.setup || gp.turns || gp.tips
       ? h(
@@ -90,6 +91,29 @@ function hero(fmt, simple, counts) {
   if (counts.total !== 60) card.prepend(h('p.note', `This list has ${counts.total} cards, not 60.`));
   left.append(setupSection());
   return h('section.deck-hero', left, card);
+}
+
+function resultsBlock() {
+  const res = D.results || [];
+  if (!res.length) return null;
+  const detailed = res.some((r) => r.date || r.players || r.note);
+  return h(
+    'div',
+    trophies(res),
+    detailed
+      ? h(
+          'details',
+          { style: { marginTop: '8px' } },
+          h('summary.small', `All ${res.length} finishes`),
+          h(
+            'ul.results-list',
+            [...res]
+              .sort((a, b) => (b.date || '').localeCompare(a.date || '') || a.place - b.place)
+              .map((r) => h('li', h('b', ordinal(r.place)), r.event ? ` at a ${r.event}` : '', r.players ? ` (${r.players} players)` : '', r.date ? `, ${fmtDate(r.date)}` : '', r.note ? `. ${r.note}` : ''))
+          )
+        )
+      : null
+  );
 }
 
 function setupSection() {
