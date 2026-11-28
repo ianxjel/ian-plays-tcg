@@ -17,10 +17,18 @@ Use both Limitless and Trainer Hill for meta data.
 2. Look up card text for every Pokémon and fill `pokemon` (hp, ex, evolvesFrom), `lines`, and `model` (attackers with HP, prizes, type, Weakness, Energy attached, damage; easy gust targets on the bench; `setupFragility` for evolution decks). Copy the shape of `data/decks/example-hammerpult.json`.
 3. Set `archetypeRef` to the closest meta deck id if there is one.
 4. Run `node tools/sim-cli.mjs <id>` and use its output plus the archetype profiles to write `gameplan` and `matchups` (setup, turns, tips) for each top-10 deck. Keep claims to card text and real data; say "estimate" where it is one.
-5. Tournament finishes go in `results` (`{ place, event, date?, players?, note? }`); game-by-game scores go in `record`.
+5. Tournament finishes go in `results` (`{ place, event, date?, players?, note? }`, `event` one of the names in `data/championship.json`); game-by-game scores go in `record`. The Points page (`points.html`) counts CP and BFL from these.
 6. Run `node tools/check.mjs` (must pass), then commit. Ask Ian whether to push to `main` or open a PR if he hasn't said.
 
 Don't add Ian's decks from the claude.ai project docs unless he asks.
+
+## Merging
+
+Ian always allows merging: open a PR and merge it yourself once `node tools/check.mjs` passes.
+
+## Championship Points
+
+`data/championship.json` holds the season's CP tables (placements, CP, kickers), Best Finish Limits per group, the Ace Trainer target and the Worlds invite note, with sources. Logic is in `assets/js/cp.js`. Check the tables against pokemon.com at the start of each season.
 
 ## Refreshing the meta
 
