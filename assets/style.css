@@ -435,3 +435,17 @@ table.heat.focused thead th.hl { color: var(--ink); font-weight: 800; }
   .sm-ev, .sm-watch { grid-column: 2; }
   .sm-watch { justify-self: start; text-align: left; }
 }
+
+/* Tournament finishes on deck pages and deck cards */
+.trophies { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.trophies.small { gap: 6px; margin: 0; }
+.trophy { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font-size: 0.95rem; background: var(--even); color: var(--ink); border: 2px solid transparent; }
+.trophies.small .trophy { padding: 2px 9px; font-size: 0.8rem; gap: 4px; }
+.trophy.p1 { background: #fff4cc; border-color: var(--frame); }
+.trophy.p2 { background: #eef1f5; border-color: #b9c2cf; }
+.trophy.p3 { background: #f7e6d8; border-color: #d39a6a; }
+.trophy .medal { font-size: 1.05em; line-height: 1; }
+.trophy .times { font-weight: 700; color: var(--ink-soft); }
+.trophy .event { color: var(--ink-soft); }
+.trophy .event::before { content: '· '; }
+.results-list { margin: 8px 0 0; padding-left: 20px; }

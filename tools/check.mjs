@@ -34,6 +34,10 @@ for (const f of files) {
   if (d.archetypeRef && !A[d.archetypeRef]) problems.push(`${where}: unknown archetypeRef "${d.archetypeRef}"`);
   if (JSON.stringify(d).includes('TODO')) problems.push(`${where}: still has TODOs`);
   for (const k of Object.keys(d.matchups || {})) if (!A[k]) problems.push(`${where}: matchup for unknown archetype "${k}"`);
+  for (const [i, r] of (d.results || []).entries()) {
+    if (!Number.isInteger(r.place) || r.place < 1) problems.push(`${where}: results[${i}] needs a whole-number place`);
+    if (r.date && !/^\d{4}-\d{2}-\d{2}$/.test(r.date)) problems.push(`${where}: results[${i}] date should be YYYY-MM-DD`);
+  }
 }
 for (const id of index) if (!files.includes(`${id}.json`)) problems.push(`data/decks/index.json lists "${id}" but the file is missing`);
 

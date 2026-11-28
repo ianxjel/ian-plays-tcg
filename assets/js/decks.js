@@ -1,4 +1,4 @@
-import { loadJSON, h, fmtDate, markNav, showError } from './common.js';
+import { loadJSON, h, fmtDate, markNav, showError, trophies } from './common.js';
 import { parseList, simplify, countCards } from './decklist.js';
 
 markNav();
@@ -38,6 +38,7 @@ async function main() {
           { href: `deck.html?id=${encodeURIComponent(d.id)}` },
           h('div', h('span.status' + (d.status === 'ready' ? '.ready' : d.status === 'retired' ? '.retired' : ''), d.status || 'testing')),
           h('h3', d.name),
+          trophies(d.results, { small: true }),
           h('p.small', `${fmtName(d.format)}, added ${fmtDate(d.created)}`),
           h('p', { style: { margin: 0 } }, d.summary),
           main && h('p.small', { style: { margin: 0 } }, `${main.counts} ${main.label}. ${n.pokemon} Pokémon, ${n.trainer} Trainers, ${n.energy} Energy.`)

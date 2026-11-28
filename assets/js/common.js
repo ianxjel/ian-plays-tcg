@@ -137,3 +137,35 @@ export function verdict(wr) {
   if (p <= 45) return { key: 'unfav', label: 'unfavored', mark: '▼' };
   return { key: 'even', label: 'even', mark: '' };
 }
+
+// Tournament finishes. results: [{ place: 1, event: "Challenge", date?, players?, note? }]
+export function ordinal(n) {
+  const v = n % 100;
+  if (v >= 11 && v <= 13) return `${n}th`;
+  return `${n}${{ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th'}`;
+}
+
+const MEDAL = { 1: '🥇', 2: '🥈', 3: '🥉' };
+
+// Groups finishes by place and event: "🥇 1st ×2 · Challenge".
+export function trophies(results, { small = false } = {}) {
+  if (!results || !results.length) return null;
+  const groups = new Map();
+  for (const r of [...results].sort((a, b) => a.place - b.place)) {
+    const key = `${r.place}|${r.event || ''}`;
+    groups.set(key, { place: r.place, event: r.event, n: (groups.get(key)?.n || 0) + 1 });
+  }
+  return h(
+    `div.trophies${small ? '.small' : ''}`,
+    [...groups.values()].map((g) =>
+      h(
+        `span.trophy.p${Math.min(g.place, 4)}`,
+        { title: `${ordinal(g.place)} place${g.event ? ` at a ${g.event}` : ''}${g.n > 1 ? `, ${g.n} times` : ''}` },
+        MEDAL[g.place] ? h('span.medal', { 'aria-hidden': 'true' }, MEDAL[g.place]) : null,
+        h('b', ordinal(g.place)),
+        g.n > 1 ? h('span.times', `×${g.n}`) : null,
+        g.event ? h('span.event', g.event) : null
+      )
+    )
+  );
+}
