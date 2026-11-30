@@ -273,13 +273,5 @@
       ]
     }
   ],
-  "extra": [
-    {
-      "place": 1,
-      "event": "League Challenge",
-      "date": "2026-11-29",
-      "deckName": "Ogerpon Meganium Hydrapple",
-      "guide": "ogerpon-meganium-hydrapple"
-    }
-  ]
+  "extra": []
 }

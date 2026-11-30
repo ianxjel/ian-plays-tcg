@@ -104,7 +104,7 @@ function resultsBlock() {
       ? h(
           'details',
           { style: { marginTop: '8px' } },
-          h('summary.small', `All ${res.length} finishes`),
+          h('summary.small', res.length === 1 ? 'Details' : `All ${res.length} finishes`),
           h(
             'ul.results-list',
             [...res]
