@@ -81,7 +81,7 @@ function finishesSection(T) {
               h(
                 'tr',
                 h('td', MEDAL[s.place] ? `${MEDAL[s.place]} ` : '', h('b', ordinal(s.place)), ` ${s.tier.name}`, s.date ? h('small', ` · ${fmtDate(s.date)}`) : '', s.players ? h('small', ` · ${s.players} players`) : ''),
-                h('td', s.deck ? h('a', { href: `deck.html?id=${encodeURIComponent(s.deck)}` }, s.deckName) : s.deckName || '—'),
+                h('td', s.deck ? h('a', { href: `deck.html?id=${encodeURIComponent(s.deck)}` }, s.deckName) : s.guide ? h('a', { href: `guide.html?id=${encodeURIComponent(s.guide)}` }, s.deckName) : s.deckName || '—'),
                 h('td', counted.has(s) ? h('b', s.cp) : h('span.small', `${s.cp} (not counting)`))
               )
             )

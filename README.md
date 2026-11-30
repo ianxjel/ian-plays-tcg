@@ -51,7 +51,7 @@ Add placings to the deck's `results` list. They show as medals under the deck na
 
 `event` must be a CP event: League Challenge, League Cup, Regional, Special or International (the names `data/championship.json` knows). `date`, `players` and `note` are optional; when any finish has one, the deck page lists every finish under the medals. `players` lets the Points page check the kicker (for example, 2nd at a League Challenge only pays with 4+ players).
 
-The Points page adds up every deck's `results`. A finish with a deck that isn't on the site goes in the `extra` list in `data/championship.json`. When a new season starts, update the CP tables, BFLs and `season`/`start` there.
+The Points page adds up every deck's `results`. A finish with a deck that isn't on the site goes in the `extra` list in `data/championship.json` (`deckName`, plus `guide` with an archetype id to link its guide). When a new season starts, update the CP tables, BFLs and `season`/`start` there.
 
 ### Log real games
 
