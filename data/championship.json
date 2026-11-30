@@ -2,7 +2,7 @@
   "season": "2027",
   "seasonName": "2027 Championship Series",
   "start": "2026-09-18",
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "division": "Masters",
   "zone": "USA & Canada",
   "aceTrainer": 200,
@@ -11,83 +11,275 @@
     "note": "No fixed CP number for a Worlds invite this season: USA & Canada Masters get 140 invites, handed out from the top of the CP leaderboard. Winning a Regional or Special, or a top 4 at an International, is a direct invite."
   },
   "sources": [
-    { "label": "2027 TCG CP tables and invites (Gamertag Mythras)", "url": "https://gamertagmythras.com/blog/pokemon-tcg/pokemon-tcg-championship-points-explained" },
-    { "label": "2027 Regional CP table (Victory Road)", "url": "https://victoryroad.pro/2027-atlanta/" },
-    { "label": "Official CP page (Pokémon)", "url": "https://www.pokemon.com/us/play-pokemon/pokemon-events/pokemon-tournaments/earn-championship-points-tcg" }
+    {
+      "label": "2027 TCG CP tables and invites (Gamertag Mythras)",
+      "url": "https://gamertagmythras.com/blog/pokemon-tcg/pokemon-tcg-championship-points-explained"
+    },
+    {
+      "label": "2027 Regional CP table (Victory Road)",
+      "url": "https://victoryroad.pro/2027-atlanta/"
+    },
+    {
+      "label": "Official CP page (Pokémon)",
+      "url": "https://www.pokemon.com/us/play-pokemon/pokemon-events/pokemon-tournaments/earn-championship-points-tcg"
+    }
   ],
   "groups": [
-    { "id": "league-challenge", "name": "League Challenges", "bfl": 4 },
-    { "id": "league-cup", "name": "League Cups", "bfl": 4 },
-    { "id": "major", "name": "Regionals, Specials and Internationals", "bfl": 5 }
+    {
+      "id": "league-challenge",
+      "name": "League Challenges",
+      "bfl": 4
+    },
+    {
+      "id": "league-cup",
+      "name": "League Cups",
+      "bfl": 4
+    },
+    {
+      "id": "major",
+      "name": "Regionals, Specials and Internationals",
+      "bfl": 5
+    }
   ],
   "tiers": [
     {
       "id": "league-challenge",
       "name": "League Challenge",
       "group": "league-challenge",
-      "aliases": ["League Challenge", "Challenge", "Pokémon Challenge"],
+      "aliases": [
+        "League Challenge",
+        "Challenge",
+        "Pokémon Challenge"
+      ],
       "rows": [
-        { "to": 1, "cp": 15, "kicker": 0 },
-        { "to": 2, "cp": 12, "kicker": 4 },
-        { "to": 4, "cp": 10, "kicker": 8 },
-        { "to": 8, "cp": 8, "kicker": 14 },
-        { "to": 16, "cp": 6, "kicker": 25 },
-        { "to": 32, "cp": 4, "kicker": 48 }
+        {
+          "to": 1,
+          "cp": 15,
+          "kicker": 0
+        },
+        {
+          "to": 2,
+          "cp": 12,
+          "kicker": 4
+        },
+        {
+          "to": 4,
+          "cp": 10,
+          "kicker": 8
+        },
+        {
+          "to": 8,
+          "cp": 8,
+          "kicker": 14
+        },
+        {
+          "to": 16,
+          "cp": 6,
+          "kicker": 25
+        },
+        {
+          "to": 32,
+          "cp": 4,
+          "kicker": 48
+        }
       ]
     },
     {
       "id": "league-cup",
       "name": "League Cup",
       "group": "league-cup",
-      "aliases": ["League Cup", "Cup", "Pokémon Cup"],
+      "aliases": [
+        "League Cup",
+        "Cup",
+        "Pokémon Cup"
+      ],
       "rows": [
-        { "to": 1, "cp": 50, "kicker": 0 },
-        { "to": 2, "cp": 40, "kicker": 4 },
-        { "to": 4, "cp": 32, "kicker": 8 },
-        { "to": 8, "cp": 25, "kicker": 17 },
-        { "to": 16, "cp": 20, "kicker": 48 },
-        { "to": 32, "cp": 16, "kicker": 80 },
-        { "to": 64, "cp": 13, "kicker": 128 }
+        {
+          "to": 1,
+          "cp": 50,
+          "kicker": 0
+        },
+        {
+          "to": 2,
+          "cp": 40,
+          "kicker": 4
+        },
+        {
+          "to": 4,
+          "cp": 32,
+          "kicker": 8
+        },
+        {
+          "to": 8,
+          "cp": 25,
+          "kicker": 17
+        },
+        {
+          "to": 16,
+          "cp": 20,
+          "kicker": 48
+        },
+        {
+          "to": 32,
+          "cp": 16,
+          "kicker": 80
+        },
+        {
+          "to": 64,
+          "cp": 13,
+          "kicker": 128
+        }
       ]
     },
     {
       "id": "regional",
       "name": "Regional or Special",
       "group": "major",
-      "aliases": ["Regional", "Regional Championship", "Regionals", "Special", "Special Event", "Special Championship"],
+      "aliases": [
+        "Regional",
+        "Regional Championship",
+        "Regionals",
+        "Special",
+        "Special Event",
+        "Special Championship"
+      ],
       "rows": [
-        { "to": 1, "cp": 350, "kicker": 0 },
-        { "to": 2, "cp": 325, "kicker": 4 },
-        { "to": 4, "cp": 300, "kicker": 8 },
-        { "to": 8, "cp": 280, "kicker": 17 },
-        { "to": 16, "cp": 200, "kicker": 33 },
-        { "to": 32, "cp": 160, "kicker": 65 },
-        { "to": 64, "cp": 120, "kicker": 129 },
-        { "to": 128, "cp": 80, "kicker": 257 },
-        { "to": 256, "cp": 60, "kicker": 513 },
-        { "to": 512, "cp": 45, "kicker": 1025 },
-        { "to": 1024, "cp": 22, "kicker": 2049 }
+        {
+          "to": 1,
+          "cp": 350,
+          "kicker": 0
+        },
+        {
+          "to": 2,
+          "cp": 325,
+          "kicker": 4
+        },
+        {
+          "to": 4,
+          "cp": 300,
+          "kicker": 8
+        },
+        {
+          "to": 8,
+          "cp": 280,
+          "kicker": 17
+        },
+        {
+          "to": 16,
+          "cp": 200,
+          "kicker": 33
+        },
+        {
+          "to": 32,
+          "cp": 160,
+          "kicker": 65
+        },
+        {
+          "to": 64,
+          "cp": 120,
+          "kicker": 129
+        },
+        {
+          "to": 128,
+          "cp": 80,
+          "kicker": 257
+        },
+        {
+          "to": 256,
+          "cp": 60,
+          "kicker": 513
+        },
+        {
+          "to": 512,
+          "cp": 45,
+          "kicker": 1025
+        },
+        {
+          "to": 1024,
+          "cp": 22,
+          "kicker": 2049
+        }
       ]
     },
     {
       "id": "international",
       "name": "International",
       "group": "major",
-      "aliases": ["International", "International Championship", "IC", "NAIC", "EUIC", "LAIC", "OCIC"],
+      "aliases": [
+        "International",
+        "International Championship",
+        "IC",
+        "NAIC",
+        "EUIC",
+        "LAIC",
+        "OCIC"
+      ],
       "rows": [
-        { "to": 1, "cp": 500, "kicker": 0 },
-        { "to": 2, "cp": 480, "kicker": 4 },
-        { "to": 4, "cp": 420, "kicker": 8 },
-        { "to": 8, "cp": 380, "kicker": 17 },
-        { "to": 16, "cp": 300, "kicker": 33 },
-        { "to": 32, "cp": 240, "kicker": 65 },
-        { "to": 64, "cp": 180, "kicker": 129 },
-        { "to": 128, "cp": 140, "kicker": 257 },
-        { "to": 256, "cp": 100, "kicker": 513 },
-        { "to": 512, "cp": 85, "kicker": 1025 },
-        { "to": 1024, "cp": 42, "kicker": 2049 }
+        {
+          "to": 1,
+          "cp": 500,
+          "kicker": 0
+        },
+        {
+          "to": 2,
+          "cp": 480,
+          "kicker": 4
+        },
+        {
+          "to": 4,
+          "cp": 420,
+          "kicker": 8
+        },
+        {
+          "to": 8,
+          "cp": 380,
+          "kicker": 17
+        },
+        {
+          "to": 16,
+          "cp": 300,
+          "kicker": 33
+        },
+        {
+          "to": 32,
+          "cp": 240,
+          "kicker": 65
+        },
+        {
+          "to": 64,
+          "cp": 180,
+          "kicker": 129
+        },
+        {
+          "to": 128,
+          "cp": 140,
+          "kicker": 257
+        },
+        {
+          "to": 256,
+          "cp": 100,
+          "kicker": 513
+        },
+        {
+          "to": 512,
+          "cp": 85,
+          "kicker": 1025
+        },
+        {
+          "to": 1024,
+          "cp": 42,
+          "kicker": 2049
+        }
       ]
     }
   ],
-  "extra": []
+  "extra": [
+    {
+      "place": 1,
+      "event": "League Challenge",
+      "date": "2026-11-29",
+      "deckName": "Ogerpon Meganium Hydrapple",
+      "guide": "ogerpon-meganium-hydrapple"
+    }
+  ]
 }
