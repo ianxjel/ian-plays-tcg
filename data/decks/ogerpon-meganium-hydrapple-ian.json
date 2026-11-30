@@ -1,0 +1,368 @@
+{
+  "id": "ogerpon-meganium-hydrapple-ian",
+  "name": "Ogerpon Meganium Hydrapple",
+  "format": "tef-dlr",
+  "status": "ready",
+  "created": "2026-11-29",
+  "summary": "Teal Mask Ogerpon ex and Hydrapple ex powered by Meganium's Wild Growth, which makes every Basic Grass Energy count as two. 12 Grass Energy with an Energy Switch, and three Forest of Vitality to rebuild Meganium and knock out Legendary Pyroduct.",
+  "archetypeRef": "ogerpon-meganium-hydrapple",
+  "list": "Pokémon: 20\n2 Applin TWM 17\n2 Dipplin TWM 170\n2 Hydrapple ex SCR 167\n2 Celebi MEG 12\n2 Chikorita MEG 8\n2 Bayleef MEG 9\n2 Meganium MEG 10\n1 Teal Mask Ogerpon TWM 190\n3 Teal Mask Ogerpon SVP 166\n1 Fezandipiti ex SFA 84\n1 Meowth ex POR 107\n\nTrainer: 28\n4 Lillie's Determination MEG 184\n2 Boss's Orders LOR-TG 24\n1 Briar SCR 163\n1 Judge PAF 228\n1 Dawn PFL 129\n1 Lana's Aid TWM 155\n1 Team Rocket's Petrel DRI 226\n4 Bug Catching Set TWM 143\n4 Ultra Ball BRS 186\n2 Night Stretcher SSP 251\n2 Poké Pad POR 113\n1 Energy Switch SIT 212\n1 Unfair Stamp TWM 165\n3 Forest of Vitality POR 109\n\nEnergy: 12\n12 Basic {G} Energy SVE 1",
+  "pokemon": {
+    "Applin": {
+      "hp": 40
+    },
+    "Dipplin": {
+      "evolvesFrom": "Applin",
+      "hp": 80
+    },
+    "Hydrapple ex": {
+      "evolvesFrom": "Dipplin",
+      "hp": 330,
+      "ex": true
+    },
+    "Celebi": {
+      "hp": 80
+    },
+    "Chikorita": {
+      "hp": 70
+    },
+    "Bayleef": {
+      "evolvesFrom": "Chikorita",
+      "hp": 100
+    },
+    "Meganium": {
+      "evolvesFrom": "Bayleef",
+      "hp": 160
+    },
+    "Teal Mask Ogerpon": {
+      "hp": 210,
+      "ex": true
+    },
+    "Fezandipiti ex": {
+      "hp": 210,
+      "ex": true
+    },
+    "Meowth ex": {
+      "hp": 170,
+      "ex": true
+    }
+  },
+  "lines": [
+    {
+      "basic": "Teal Mask Ogerpon",
+      "energy": 3,
+      "accel": 1
+    },
+    {
+      "basic": "Applin",
+      "stage1": "Dipplin",
+      "stage2": "Hydrapple ex",
+      "energy": 2
+    }
+  ],
+  "model": {
+    "starter": {
+      "name": "Chikorita",
+      "hp": 70,
+      "prizes": 1,
+      "weakness": "Fire"
+    },
+    "attackers": [
+      {
+        "name": "Teal Mask Ogerpon ex",
+        "hp": 210,
+        "prizes": 2,
+        "type": "Grass",
+        "weakness": "Fire",
+        "ex": true,
+        "weight": 0.6,
+        "dmg": {
+          "base": 120,
+          "ramp": [
+            0,
+            90,
+            150
+          ],
+          "perOppEnergy": 30
+        },
+        "energy": 3
+      },
+      {
+        "name": "Hydrapple ex",
+        "hp": 330,
+        "prizes": 2,
+        "type": "Grass",
+        "weakness": "Fire",
+        "ex": true,
+        "weight": 0.4,
+        "dmg": {
+          "base": 180,
+          "ramp": [
+            0,
+            90,
+            150
+          ]
+        },
+        "energy": 3
+      }
+    ],
+    "bench": [
+      {
+        "name": "Chikorita",
+        "hp": 70,
+        "prizes": 1,
+        "p": 0.5,
+        "weakness": "Fire",
+        "line": true
+      },
+      {
+        "name": "Bayleef",
+        "hp": 100,
+        "prizes": 1,
+        "p": 0.4,
+        "weakness": "Fire",
+        "line": true
+      },
+      {
+        "name": "Meganium",
+        "hp": 160,
+        "prizes": 1,
+        "p": 0.6,
+        "weakness": "Fire"
+      },
+      {
+        "name": "Applin",
+        "hp": 40,
+        "prizes": 1,
+        "p": 0.35,
+        "weakness": "Fire",
+        "line": true
+      },
+      {
+        "name": "Celebi",
+        "hp": 80,
+        "prizes": 1,
+        "p": 0.35,
+        "weakness": "Fire"
+      },
+      {
+        "name": "Dipplin",
+        "hp": 80,
+        "prizes": 1,
+        "p": 0.5,
+        "weakness": "Fire",
+        "line": true
+      },
+      {
+        "name": "Meowth ex",
+        "hp": 170,
+        "prizes": 2,
+        "p": 0.7
+      },
+      {
+        "name": "Fezandipiti ex",
+        "hp": 210,
+        "prizes": 2,
+        "p": 0.4
+      }
+    ],
+    "speed": {
+      "first": [
+        0,
+        0.6,
+        0.86,
+        0.94,
+        0.97
+      ],
+      "second": [
+        0.3,
+        0.72,
+        0.9,
+        0.95,
+        0.98
+      ]
+    },
+    "consistency": 0.86,
+    "gust": 0.45,
+    "stock": 5,
+    "heal": 20,
+    "reliesOn": {
+      "evolved": 0.4
+    },
+    "benchPrep": 0.65,
+    "setupFragility": 0.35,
+    "disrupt": {
+      "hand": 0.15
+    },
+    "energyFragility": 0.3
+  },
+  "gameplan": {
+    "setup": [
+      "Open Celebi going second: Traverse Time finds Bayleef, Meganium and Forest of Vitality. Going first, start Teal Mask Ogerpon ex and Teal Dance right away.",
+      "Bench Chikorita and Applin on turn one. Start both Meganium lines when you can; the first Meganium is what they gust.",
+      "Every Pokémon in the deck is Weak to Fire."
+    ],
+    "turns": [
+      "Turn 1: Teal Dance on a benched Ogerpon, Chikorita and Applin down. Celebi's Traverse Time if you're going second.",
+      "Turn 2: Forest of Vitality, then Bayleef (Forest lets a Chikorita benched this turn evolve too). Second Ogerpon with Teal Dance; Ogerpon can attack with three Grass.",
+      "Turn 3: Meganium. Now each Basic Grass on the Active Ogerpon adds 60 to Myriad Leaf Shower.",
+      "Turn 4 on: Hydrapple ex as the 330 HP wall; Syrup Storm counts every Basic Grass in play, so Energy on benched Ogerpon still counts."
+    ],
+    "tips": [
+      "With Meganium in play: Ogerpon with 3 Grass vs an Active with 2 Energy does 30 + 30 × 8 = 270; with 4 Grass, 330.",
+      "Energy Switch moves a Grass from a benched Ogerpon to the Active one for a bigger Myriad Leaf Shower, or onto Hydrapple ex to pay Syrup Storm.",
+      "Legendary Pyroduct turns off Wild Growth and Ripening Charge. Play Forest of Vitality the turn you attack to replace it.",
+      "Briar when they have exactly 2 prizes left: an Ogerpon KO takes 3."
+    ]
+  },
+  "matchups": {
+    "mega-rayquaza": {
+      "setup": [
+        "Hold a Forest of Vitality: they play four Legendary Pyroduct, which shuts off Meganium and Hydrapple ex's Abilities."
+      ],
+      "turns": [
+        "Turn 2–3: build Ogerpon to 3 Grass and get Meganium down.",
+        "The turn you attack, play Forest to bump Pyroduct. Ogerpon with 3 Grass (6 with Wild Growth) into a Mega Rayquaza ex with 3 Energy does 30 + 30 × 9 = 300: knocked out, 3 prizes.",
+        "Repeat with the next Forest (Petrel and Celebi find them)."
+      ],
+      "tips": [
+        "Myriad Leaf Shower counts their Energy too, and Rayquaza decks load the Active.",
+        "Their Ethan's Ho-Oh ex is a Fire Pokémon and you are Weak to Fire. Gust it or keep Hydrapple ex out of its range.",
+        "Limitless: Hydrapple wins 57% here (191 games)."
+      ]
+    },
+    "dragapult": {
+      "setup": [
+        "Start both Meganium lines and keep Chikorita off the bench until you need it: Phantom Dive's 6 counters KO a Chikorita (70) or Applin (40) for free."
+      ],
+      "turns": [
+        "Turn 2: Forest of Vitality and Bayleef. Watch for Crushing Hammer; spread Grass across two Ogerpon.",
+        "Turn 3: Meganium. Ogerpon with 4 Grass (8 with Wild Growth) plus their 2 Energy is 30 + 30 × 10 = 330: a Dragapult ex KO.",
+        "When they Boss's Orders Meganium, evolve the second Bayleef right away to get Wild Growth back."
+      ],
+      "tips": [
+        "Even on Limitless (48%, 258 games). The game is about keeping Meganium in play.",
+        "Hydrapple ex (330 HP) survives one Phantom Dive; Ripening Charge heals 30 a turn."
+      ]
+    },
+    "basic-box": {
+      "setup": [
+        "They attack from turn 1 with big Basics. Ogerpon first, Meganium second."
+      ],
+      "turns": [
+        "Turn 2: Ogerpon attacks with 3 Grass. Raging Bolt ex usually carries 3+ Energy, so even without Meganium it's 30 + 30 × 6 = 210.",
+        "Turn 3: with Meganium, the same Ogerpon does 300 into a 3-Energy Raging Bolt ex (240) or Mega Kangaskhan ex (300).",
+        "Gust Lillie's Clefairy ex (190) when it shows up: one Myriad Leaf Shower takes it."
+      ],
+      "tips": [
+        "Best Basic Box counter on Limitless: 63% (154 games).",
+        "Every attacker they have is 2 or 3 prizes, so trading Ogerpon for them is fine."
+      ]
+    },
+    "slowking": {
+      "setup": [
+        "Slowking (120 HP) is single-prize; you give up 2 per Ogerpon KO. Don't overbench ex."
+      ],
+      "turns": [
+        "Ogerpon KOs Slowking without Meganium: 3 Grass + 1 Energy on Slowking is 150.",
+        "Put Hydrapple ex in front once Meganium is down; their damage struggles to get through 330 HP plus Ripening Charge."
+      ],
+      "tips": [
+        "Keep Meowth ex and Fezandipiti ex on the bench only when you need them: they're free prizes.",
+        "Their Mega Kangaskhan ex (300 HP) is the one to gust for 3 prizes.",
+        "Limitless: 56% (88 games)."
+      ]
+    },
+    "ogerpon-meganium-hydrapple": {
+      "setup": [
+        "The mirror is a Meganium race. Get yours down first and gust theirs."
+      ],
+      "turns": [
+        "Turn 2: Boss's Orders their Bayleef or Chikorita if they benched it early.",
+        "Turn 3: Myriad Leaf Shower counts their Active's Grass too, so an Ogerpon loaded on both sides hits very hard. Whoever has Wild Growth first takes the first KO.",
+        "Late: Hydrapple ex's Syrup Storm with 5+ Basic Grass in play does 330 and finishes their Hydrapple ex."
+      ],
+      "tips": [
+        "Judge and Unfair Stamp after they take a KO slow down their rebuild.",
+        "Coin flip on Limitless (50%)."
+      ]
+    },
+    "n-zoroark": {
+      "setup": [
+        "N's Zoroark ex (280 HP) is Weak to Grass, so Ogerpon doubles its damage. You don't need Meganium to win trades."
+      ],
+      "turns": [
+        "Turn 2: Ogerpon with 3 Grass into Zoroark with 2 Energy is 30 + 30 × 5 = 180, doubled to 360: knocked out.",
+        "Keep an Ogerpon with Teal Dance ready on the bench every turn.",
+        "Put Hydrapple ex in front when you can: 330 HP survives their usual 250 + 40 with Binding Mochi."
+      ],
+      "tips": [
+        "Your best matchup on Limitless: 71% (66 games).",
+        "Their Team Rocket's Watchtower blanks Colorless Pokémon only; Meowth ex is the one it shuts off."
+      ]
+    },
+    "alakazam-dudunsparce": {
+      "setup": [
+        "Alakazam's damage grows with their hand. Judge and Unfair Stamp are your best cards here."
+      ],
+      "turns": [
+        "Ogerpon KOs Alakazam (140) with 3 Grass and 1 Energy on it, no Meganium needed.",
+        "Their single-prize attackers take your 2-prize ex. Lead with Hydrapple ex once you can: 330 HP takes two hits.",
+        "Shrink their hand with Unfair Stamp the turn after they KO you, Judge when they've been drawing big."
+      ],
+      "tips": [
+        "Your worst top-10 matchup on Limitless: 39% (75 games).",
+        "Don't bench Meowth ex or Fezandipiti ex unless you need them."
+      ]
+    },
+    "talonflame-dusknoir": {
+      "setup": [
+        "Their Ignition Energy is discarded at the end of their turn, so their Active often has little Energy when you attack."
+      ],
+      "turns": [
+        "Myriad Leaf Shower relies on your own Grass here. With Meganium, Ogerpon with 4 Grass does 270 into an empty Active: not enough for Talonflame ex (280).",
+        "Use Hydrapple ex: Syrup Storm counts every Basic Grass you have, and 5 in play with Wild Growth is 330.",
+        "Gust Duskull or Dusclops before Dusknoir comes online."
+      ],
+      "tips": [
+        "Each Cursed Blast they use gives you a prize.",
+        "Limitless: 52% (85 games)."
+      ]
+    },
+    "mega-excadrill": {
+      "setup": [
+        "Mega Excadrill ex needs lots of Metal Energy on it, and Myriad Leaf Shower counts those."
+      ],
+      "turns": [
+        "Load the Active Ogerpon to 4 Grass with Meganium (8). Into an Excadrill with 3 Energy that's 30 + 30 × 11 = 360: a 340 HP Mega KO for 3 prizes.",
+        "Two Mega KOs win; gust Excadrill when it's on the bench with Energy."
+      ],
+      "tips": [
+        "One of this deck's best counters on Limitless (59%).",
+        "Genesect ex (220) on the bench is an easy 2 prizes when Excadrill isn't loaded."
+      ]
+    },
+    "dhelmise": {
+      "setup": [
+        "Dhelmise (140 HP) is single-prize. Their Dudunsparce ex's Tenacious Tail does 60 for each of your Pokémon ex in play."
+      ],
+      "turns": [
+        "Ogerpon with 3 Grass KOs Dhelmise once it has 1 Energy (150).",
+        "Keep your ex count low: no Meowth ex or Fezandipiti ex unless needed.",
+        "Hydrapple ex tanks; Ripening Charge heals 30 a turn."
+      ],
+      "tips": [
+        "Limitless: 61% (45 games).",
+        "Banette (80 HP) falls to any attack; take it when it's Active."
+      ]
+    }
+  },
+  "results": [
+    {
+      "place": 1,
+      "event": "League Challenge",
+      "date": "2026-11-29"
+    }
+  ],
+  "record": []
+}
