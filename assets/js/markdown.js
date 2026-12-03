@@ -75,8 +75,15 @@ export function splitChapters(md) {
 //   intro Markdown (before the first ##)
 //   ## Group title {tone}        a type of matchup; the tone colors its band
 //   short note for the group
-//   ### Deck name {archetype id} one row per meta deck, then its "- " bullet notes
+//   ### Deck name {archetype id} one row per meta deck, then its plan: one "- **Step:** text" line
+//                                per step in CHEATSHEET_STEPS, in that order
 export const CHEATSHEET_TONES = ['violet', 'orange', 'sky', 'rose', 'green', 'plum', 'sand', 'yellow', 'gray'];
+export const CHEATSHEET_STEPS = ['Plan', 'Setup', 'Attack', 'Prizes', 'Watch'];
+
+// The step labels of a deck row, in order: "- **Plan:** …" lines.
+export function cheatsheetSteps(md) {
+  return [...String(md).matchAll(/^\s*[-*]\s+\*\*([^*]+?):\*\*\s+\S/gm)].map((m) => m[1].trim());
+}
 
 function braced(head) {
   const m = head.match(/^(.*?)\s*\{([\w-]+)\}\s*$/);

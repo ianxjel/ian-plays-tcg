@@ -2,7 +2,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { parseList, countCards } from '../assets/js/decklist.js';
 import { tierFor } from '../assets/js/cp.js';
-import { splitChapters, parseCheatsheet, CHEATSHEET_TONES } from '../assets/js/markdown.js';
+import { splitChapters, parseCheatsheet, cheatsheetSteps, CHEATSHEET_TONES, CHEATSHEET_STEPS } from '../assets/js/markdown.js';
 import { formatState } from '../assets/js/common.js';
 
 const root = new URL('..', import.meta.url);
@@ -80,7 +80,7 @@ for (const f of guides) {
 }
 
 // Cheat sheets: data/cheatsheets/<deck id>.md for decks with "cheatsheet": true. Groups need a tone and decks,
-// every deck row a known archetype and bullet notes, and every top-20 deck of the deck's format a row.
+// every deck row a known archetype and the five plan steps, and every top-20 deck of the deck's format a row.
 const sheetDir = new URL('data/cheatsheets/', root);
 const sheets = existsSync(sheetDir) ? readdirSync(sheetDir).filter((f) => f.endsWith('.md')) : [];
 for (const f of files) {
@@ -107,7 +107,9 @@ for (const f of sheets) {
       if (!k.id || !A[k.id]) problems.push(`${where}: "${k.name}" needs a known archetype id in braces`);
       else if (seen.has(k.id)) problems.push(`${where}: ${k.id} appears twice`);
       seen.add(k.id);
-      if (!/^\s*[-*]\s+\S/m.test(k.md)) problems.push(`${where}: "${k.name}" has no "- " notes`);
+      const steps = cheatsheetSteps(k.md);
+      if (steps.join('|') !== CHEATSHEET_STEPS.join('|'))
+        problems.push(`${where}: "${k.name}" needs one "- **Step:** text" line for each of ${CHEATSHEET_STEPS.join(', ')}, in that order (found ${steps.join(', ') || 'none'})`);
     }
   }
   const fm = F.formats.find((x) => x.id === d.format);
