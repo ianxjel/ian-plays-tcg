@@ -7,6 +7,7 @@ A small static site for my Pokémon TCG decks:
 - **My decks** (`decks.html`): decks I've built or made up, with simplified lists.
 - **Points** (`points.html`): my Championship Points for the season, each Best Finish Limit as slots (League Challenges 4, League Cups 4, Regionals/Specials/Internationals 5 shared), Ace Trainer progress, and what my next finish would add.
 - **Deck page** (`deck.html?id=…`): setup odds, and every matchup against the top 10 with dropdowns for setup, turn plan, why simulated games were won or lost, and gameplay suggestions.
+- **Cheat sheet** (`cheatsheet.html?id=…`): a one-look matchup sheet for one of my decks, laid out like a laminated tournament sheet. Every top-20 deck sits in a color-coded group by type of matchup, with my archetype's real Limitless win rate and the three or four lines to remember. It prints on two pages; the deck page links to it.
 
 No build step and no dependencies: plain HTML, CSS and JavaScript modules reading JSON from `data/`.
 
@@ -88,6 +89,30 @@ Chapters `At a glance`, `The list`, `Card by card`, `Playthroughs` and `Matchup 
 - ` ```play ` is a playthrough: one line each for `setup:`, `you 1:`, `opp 1:` and so on, and a `lesson:`. It renders as a turn-by-turn timeline.
 
 Everything else is plain Markdown (paragraphs, `-` and `1.` lists, `>` callouts, tables, **bold**, links). Keep every number to the card text on Limitless, and say "estimate" where something is one.
+
+## Matchup cheat sheets
+
+A deck with `"cheatsheet": true` in its file gets a cheat sheet from `data/cheatsheets/<deck id>.md`:
+
+```
+---
+title: Hydrapple cheat sheet
+updated: 2026-12-03
+---
+
+Intro Markdown: a damage table or anything that applies to every matchup.
+
+## The Pults {violet}
+
+One or two sentences on what this type of matchup has in common.
+
+### Dragapult {dragapult}
+
+- **The one line to remember, in bold.**
+- Two or three more lines with the numbers.
+```
+
+Each `## ` heading is a type of matchup; its tone in braces colors the group (violet, orange, sky, rose, green, plum, sand, yellow or gray). Each `### ` heading is one meta deck, with its archetype id in braces; the page adds the win rate, games and meta rank from the meta file, so don't write those in the notes. `node tools/check.mjs` checks that every top-20 deck of the deck's format has a row. Keep every number to card text, with Weakness, Resistance and doubled Energy worked in.
 
 ## Streamed matches
 

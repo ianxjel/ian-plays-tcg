@@ -22,6 +22,14 @@ Use both Limitless and Trainer Hill for meta data.
 
 Don't add Ian's decks from the claude.ai project docs unless he asks.
 
+## Cheat sheets
+
+Ian's decks can have a printable matchup cheat sheet: `data/cheatsheets/<deck id>.md` (format in README.md), shown at `cheatsheet.html?id=<deck id>` and linked from the deck page when the deck file has `"cheatsheet": true`.
+- Group the top 20 by type of matchup (deck family, or what the matchup turns on: Pyroduct, single-prize attackers, Weakness, walls), each group with a tone and a one- or two-sentence note.
+- Three or four bullets per deck, from the deck's point of view, first one in bold. Every number from card text, with Weakness (×2), Resistance (−30) and any Energy doubling worked in; recompute each one before committing.
+- Win rates, games and rank come from the meta file; don't write them in the notes.
+- When the top 20 changes, add rows for new decks and remove old ones (`node tools/check.mjs` fails until every top-20 deck has a row). Then print it (headless Chrome `--print-to-pdf`) and check it still fits on two pages.
+
 ## Merging
 
 Ian always allows merging: open a PR and merge it yourself once `node tools/check.mjs` passes.
@@ -39,7 +47,7 @@ Ian always allows merging: open a PR and merge it yourself once `node tools/chec
 
 ## Guide pages
 
-Each top-20 deck (`top` plus `next`) has a written guide in `data/guides/<id>.md` (format in README.md). When the top 20 changes, write a guide for each new deck from its best recent list on Limitless: fetch the list, then the card text for every Pokémon and every Trainer you describe (`limitlesstcg.com/cards/<SET>/<number>` fetches once the URL has appeared in a search or list page). Three playthroughs per guide, each legal turn by turn, with the arithmetic checked. Update `data/streams.json` from each deck's Limitless page ("Latest stream matches"). Run `node tools/check.mjs`, then read the rendered page.
+Each top-20 deck (`top` plus `next`) has a written guide in `data/guides/<id>.md` (format in README.md). When the top 20 changes, write a guide for each new deck from its best recent list on Limitless: fetch the list, then the card text for every Pokémon and every Trainer you describe (`limitlesstcg.com/cards/<SET>/<number>` fetches once the URL has appeared in a search or list page). Three playthroughs per guide, each legal turn by turn, with the arithmetic checked. Update `data/streams.json` from each deck's Limitless page ("Latest stream matches"), and add the new decks to any cheat sheet in `data/cheatsheets/`. Run `node tools/check.mjs`, then read the rendered page.
 
 `guide.html?id=<archetype>` builds its matchup notes from `data/archetypes.json` with the rules in `assets/js/insights.js`. When you add or edit an archetype, fill the fields those rules read:
 - attackers: `hp`, `prizes`, `type`, `weakness`, `resist`, `ex`, `energy` (usually attached), `dmg`, `spread` + `spreadName`, `counters`, `immuneEx` + `wallLockedBy`, `grantWeakness`.

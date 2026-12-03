@@ -636,7 +636,7 @@
           },
           {
             "name": "Bayleef",
-            "hp": 100,
+            "hp": 110,
             "prizes": 1,
             "p": 0.4,
             "weakness": "Fire",

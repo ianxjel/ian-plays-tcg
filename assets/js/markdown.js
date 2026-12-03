@@ -71,6 +71,37 @@ export function splitChapters(md) {
   return { meta, intro, chapters };
 }
 
+// Matchup cheat sheets: data/cheatsheets/<deck id>.md.
+//   intro Markdown (before the first ##)
+//   ## Group title {tone}        a type of matchup; the tone colors its band
+//   short note for the group
+//   ### Deck name {archetype id} one row per meta deck, then its "- " bullet notes
+export const CHEATSHEET_TONES = ['violet', 'orange', 'sky', 'rose', 'green', 'plum', 'sand', 'yellow', 'gray'];
+
+function braced(head) {
+  const m = head.match(/^(.*?)\s*\{([\w-]+)\}\s*$/);
+  return m ? [m[1].trim(), m[2]] : [head.trim(), null];
+}
+
+export function parseCheatsheet(md) {
+  const { meta, body } = frontMatter(String(md).replace(/\r\n?/g, '\n'));
+  const parts = body.split(/^## /m);
+  const intro = parts.shift().trim();
+  const groups = parts.map((p) => {
+    const nl = p.indexOf('\n');
+    const [title, tone] = braced(nl < 0 ? p : p.slice(0, nl));
+    const rows = (nl < 0 ? '' : p.slice(nl + 1)).split(/^### /m);
+    const note = rows.shift().trim();
+    const decks = rows.map((r) => {
+      const n = r.indexOf('\n');
+      const [name, id] = braced(n < 0 ? r : r.slice(0, n));
+      return { name, id, md: n < 0 ? '' : r.slice(n + 1).trim() };
+    });
+    return { title, tone, note, decks };
+  });
+  return { meta, intro, groups };
+}
+
 const SECTION_NAME = { pokemon: 'Pokémon', trainer: 'Trainer', energy: 'Energy' };
 
 function renderDecklist(body) {
