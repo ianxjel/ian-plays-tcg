@@ -1,4 +1,4 @@
-import { loadJSON, h, pct, fmtDate, winRate, heatColor, markNav, showError, prizeMap, trophies, ordinal } from './common.js';
+import { loadJSON, h, pct, fmtDate, winRate, heatColor, markNav, showError, prizeMap, trophies, ordinal, matrixLookup } from './common.js';
 import { parseList, simplify, countCards, goldfish } from './decklist.js';
 import { simulateMatchup, hashSeed, FACTOR_TEXT, FACTOR_ADVICE } from './sim.js';
 
@@ -9,7 +9,7 @@ markNav();
 const PILOT_SKILL = 0.6;
 
 const root = document.getElementById('deck');
-let D, A, F, META, CAL, SPEED;
+let D, A, F, META, CAL, SPEED, LOOK;
 const rows = {};
 
 async function main() {
@@ -26,6 +26,7 @@ async function main() {
   ]);
   const fmt = F.formats.find((f) => f.id === D.format) || F.formats[F.formats.length - 1];
   META = await loadJSON(fmt.data);
+  LOOK = matrixLookup(META, 'limitless');
   document.title = `${D.name} — Ian Plays TCG`;
 
   const parsed = parseList(D.list);
@@ -55,6 +56,7 @@ function hero(fmt, simple, counts) {
     h('h1', D.name),
     resultsBlock(),
     h('p.lede', { style: { marginTop: '12px' } }, D.summary),
+    D.cheatsheet ? h('p', h('a.btn.primary', { href: `cheatsheet.html?id=${encodeURIComponent(D.id)}` }, 'Matchup cheat sheet')) : null,
     gp.setup || gp.turns || gp.tips
       ? h(
           'details.sub.mu',
@@ -143,11 +145,12 @@ function setupSection() {
   );
 }
 
+// The archetype's Limitless record against opp, from either deck's side of the matchup.
 function realRef(opp) {
   if (!D.archetypeRef) return null;
-  const rec = (META.matrix?.limitless || []).find((r) => r[0] === D.archetypeRef && r[1] === opp);
-  if (!rec) return null;
-  return { wr: winRate(rec[2], rec[3], rec[4]), n: rec[2] + rec[3] + rec[4] };
+  const r = LOOK(D.archetypeRef, opp);
+  const n = r ? r.w + r.l + r.t : 0;
+  return n ? { wr: winRate(r.w, r.l, r.t), n } : null;
 }
 
 function myRecord(opp) {

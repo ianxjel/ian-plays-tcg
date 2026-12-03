@@ -94,7 +94,8 @@ export function markNav() {
   const here = location.pathname.split('/').pop() || 'index.html';
   for (const a of document.querySelectorAll('.nav a')) {
     const target = a.getAttribute('href');
-    if (target === here || (here === 'deck.html' && target === 'decks.html') || (here === 'guide.html' && target === 'guides.html')) a.setAttribute('aria-current', 'page');
+    const parent = { 'deck.html': 'decks.html', 'cheatsheet.html': 'decks.html', 'guide.html': 'guides.html' }[here];
+    if (target === here || target === parent) a.setAttribute('aria-current', 'page');
   }
 }
 

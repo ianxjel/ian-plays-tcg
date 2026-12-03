@@ -6,6 +6,7 @@
   "created": "2026-11-29",
   "summary": "Teal Mask Ogerpon ex and Hydrapple ex powered by Meganium's Wild Growth, which makes every Basic Grass Energy count as two. 12 Grass Energy with an Energy Switch, and three Forest of Vitality to rebuild Meganium and knock out Legendary Pyroduct.",
   "archetypeRef": "ogerpon-meganium-hydrapple",
+  "cheatsheet": true,
   "list": "Pokémon: 20\n2 Applin TWM 17\n2 Dipplin TWM 170\n2 Hydrapple ex SCR 167\n2 Celebi MEG 12\n2 Chikorita MEG 8\n2 Bayleef MEG 9\n2 Meganium MEG 10\n1 Teal Mask Ogerpon TWM 190\n3 Teal Mask Ogerpon SVP 166\n1 Fezandipiti ex SFA 84\n1 Meowth ex POR 107\n\nTrainer: 28\n4 Lillie's Determination MEG 184\n2 Boss's Orders LOR-TG 24\n1 Briar SCR 163\n1 Judge PAF 228\n1 Dawn PFL 129\n1 Lana's Aid TWM 155\n1 Team Rocket's Petrel DRI 226\n4 Bug Catching Set TWM 143\n4 Ultra Ball BRS 186\n2 Night Stretcher SSP 251\n2 Poké Pad POR 113\n1 Energy Switch SIT 212\n1 Unfair Stamp TWM 165\n3 Forest of Vitality POR 109\n\nEnergy: 12\n12 Basic {G} Energy SVE 1",
   "pokemon": {
     "Applin": {
@@ -28,7 +29,7 @@
     },
     "Bayleef": {
       "evolvesFrom": "Chikorita",
-      "hp": 100
+      "hp": 110
     },
     "Meganium": {
       "evolvesFrom": "Bayleef",
@@ -117,7 +118,7 @@
       },
       {
         "name": "Bayleef",
-        "hp": 100,
+        "hp": 110,
         "prizes": 1,
         "p": 0.4,
         "weakness": "Fire",
@@ -233,7 +234,7 @@
     },
     "dragapult": {
       "setup": [
-        "Start both Meganium lines and keep Chikorita off the bench until you need it: Phantom Dive's 6 counters KO a Chikorita (70) or Applin (40) for free."
+        "Start both Meganium lines and keep Applin off the bench until you can evolve it: Phantom Dive's 6 counters KO an Applin (40), and a Chikorita (70) once Munkidori adds 3."
       ],
       "turns": [
         "Turn 2: Forest of Vitality and Bayleef. Watch for Crushing Hammer; spread Grass across two Ogerpon.",
@@ -241,7 +242,7 @@
         "When they Boss's Orders Meganium, evolve the second Bayleef right away to get Wild Growth back."
       ],
       "tips": [
-        "Even on Limitless (48%, 258 games). The game is about keeping Meganium in play.",
+        "Close to even on Limitless (47%, 258 games). The game is about keeping Meganium in play.",
         "Hydrapple ex (330 HP) survives one Phantom Dive; Ripening Charge heals 30 a turn."
       ]
     },
@@ -256,7 +257,7 @@
       ],
       "tips": [
         "Best Basic Box counter on Limitless: 63% (154 games).",
-        "Every attacker they have is 2 or 3 prizes, so trading Ogerpon for them is fine."
+        "Their main attackers are 2 or 3 prizes (Chien-Pao and Passimian give up 1), so trading Ogerpon for them is fine."
       ]
     },
     "slowking": {
@@ -284,7 +285,7 @@
       ],
       "tips": [
         "Judge and Unfair Stamp after they take a KO slow down their rebuild.",
-        "Coin flip on Limitless (50%)."
+        "Coin flip on Limitless (49-49-2)."
       ]
     },
     "n-zoroark": {
@@ -334,7 +335,7 @@
         "Mega Excadrill ex needs lots of Metal Energy on it, and Myriad Leaf Shower counts those."
       ],
       "turns": [
-        "Load the Active Ogerpon to 4 Grass with Meganium (8). Into an Excadrill with 3 Energy that's 30 + 30 × 11 = 360: a 340 HP Mega KO for 3 prizes.",
+        "Load the Active Ogerpon to 4 Grass with Meganium (8). Into an Excadrill with 5 Energy (what Maximum Drilling's 330 needs) that's 30 + 30 × 13 = 420, minus 30 for its Grass Resistance: 390, a 340 HP Mega KO for 3 prizes. With 3 Energy on Excadrill it's 330 after Resistance, 10 short.",
         "Two Mega KOs win; gust Excadrill when it's on the bench with Energy."
       ],
       "tips": [
@@ -352,7 +353,7 @@
         "Hydrapple ex tanks; Ripening Charge heals 30 a turn."
       ],
       "tips": [
-        "Limitless: 61% (45 games).",
+        "Limitless: 60% (45 games).",
         "Banette (80 HP) falls to any attack; take it when it's Active."
       ]
     }

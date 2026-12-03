@@ -1,8 +1,8 @@
 // Sanity checks for the data files. Usage: node tools/check.mjs
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { parseList, countCards } from '../assets/js/decklist.js';
 import { tierFor } from '../assets/js/cp.js';
-import { splitChapters } from '../assets/js/markdown.js';
+import { splitChapters, parseCheatsheet, CHEATSHEET_TONES } from '../assets/js/markdown.js';
 import { formatState } from '../assets/js/common.js';
 
 const root = new URL('..', import.meta.url);
@@ -79,6 +79,44 @@ for (const f of guides) {
   }
 }
 
+// Cheat sheets: data/cheatsheets/<deck id>.md for decks with "cheatsheet": true. Groups need a tone and decks,
+// every deck row a known archetype and bullet notes, and every top-20 deck of the deck's format a row.
+const sheetDir = new URL('data/cheatsheets/', root);
+const sheets = existsSync(sheetDir) ? readdirSync(sheetDir).filter((f) => f.endsWith('.md')) : [];
+for (const f of files) {
+  const d = read(`data/decks/${f}`);
+  if (d.cheatsheet && !sheets.includes(f.replace(/\.json$/, '.md'))) problems.push(`data/decks/${f}: "cheatsheet" is set but data/cheatsheets/${d.id}.md is missing`);
+}
+for (const f of sheets) {
+  const where = `data/cheatsheets/${f}`;
+  const id = f.replace(/\.md$/, '');
+  if (!files.includes(`${id}.json`)) {
+    problems.push(`${where}: no deck file data/decks/${id}.json`);
+    continue;
+  }
+  const d = read(`data/decks/${id}.json`);
+  if (!d.cheatsheet) problems.push(`${where}: set "cheatsheet": true in data/decks/${id}.json so the deck page links here`);
+  const s = parseCheatsheet(readFileSync(new URL(where, root), 'utf8'));
+  if (!s.meta.updated) problems.push(`${where}: front matter needs updated`);
+  if (!s.groups.length) problems.push(`${where}: no "## " groups`);
+  const seen = new Set();
+  for (const g of s.groups) {
+    if (!CHEATSHEET_TONES.includes(g.tone)) problems.push(`${where}: group "${g.title}" needs a tone in braces, one of ${CHEATSHEET_TONES.join(', ')}`);
+    if (!g.decks.length) problems.push(`${where}: group "${g.title}" has no "### " decks`);
+    for (const k of g.decks) {
+      if (!k.id || !A[k.id]) problems.push(`${where}: "${k.name}" needs a known archetype id in braces`);
+      else if (seen.has(k.id)) problems.push(`${where}: ${k.id} appears twice`);
+      seen.add(k.id);
+      if (!/^\s*[-*]\s+\S/m.test(k.md)) problems.push(`${where}: "${k.name}" has no "- " notes`);
+    }
+  }
+  const fm = F.formats.find((x) => x.id === d.format);
+  if (fm) {
+    const m = read(fm.data);
+    for (const t of [...m.top, ...(m.next || [])]) if (!seen.has(t.id)) problems.push(`${where}: no row for ${t.id} (a top-20 deck in ${fm.id})`);
+  }
+}
+
 // Streamed matches: decks must be known archetypes (or null with a label), events must exist, and each match needs a way to watch it.
 const S = read('data/streams.json');
 for (const [i, m] of S.matches.entries()) {
@@ -99,4 +137,4 @@ if (problems.length) {
   console.log(problems.map((p) => `✗ ${p}`).join('\n'));
   process.exit(1);
 }
-console.log(`✓ ${Object.keys(A).length} archetypes, ${F.formats.length} formats, ${files.length} deck files, ${guides.length} guides and ${S.matches.length} streamed matches look fine.`);
+console.log(`✓ ${Object.keys(A).length} archetypes, ${F.formats.length} formats, ${files.length} deck files, ${guides.length} guides, ${sheets.length} cheat sheet${sheets.length === 1 ? '' : 's'} and ${S.matches.length} streamed matches look fine.`);
