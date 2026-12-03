@@ -2,7 +2,7 @@
 // Content comes from data/cheatsheets/<deck id>.md (format in markdown.js, parseCheatsheet);
 // win rates come from the meta file's Limitless matrix for the deck's archetypeRef.
 import { loadJSON, h, markNav, showError, matrixLookup, winRate, verdict, fmtDate } from './common.js';
-import { parseCheatsheet, renderMarkdown } from './markdown.js';
+import { parseCheatsheet, renderMarkdown, slug } from './markdown.js';
 
 markNav();
 
@@ -116,11 +116,28 @@ function group(g, A, place, record) {
             ),
             h('p.cs-games', rec ? `${rec.n} games` : 'no games yet', p ? `, #${p.rank} in the meta` : '')
           ),
-          h('div.cs-notes', { html: renderMarkdown(d.md) })
+          notes(d.md)
         );
       })
     )
   );
+}
+
+// A deck's plan: lines written "- **Plan:** …" become steps, the label in a gutter and the text beside it.
+function notes(md) {
+  const box = h('div.cs-notes', { html: renderMarkdown(md) });
+  for (const li of box.querySelectorAll('li')) {
+    const first = li.firstChild;
+    if (!first || first.nodeName !== 'STRONG' || !/:\s*$/.test(first.textContent)) continue;
+    const label = first.textContent.replace(/:\s*$/, '').trim();
+    first.remove();
+    const rest = [...li.childNodes];
+    if (rest[0]?.nodeType === Node.TEXT_NODE) rest[0].textContent = rest[0].textContent.replace(/^\s+/, '');
+    li.className = `cs-step cs-step-${slug(label)}`;
+    li.replaceChildren(h('span.cs-label', label), h('span.cs-text', h('span.cs-line', rest)));
+    li.parentElement.classList.add('cs-steps');
+  }
+  return box;
 }
 
 main().catch((e) => showError(root, e));

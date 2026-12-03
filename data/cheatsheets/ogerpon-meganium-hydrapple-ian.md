@@ -3,7 +3,9 @@ title: Hydrapple cheat sheet
 updated: 2026-12-03
 ---
 
-"Grass" below means Basic Grass Energy cards. With Meganium in play, each one counts as 2 Energy.
+**Every game:** turn 1, Teal Dance on Ogerpon and bench Chikorita and Applin (Celebi Active going second). Turn 2, Forest of Vitality and Bayleef. Turn 3, Meganium, and Ogerpon attacks. Then Hydrapple ex walls and Syrup Storm closes. Each row below says what changes.
+
+"Grass" means Basic Grass Energy cards. With Meganium in play each one counts as 2 Energy, and the numbers below assume Meganium unless they say otherwise.
 
 | Energy counted | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
 |---|---|---|---|---|---|---|---|
@@ -14,149 +16,171 @@ Myriad Leaf Shower counts the Energy on both Active Pokémon; Syrup Storm counts
 
 ## The Pults {violet}
 
-Dragapult ex has 320 HP and its 2 Energy count for you: **4 Grass with Meganium is 330.** Phantom Dive puts 6 counters on your bench every turn, so start both Meganium lines.
+Dragapult ex has 320 HP and its 2 Energy count for you: **4 Grass with Meganium is 330.** Phantom Dive puts 6 counters on your bench every turn.
 
 ### Dragapult {dragapult}
 
-- **They Boss's Orders Meganium: have the second Bayleef down so Wild Growth is back the same turn.**
-- Phantom Dive's 6 counters KO Applin (40); Chikorita (70) needs Munkidori's 3 as well. Under Forest of Vitality, bench Applin and evolve it that turn.
-- Crushing Hammer: each heads takes a Grass that counted 2, so 60 damage. Spread Grass over two Ogerpon.
-- Hydrapple ex (330) survives a Phantom Dive (200) and heals 30 a turn.
+- **Plan:** Trade a 4-Grass Ogerpon for each Dragapult ex while two Meganium lines keep Wild Growth up.
+- **Setup:** Two Chikorita and an Ogerpon down. Hold Applin (40) until Forest lets it evolve right away.
+- **Attack:** From turn 3, Ogerpon with 4 Grass and Meganium: 330 into Dragapult ex, a KO.
+- **Prizes:** Two Dragapult ex (4), then Boss's Orders on Meowth ex or Fezandipiti ex (2).
+- **Watch:** If they gust Meganium, evolve the second Bayleef that turn. Each Hammer heads costs 60: spread Grass.
 
 ### Dragapult Dudunsparce {dragapult-dudunsparce}
 
-- **Tenacious Tail does 60 for each Pokémon ex you have in play: 4 KO Ogerpon (240), 6 KO Hydrapple ex (360).** Count before you bench Meowth ex or Fezandipiti ex.
-- Four Crushing Hammer: spread your Grass.
-- Dudunsparce ex (270, 1 Energy): 4 Grass with Meganium is 300, a KO; 3 Grass with Meganium is 240.
-- Dragapult ex: same 330 as straight Dragapult.
+- **Plan:** Same Ogerpon trade with at most 3 Pokémon ex in play, so Tenacious Tail (180) can't KO Ogerpon.
+- **Setup:** Two Chikorita and an Ogerpon; no Meowth ex or Fezandipiti ex. Hold Applin until Forest.
+- **Attack:** Ogerpon with 4 Grass and Meganium: 330 into Dragapult ex, 300 into Dudunsparce ex (270, 1 Energy).
+- **Prizes:** Three 2-prize KOs on whichever of Dragapult ex or Dudunsparce ex is in front.
+- **Watch:** Tenacious Tail: 60 per ex you have, so 4 KO Ogerpon and 6 KO Hydrapple ex. Four Crushing Hammer.
 
 ### Dragapult Blaziken {dragapult-blaziken}
 
-- **Smolder-sault is 200, doubled to 400 by your Fire Weakness: it KOs Hydrapple ex.** Blaziken ex can't attack the next turn, so KO it while it sits there: 4 Grass with Meganium into its 2 Energy is 330 (it has 320).
-- Chi-Yu's Ground Melter is 240 to you with any Stadium in play, and it discards that Stadium. Chi-Yu has 110 HP: 3 Grass into its 2 Energy is 180.
-- Team Rocket's Watchtower turns off Colorless Pokémon's Abilities. Of yours, only Meowth ex.
+- **Plan:** Take out Blaziken ex early (Smolder-sault KOs anything you have), then trade into Dragapult ex.
+- **Setup:** Boss's Orders Torchic (70) or Combusken (100) before it evolves. Hold Applin until Forest.
+- **Attack:** Ogerpon with 4 Grass and Meganium: 330 into Dragapult ex or Blaziken ex (320, 2 Energy). Blaziken ex can't attack the turn after a Smolder-sault: KO it then.
+- **Prizes:** Blaziken ex or its Torchic first, then a Dragapult ex every turn.
+- **Watch:** Hydrapple ex is no wall here: Smolder-sault is 400 into your Fire Weakness. Chi-Yu's Ground Melter is 240 to you while a Stadium is in play.
 
 ### Dragapult Dusknoir {dragapult-dusknoir}
 
-- **Phantom Dive, Cursed Blast and Dusclops add up to 380: Hydrapple ex goes in one turn.** Phantom Dive plus Dusclops (250) takes Ogerpon.
-- 3 Phantom Dive counters plus Cursed Blast (13) KO a benched Meganium. Keep the second line ready.
-- Boss's Orders Duskull (60) or Dusclops (90) before it becomes Dusknoir. Every Cursed Blast gives you a prize.
+- **Plan:** Gust the Dusknoir line before it fires, then trade Ogerpon into Dragapult ex.
+- **Setup:** Boss's Orders Duskull (60) or Dusclops (90) early. Keep the second Meganium line ready.
+- **Attack:** Ogerpon with 4 Grass and Meganium: 330 into Dragapult ex.
+- **Prizes:** Two Dragapult ex (4); every Cursed Blast gives you 1.
+- **Watch:** Phantom Dive, Cursed Blast and Dusclops (380) KO Hydrapple ex in one turn. Special Red Card hits your hand once you're at 3 prizes or fewer.
 
 ## Pyroduct decks {orange}
 
-Legendary Pyroduct: Evolution Pokémon have no Abilities, so Wild Growth and Ripening Charge stop. **Play Forest of Vitality the turn you attack:** it replaces Pyroduct, and Wild Growth is back for that attack.
+Legendary Pyroduct turns off Wild Growth and Ripening Charge (Evolution Pokémon lose their Abilities). **Play Forest of Vitality the turn you attack:** it replaces Pyroduct for that attack.
 
 ### Mega Rayquaza {mega-rayquaza}
 
-- **Four Pyroduct against your three Forest: Team Rocket's Petrel and Celebi's Traverse Time find the next one.**
-- 3 Grass with Meganium into a Rayquaza with 3 Energy is 300: KO, 3 prizes. Under Pyroduct the same attack is 210.
-- Same 300 for a Mega Kangaskhan ex with 3 Energy. Ethan's Ho-Oh ex is Fire (your Weakness): with 2 Fire on it, 3 Grass with Meganium is 270, a KO (230).
-- Iron Thorns ex in their Active Spot turns off Teal Dance and Ripening Charge, not Wild Growth. Blowtorch can discard your Forest.
+- **Plan:** Two Mega KOs win: each time, Forest of Vitality first, then Ogerpon.
+- **Setup:** Ogerpon to 3 Grass and Meganium by turn 3. Always hold a Forest; Petrel and Celebi find more.
+- **Attack:** Forest first, then 3 Grass with Meganium: 300 into a 3-Energy Rayquaza or Kangaskhan, a KO.
+- **Prizes:** Rayquaza and Kangaskhan, 3 each. A benched Rayquaza with 1 Energy needs 4 Grass (300).
+- **Watch:** Ethan's Ho-Oh ex is Fire (your Weakness): 3 Grass with Meganium into its 2 Fire is 270, a KO (230). Iron Thorns ex blanks Teal Dance and Ripening Charge.
 
 ### Basic Box {basic-box}
 
-- **Two Pyroduct, and Chien-Pao discards your Forest when they bench it.**
-- 3 Grass with Meganium into a 3-Energy Raging Bolt ex (240) or Mega Kangaskhan ex (300) is 300: KO.
-- Lillie's Clefairy ex (190): 3 Grass with Meganium is 210 even with no Energy on it.
-- Their Teal Mask Ogerpon ex counts your Active's Energy, doubled by your own Meganium: a 4-Grass Ogerpon in front adds 240 to their attack.
+- **Plan:** Trade one Ogerpon for each big Basic ex: they give up 2 or 3.
+- **Setup:** Ogerpon attacking first, Meganium second: they hit from turn 1. Hold a Forest for Pyroduct.
+- **Attack:** 3 Grass with Meganium into a 3-Energy Raging Bolt ex (240) or Mega Kangaskhan ex (300): 300, a KO.
+- **Prizes:** Kangaskhan (3) and 2-prize ex. Lillie's Clefairy ex (190) is the easy one: 210 with no Energy on it.
+- **Watch:** Chien-Pao discards your Forest when they bench it. Their Teal Mask Ogerpon ex counts your doubled Grass: don't leave a loaded Ogerpon in front.
 
 ## Single-prize attackers {sky}
 
-Their main attackers give up 1 prize and yours give up 2, so they can win in three KOs. **Bench only the Pokémon ex you need** (Meowth ex and Fezandipiti ex are free prizes) and put Hydrapple ex in front: 330 HP, healing 30 a turn.
+They can win in three KOs on your Pokémon ex; you need six. **Bench few Pokémon ex and put Hydrapple ex in front:** 330 HP, healing 30 a turn.
 
 ### Slowking {slowking}
 
-- **Slowking (120) falls to 3 Grass with no Meganium, even after it discards its Energy: 120.**
-- A copied Trifrost (110 to three Pokémon) takes Chikorita, Bayleef, Applin, Dipplin and Celebi. Benched Ogerpon are Tera and take nothing.
-- A copied Thunder Raid (210 to a benched Pokémon ex) KOs Meowth ex or Fezandipiti ex. Keep them off the bench.
-- Judge or Unfair Stamp shuffles their deck and breaks the Ciphermaniac's stack.
+- **Plan:** Hydrapple ex in front, Ogerpon KOs a Slowking every turn, and they get few Pokémon ex to hit.
+- **Setup:** Evolve fast and leave Meowth ex and Fezandipiti ex in the deck.
+- **Attack:** 3 Grass, no Meganium needed: 120 into Slowking (120), even after it discards its Energy.
+- **Prizes:** Slowking and Slowpoke 1 each; gust a 3-Energy Kangaskhan (300 with Meganium) for 3.
+- **Watch:** A copied Trifrost (110 to three) takes Chikorita, Bayleef, Applin, Dipplin and Celebi; Thunder Raid does 210 to a benched ex. Judge or Unfair Stamp breaks their Ciphermaniac's stack.
 
 ### Alakazam Dudunsparce {alakazam-dudunsparce}
 
-- **Powerful Hand is 20 per card in their hand: 8 KO Meganium, 11 KO Ogerpon, 17 KO Hydrapple ex.**
-- Judge or Unfair Stamp after a big draw turn. Genesect with a Tool stops ACE SPECs, and Unfair Stamp is one.
-- Alakazam (140) with its 1 Energy: 3 Grass, no Meganium needed, is 150.
-- Keep the second Meganium line ready: they Boss's Orders Meganium once their hand reaches 8.
+- **Plan:** Keep their hand small and Meganium alive; Hydrapple ex in front makes them hold 17 cards.
+- **Setup:** Both Meganium lines. Save Judge, and Unfair Stamp, for the turn after they draw big.
+- **Attack:** 3 Grass, no Meganium needed: 150 into Alakazam (140, 1 Energy).
+- **Prizes:** Six KOs: Alakazam each turn, plus Boss's Orders on Kadabra or Abra before they evolve.
+- **Watch:** 8 cards in their hand KO Meganium, 11 KO Ogerpon. Genesect with a Tool blocks Unfair Stamp.
 
 ### Dhelmise {dhelmise}
 
-- **Dudunsparce ex's Tenacious Tail is 60 for each Pokémon ex you have in play.** Keep the count low.
-- Dhelmise (140) with 1 Energy: 3 Grass is 150. Banette (80) falls to anything.
-- Hydrapple ex survives two Vengeful Anchors (170 each) if Ripening Charge heals it in between: 310.
-- Matcha Spin (4 counters on each of your Pokémon) ignores Tera. One spin KOs Applin (40), two take Chikorita (70).
+- **Plan:** Few Pokémon ex, Hydrapple ex in front, and Ogerpon KOs a Dhelmise every turn.
+- **Setup:** Bench Chikorita and Applin only when they can evolve soon (Matcha Spin: 4 counters on all your Pokémon). Leave Meowth ex and Fezandipiti ex in the deck.
+- **Attack:** 3 Grass, no Meganium needed: 150 into Dhelmise (140, 1 Energy). Banette (80) falls to anything.
+- **Prizes:** Dhelmise and Banette 1 each; Dudunsparce ex (270, 1 Energy) is 2: 4 Grass with Meganium (300).
+- **Watch:** Tenacious Tail is 60 per ex you have. Hydrapple ex takes two Vengeful Anchors with one heal between.
 
 ### Festival Lead {festival-lead}
 
-- **A Gladion's Final Battle turn with 5 benched is 180 an attack, 360 in all: it KOs Hydrapple ex.** It has to be the last card in their hand.
-- Without it, two Do the Waves are 200: Ogerpon (210) lives, unless Brave Bangle adds 30 to each.
-- Forest of Vitality discards their Festival Grounds: no second attack until they play another (they run four).
-- 3 Grass does 120 into no Energy: enough for Dipplin (80), Thwackey (100) and Seaking (110). Every Pokémon off their bench is 20 less per Do the Wave.
+- **Plan:** Take away Festival Grounds and KO one of their Pokémon every turn.
+- **Setup:** Forest of Vitality over Festival Grounds: one attack a turn until they find another (they run 4).
+- **Attack:** 3 Grass without Meganium does 120 into no Energy: enough for Dipplin (80), Thwackey (100), Seaking (110).
+- **Prizes:** Six KOs, Thwackey (their search) first. Each benched Pokémon you take is 20 less per Do the Wave.
+- **Watch:** Gladion's Final Battle with 5 benched is 360: it KOs Hydrapple ex. Without it they do 200.
 
 ### Rocket's Honchkrow {rockets-honchkrow}
 
-- **Rocket Feathers is 60 per Team Rocket Supporter they discard: 4 KO Ogerpon, 6 KO Hydrapple ex.** Their hand is their damage: Judge, or Unfair Stamp (they draw 2).
-- Honchkrow (130) once Ignition Energy has left: 3 Grass is 120, 10 short. Use 4 Grass or Meganium. With Team Rocket's Energy on it (counts 2), 3 Grass is 180.
-- After you KO one, Team Rocket's Archer shuffles both hands: they draw 5, you draw 3.
+- **Plan:** Shrink their hand, because it is their damage, and KO a Honchkrow every turn.
+- **Setup:** Save Judge, and Unfair Stamp after they KO something, for the turn before their big Rocket Feathers.
+- **Attack:** 4 Grass, or 3 with Meganium, KOs Honchkrow (130): its Ignition Energy is gone by your turn.
+- **Prizes:** Six single-prize KOs: Honchkrow each turn, Boss's Orders on Murkrow (80) before it evolves.
+- **Watch:** Rocket Feathers needs 4 Supporters to KO Ogerpon, 6 for Hydrapple ex: keep Hydrapple ex in front.
 
 ## Megas {rose}
 
-Three prizes each, so two KOs win. **330 HP needs 10 Energy counted, 340 needs 11, and Excadrill (resists 30) needs 12.** Hit once and hard: Wally's Compassion and Jumbo Ice Cream undo chip damage.
+Three prizes each, so two KOs win. **Hit each one once:** 330 HP needs 10 Energy counted, 340 needs 11, Excadrill 12. Wally's Compassion and Jumbo Ice Cream undo chip damage.
 
 ### Mega Excadrill {mega-excadrill}
 
-- **Excadrill resists Grass by 30: 4 Grass with Meganium into its 5 Energy is 390, a KO for 3 prizes.** It needs those 5 for Maximum Drilling's 330. 3 Grass with Meganium is 330: 10 short.
-- Maximum Drilling (330) KOs Hydrapple ex exactly. Their Gravity Mountain makes Hydrapple ex 300 and Meganium 130.
-- Genesect ex (220, also resists Grass): 3 Grass with Meganium into its 2 Energy is 240, a KO.
-- Mega Skarmory ex's Sonic Ripper (220 to any one of your Pokémon) KOs a benched Meganium. Benched Ogerpon are Tera.
+- **Plan:** Two Mega KOs win: one-shot each Excadrill with a 4-Grass Ogerpon once it's loaded.
+- **Setup:** Ogerpon to 4 Grass with Meganium; second Meganium line ready (Sonic Ripper: 220 to any Pokémon).
+- **Attack:** 4 Grass with Meganium into a 5-Energy Excadrill (what Maximum Drilling's 330 needs): 390 after its −30 Resistance, a KO. 3 Grass is 330: 10 short.
+- **Prizes:** Two Megas, 3 each. Genesect ex (220, 2 Energy) is 2: 3 Grass with Meganium does 240.
+- **Watch:** Maximum Drilling (330) KOs Hydrapple ex exactly; Gravity Mountain makes Meganium 130.
 
 ### Mega Lucario {mega-lucario}
 
-- **Cornerstone Mask Ogerpon ex takes no damage from Pokémon with an Ability. Ogerpon, Hydrapple ex and Meganium all have one: Boss's Orders around it.**
-- Mega Lucario ex (340) with 2 Energy: 4 Grass with Meganium is 330, 10 short. Hit a benched Lucario that Aura Jab loaded with 3 (360), or bring 5 Grass (390).
-- Mega Brave (270) KOs Ogerpon. Hydrapple ex needs Mega Brave plus two Premium Power Pro (330). Their Gravity Mountain makes it 300 and Meganium 130 (one Aura Jab).
-- Lunatone and Solrock (110) are Weak to Grass: any Ogerpon attack KOs them.
+- **Plan:** Go around Cornerstone Mask Ogerpon ex and take two Mega Lucario KOs.
+- **Setup:** Both Meganium lines (Gravity Mountain makes it 130: one Aura Jab). Hydrapple ex in front once up.
+- **Attack:** Lucario (340, 2 Energy) needs 5 Grass with Meganium (390); a benched one holding 3 needs 4 (360).
+- **Prizes:** Two Mega Lucario ex (3 + 3). Lunatone and Solrock (110, Weak to Grass) are 1 each to any Ogerpon.
+- **Watch:** Cornerstone Mask Ogerpon ex takes no damage from Pokémon with an Ability, so none from Ogerpon, Hydrapple ex or Meganium. Mega Brave needs two Premium Power Pro (330) for Hydrapple ex.
 
 ### Lopunny Dudunsparce {lopunny-dudunsparce}
 
-- **Gale Thrust (230) KOs Ogerpon; Hydrapple ex (330) takes two. Put Hydrapple ex in front.**
-- Mega Lopunny ex (330) with 1 Energy: 4 Grass with Meganium is 300, 30 short; 5 Grass is 360. Syrup Storm with 5 Grass in play is 330, a KO. Hero's Cape makes it 430.
-- Mega Froslass ex's Resentful Refrain is 50 per card in your hand: 5 KO Ogerpon, 7 KO Hydrapple ex. Play your hand down.
-- Wally's Compassion heals a Mega completely: KO in one hit.
+- **Plan:** Hydrapple ex in front, then one-shot each Mega: two KOs win.
+- **Setup:** Keep your hand small: Mega Froslass ex does 50 per card in it (5 KO Ogerpon, 7 KO Hydrapple ex).
+- **Attack:** Syrup Storm with 5 Grass in play (330), or a 5-Grass Ogerpon (360), KOs Lopunny or Froslass.
+- **Prizes:** Two Megas (3 + 3). A Lopunny with Hero's Cape (430) needs 7 Grass in play for Syrup Storm (450).
+- **Watch:** Gale Thrust (230) KOs Ogerpon. Wally's Compassion heals a Mega completely: never chip.
 
 ## Weak to Grass {green}
 
-Weakness doubles Myriad Leaf Shower. **You don't need Meganium here:** 3 Grass into a 2-Energy Active is 180, doubled to 360.
+Weakness doubles Myriad Leaf Shower. **No Meganium needed:** 3 Grass into a 2-Energy Active is 180, doubled to 360.
 
 ### N's Zoroark {n-zoroark}
 
-- **3 Grass into Zoroark ex's 2 Energy is 360: KO (280).** Keep a Teal Dance Ogerpon ready on the bench every turn.
-- Rampaging Thunder (250) KOs Ogerpon. Hydrapple ex survives it with Binding Mochi (290), not with Black Belt's Training as well (330).
-- Budew's Itchy Pollen locks your Items for a turn. Dawn and Lillie's Determination still work.
-- Their Gravity Mountain makes Meganium 130 and Hydrapple ex 300; they go after the Meganium line early.
+- **Plan:** Ogerpon every turn: one 3-Grass hit KOs a Zoroark ex, and three KOs win.
+- **Setup:** Teal Dance two Ogerpon from turn 1; Meganium is a bonus. Keep a Supporter for Budew's Item lock.
+- **Attack:** 3 Grass, no Meganium needed, into Zoroark ex (280, 2 Energy): 180, doubled to 360.
+- **Prizes:** Three Zoroark ex. A benched one with no Energy takes 420 from 3 Grass with Meganium.
+- **Watch:** Rampaging Thunder KOs Ogerpon. Hydrapple ex survives it with Mochi (290), not Mochi and Black Belt's (330).
 
 ### Sharpedo Toxtricity {sharpedo-toxtricity}
 
-- **3 Grass into Mega Sharpedo ex's 2 Energy is 360: KO, 3 prizes.** Boss's Orders on one with 1 Energy: 300 without Meganium (30 short), 480 with it.
-- Hungry Jaws (270) KOs Ogerpon. Hydrapple ex survives it with Binding Mochi (310), not with a Munkidori move as well (340). Their Gravity Mountain makes it 300.
-- Toxtricity (140) is the engine: 4 Grass, or 3 with Meganium.
+- **Plan:** Ogerpon one-shots Mega Sharpedo ex through Weakness: two KOs win.
+- **Setup:** Two Ogerpon with Teal Dance; Meganium makes a benched Sharpedo easy too.
+- **Attack:** 3 Grass, no Meganium needed, into Mega Sharpedo ex (330, 2 Energy): 180, doubled to 360.
+- **Prizes:** Two Sharpedo (3 + 3). Boss's Orders on one with 1 Energy: 480 with Meganium, 300 without (30 short).
+- **Watch:** Hungry Jaws (270) KOs Ogerpon. Hydrapple ex survives it with Mochi (310), not Mochi and Munkidori (340).
 
 ## Dusknoir decks {plum}
 
-Cursed Blast puts 13 counters on any of your Pokémon, then their Dusknoir is KO'd and you take a prize. **Hydrapple ex survives Talon Hunt or Shinobi Blade plus one Blast.** Meganium (160) survives one Blast; Blast plus Dusclops (180) takes it.
+Cursed Blast puts 13 counters on any of your Pokémon, then their Dusknoir is KO'd and you take a prize. **Hydrapple ex survives Talon Hunt or Shinobi Blade plus one Blast.**
 
 ### Talonflame Dusknoir {talonflame-dusknoir}
 
-- **Ignition Energy leaves at the end of their turn, so Talonflame ex (280) usually has none on yours: 4 Grass with Meganium is 270, 10 short.** Bring 5 Grass, or Syrup Storm with 5 Grass in play (330).
-- Talon Hunt, Cursed Blast and Black Belt's Training is 320: Hydrapple ex lives. Add Dusclops (370) and it doesn't.
-- Boss's Orders Duskull (60) or Dusclops (90) before Dusknoir is up.
-- Mega Kangaskhan ex is the Mega that lets Talonflame ex drop from their hand. KO it (300) and Talonflame ex has to wait.
+- **Plan:** Hydrapple ex in front, attacking with Syrup Storm: an empty Talonflame ex leaves Ogerpon short.
+- **Setup:** Boss's Orders Duskull or Dusclops before Dusknoir is up; keep the second Meganium line ready.
+- **Attack:** Syrup Storm with 5 Grass in play and Meganium: 330 into Talonflame ex (280) or Mega Kangaskhan ex (300). Ogerpon needs 5 Grass; 4 is 270.
+- **Prizes:** Three Talonflame ex, or Kangaskhan (3) and a Talonflame; every Cursed Blast gives you 1. With no Mega in play, Talonflame ex can't drop from their hand.
+- **Watch:** Talon Hunt, Cursed Blast and Black Belt's (320) don't KO Hydrapple ex; Dusclops on top (370) does.
 
 ### Greninja {greninja}
 
-- **Mirage Barrage does 120 to two of your Pokémon: Chikorita, Bayleef, Applin, Dipplin and Celebi all fall.** Benched Ogerpon are Tera; Meganium (160) lives.
-- Their Grand Tree works for you too: once a turn, Chikorita straight to Meganium, or Applin to Hydrapple ex. Use it before you play Forest.
-- Greninja ex (310) with 1 Water: 4 Grass with Meganium is 300, 10 short. Bring 5 Grass, or Syrup Storm with 5 Grass in play (330).
-- Shinobi Blade plus Cursed Blast (300) KOs Ogerpon, not Hydrapple ex. Dusclops on top (350) does.
+- **Plan:** Get Meganium past Mirage Barrage, then Hydrapple ex walls and Syrup Storm KOs Greninja ex.
+- **Setup:** Use their Grand Tree before Forest: Chikorita goes straight to Meganium, Applin to Hydrapple ex.
+- **Attack:** Syrup Storm with 5 Grass in play (330) KOs Greninja ex (310) or Starmie (330). Ogerpon needs 5.
+- **Prizes:** Three Greninja ex, or a Mega (3) when one comes out; every Cursed Blast gives you 1.
+- **Watch:** Mirage Barrage (120 to two) takes Chikorita, Bayleef, Applin, Dipplin and Celebi. Shinobi Blade plus Cursed Blast (300) KOs Ogerpon, not Hydrapple ex.
 
 ## Ex wall {sand}
 
@@ -164,10 +188,11 @@ Mysterious Rock Inn: Crustle takes no damage from attacks by Pokémon ex. **Oger
 
 ### Crustle {crustle}
 
-- **Only Pokémon that aren't ex can hurt it: Meganium's Solar Beam (140) and Dipplin's Do the Wave (20 per benched Pokémon).** Crustle is 150, or 170 with Growing Grass Energy: two Solar Beams. Under Wild Growth, two Grass pay for Solar Beam.
-- Take prizes around it: Boss's Orders Dwebble (70) before it evolves, Azurill (30), and Mega Kangaskhan ex (300, 3 prizes). Their Cornerstone Mask Ogerpon ex takes no damage from your Ability Pokémon either.
-- Hydrapple ex in front: Superb Scissors (120) needs three hits, four if Ripening Charge heals it each turn.
-- Eri takes Items from your hand and Xerosic's Machinations cuts it to 3: use searches the turn you draw them.
+- **Plan:** Meganium breaks Crustle; Ogerpon and Hydrapple ex take prizes off everything else.
+- **Setup:** Both Meganium lines, two Grass on the attacker. Boss's Orders Dwebble (70) before it evolves.
+- **Attack:** Meganium's Solar Beam (140): two hits KO a Crustle (150, or 170 with Growing Grass Energy).
+- **Prizes:** Kangaskhan is 3: Syrup Storm with 5 Grass in play (330). Azurill and Dwebble are 1 each.
+- **Watch:** Their Cornerstone Mask Ogerpon ex takes no damage from your Ability Pokémon either. Hydrapple ex in front makes Superb Scissors (120) hit three times.
 
 ## Mirror {yellow}
 
@@ -175,7 +200,8 @@ A Meganium race: the side with Wild Growth hits twice as hard.
 
 ### Ogerpon Meganium Hydrapple {ogerpon-meganium-hydrapple}
 
-- **Boss's Orders their Chikorita, Bayleef or Meganium before you take anything else.**
-- Myriad Leaf Shower counts both Actives, theirs doubled by their Meganium: two loaded Ogerpon KO each other, so the first attack wins the exchange.
-- Forest of Vitality works for them too: they can bench and evolve in the same turn.
-- Syrup Storm with 5 Grass in play and Meganium (330) KOs their Hydrapple ex.
+- **Plan:** Get Wild Growth first and take theirs away.
+- **Setup:** Celebi Active going second (Bayleef, Meganium, Forest); both Chikorita down on turn 1.
+- **Attack:** Gust their Chikorita or Bayleef before it evolves. Loaded Ogerpon KO each other: hit first.
+- **Prizes:** Meganium (1), then Ogerpon and Hydrapple ex (2 each). Syrup Storm with 5 Grass KOs Hydrapple ex.
+- **Watch:** Forest of Vitality helps them too. Judge, or Unfair Stamp after a KO, slows their rebuild.
