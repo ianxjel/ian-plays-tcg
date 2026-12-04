@@ -495,6 +495,7 @@ a.btn { display: inline-block; text-decoration: none; }
 .cs-head { max-width: var(--measure); }
 .cs-crumb { margin: 0 0 6px; font-size: 0.9rem; font-weight: 650; }
 .cs-sub { margin: 10px 0 0; color: var(--ink-soft); }
+.cs-credit { margin: 6px 0 0; font-size: 0.86rem; color: var(--muted); }
 .cs-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 
 .cs-jump { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 22px; }
@@ -503,6 +504,9 @@ a.btn { display: inline-block; text-decoration: none; }
 
 .cs-math { margin-top: 26px; max-width: 900px; }
 .cs-math p { font-size: 0.92rem; color: var(--ink-soft); }
+.prose.cs-math > ul { margin: 0 0 16px; padding-left: 1.1em; font-size: 0.92rem; }
+.prose.cs-math > ul li { margin-bottom: 4px; break-inside: avoid; }
+@media screen and (min-width: 900px) { .prose.cs-math > ul { columns: 2; column-gap: 36px; } }
 .cs-math .table-wrap { margin-bottom: 10px; }
 .prose.cs-math table { font-size: 0.85rem; table-layout: fixed; }
 .prose.cs-math th:first-child { width: 8.5rem; }
@@ -533,6 +537,8 @@ a.btn { display: inline-block; text-decoration: none; }
 .cs-wr.unfav { color: var(--lose); }
 .cs-mark { margin-left: 4px; font-size: 0.6em; vertical-align: 0.2em; }
 .cs-games { margin: 4px 0 0; font-size: 0.78rem; color: var(--muted); }
+.cs-order { justify-self: start; display: inline-block; margin: 8px 0 0; padding: 1px 8px; border: 1.5px solid var(--tone-deep); border-radius: 999px; font-size: 0.74rem; font-weight: 800; color: var(--tone-deep); }
+.cs-order.go-second { background: var(--tone-deep); color: #fff; }
 .cs-notes { padding: 11px 16px 12px; font-size: 0.92rem; line-height: 1.45; }
 .cs-notes ul { margin: 0; padding-left: 1.1em; }
 .cs-notes li { margin: 0 0 5px; }
@@ -559,6 +565,7 @@ a.btn { display: inline-block; text-decoration: none; }
   .cs-deck-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: center; padding: 10px 14px; border-left: 0; }
   .cs-wr { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
   .cs-games { margin-top: 2px; }
+  .cs-order { margin-top: 4px; }
   .cs-step { grid-template-columns: 3.4rem minmax(0, 1fr); column-gap: 8px; }
 }
 @media screen and (max-width: 480px) {
@@ -576,6 +583,9 @@ a.btn { display: inline-block; text-decoration: none; }
   .cs-head { max-width: none; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; }
   .cs-head h1 { font-size: 15pt; }
   .cs-sub { margin: 0; font-size: 7pt; max-width: none; }
+  .cs-credit { flex-basis: 100%; margin: 1px 0 0; font-size: 6.6pt; }
+  .prose.cs-math > ul { columns: 2; column-gap: 14px; margin: 0 0 3px; font-size: 6.7pt; line-height: 1.2; }
+  .prose.cs-math > ul li { margin-bottom: 1px; }
   .cs-math { margin-top: 4px; max-width: none; }
   .cs-math p { margin: 0 0 2px; font-size: 7pt; max-width: none; }
   .cs-math .table-wrap { margin: 0 0 2px; }
@@ -585,21 +595,28 @@ a.btn { display: inline-block; text-decoration: none; }
   .cs-math tbody tr:first-child td:not(:first-child) { font-size: 8pt; }
   .cs-math tbody tr:last-child td:not(:first-child) { font-size: 6.2pt; }
   .cs-sheet { margin-top: 5px; border-width: 3px; border-radius: 8px; overflow: visible; }
-  .cs-cols { grid-template-columns: 6.8rem 5.9rem minmax(0, 1fr); font-size: 6.6pt; }
+  .cs-cols { grid-template-columns: 6.3rem 5.5rem minmax(0, 1fr); font-size: 6.6pt; }
   .cs-cols span { padding: 2px 7px; }
-  .cs-group { grid-template-columns: 6.8rem minmax(0, 1fr); border-top-width: 1.5px; }
-  .cs-deck { grid-template-columns: 5.9rem minmax(0, 1fr); break-inside: avoid; }
+  .cs-group { grid-template-columns: 6.3rem minmax(0, 1fr); border-top-width: 1.5px; }
+  .cs-deck { grid-template-columns: 5.5rem minmax(0, 1fr); break-inside: avoid; }
   .cs-type { padding: 5px 7px 5px 9px; box-shadow: inset 4px 0 0 var(--tone-deep); }
   .cs-type h2 { font-size: 9.5pt; }
   .cs-count { margin: 1px 0 3px; font-size: 6.2pt; }
   .cs-note { font-size: 6.5pt; line-height: 1.22; }
   .cs-note p { margin-bottom: 2px; }
-  .cs-deck-head { padding: 4px 7px; }
+  .cs-deck-head { display: grid; grid-template-columns: auto 1fr; column-gap: 5px; align-items: center; align-content: start; padding: 4px 6px; }
+  .cs-deck-head h3 { grid-column: 1 / -1; grid-row: 1; }
+  .cs-wr { grid-column: 1; grid-row: 2; }
+  .cs-order { grid-column: 2; grid-row: 2; }
+  .cs-games { grid-column: 1 / -1; grid-row: 3; }
+  .cs-meta-word { display: none; }
   .cs-deck-head h3 { font-size: 7.4pt; }
   .cs-deck-head h3 a { text-decoration-thickness: 1.5px; text-underline-offset: 2px; }
-  .cs-wr { margin-top: 2px; font-size: 10pt; }
+  .cs-wr { margin-top: 2px; font-size: 9.5pt; white-space: nowrap; }
+  .cs-mark { display: none; }
   .cs-games { margin-top: 1px; font-size: 6pt; line-height: 1.2; }
-  .cs-notes { padding: 3px 7px 3px; font-size: 7pt; line-height: 1.2; }
+  .cs-order { justify-self: end; margin: 0; padding: 0 3px; border-width: 1px; font-size: 5.6pt; white-space: nowrap; }
+  .cs-notes { padding: 2px 6px 3px; font-size: 6.9pt; line-height: 1.17; }
   .cs-notes ul { padding-left: 1em; }
   .cs-notes li { margin-bottom: 1px; }
   .cs-step { grid-template-columns: 2.5rem minmax(0, 1fr); column-gap: 4px; }

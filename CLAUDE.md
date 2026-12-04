@@ -27,6 +27,8 @@ Don't add Ian's decks from the claude.ai project docs unless he asks.
 Ian's decks can have a printable matchup cheat sheet: `data/cheatsheets/<deck id>.md` (format in README.md), shown at `cheatsheet.html?id=<deck id>` and linked from the deck page when the deck file has `"cheatsheet": true`.
 - Group the top 20 by type of matchup (deck family, or what the matchup turns on: Pyroduct, single-prize attackers, Weakness, walls), each group with a tone and a one- or two-sentence note.
 - Each deck row is an action plan, from the deck's point of view: `- **Plan:**`, `- **Setup:**`, `- **Attack:**`, `- **Prizes:**`, `- **Watch:**`, in that order (check.mjs enforces it). Start lines with what to do, put the number inside the step, and keep each to about one printed line. Every number from card text, with Weakness (×2), Resistance (−30) and any Energy doubling worked in; say when a number doesn't need the deck's engine; recompute each one before committing.
+- Each deck heading carries the turn order to pick: `### Dragapult {dragapult second}` (check.mjs enforces `first` or `second`).
+- When Ian shares someone else's guide, fold its insights into the plans in your own words, adapted to his list (skip advice that needs cards he doesn't play), and credit it in the `credit` front matter. Don't copy its text, and don't commit or upload the guide itself.
 - Win rates, games and rank come from the meta file; don't write them in the notes.
 - When the top 20 changes, add rows for new decks and remove old ones (`node tools/check.mjs` fails until every top-20 deck has a row). Then print it (headless Chrome `--print-to-pdf`) and check it still fits on two pages.
 

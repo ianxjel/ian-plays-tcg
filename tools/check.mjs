@@ -2,7 +2,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { parseList, countCards } from '../assets/js/decklist.js';
 import { tierFor } from '../assets/js/cp.js';
-import { splitChapters, parseCheatsheet, cheatsheetSteps, CHEATSHEET_TONES, CHEATSHEET_STEPS } from '../assets/js/markdown.js';
+import { splitChapters, parseCheatsheet, cheatsheetSteps, CHEATSHEET_TONES, CHEATSHEET_STEPS, CHEATSHEET_ORDERS } from '../assets/js/markdown.js';
 import { formatState } from '../assets/js/common.js';
 
 const root = new URL('..', import.meta.url);
@@ -107,6 +107,7 @@ for (const f of sheets) {
       if (!k.id || !A[k.id]) problems.push(`${where}: "${k.name}" needs a known archetype id in braces`);
       else if (seen.has(k.id)) problems.push(`${where}: ${k.id} appears twice`);
       seen.add(k.id);
+      if (!CHEATSHEET_ORDERS.includes(k.order)) problems.push(`${where}: "${k.name}" needs the turn order after its id, e.g. {${k.id || 'deck-id'} first} or {${k.id || 'deck-id'} second}`);
       const steps = cheatsheetSteps(k.md);
       if (steps.join('|') !== CHEATSHEET_STEPS.join('|'))
         problems.push(`${where}: "${k.name}" needs one "- **Step:** text" line for each of ${CHEATSHEET_STEPS.join(', ')}, in that order (found ${steps.join(', ') || 'none'})`);
