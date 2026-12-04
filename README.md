@@ -7,7 +7,7 @@ A small static site for my Pokémon TCG decks:
 - **My decks** (`decks.html`): decks I've built or made up, with simplified lists.
 - **Points** (`points.html`): my Championship Points for the season, each Best Finish Limit as slots (League Challenges 4, League Cups 4, Regionals/Specials/Internationals 5 shared), Ace Trainer progress, and what my next finish would add.
 - **Deck page** (`deck.html?id=…`): setup odds, and every matchup against the top 10 with dropdowns for setup, turn plan, why simulated games were won or lost, and gameplay suggestions.
-- **Cheat sheet** (`cheatsheet.html?id=…`): a one-look matchup sheet for one of my decks, laid out like a laminated tournament sheet. Every top-20 deck sits in a color-coded group by type of matchup, with my archetype's real Limitless win rate and a five-step plan: Plan, Setup, Attack, Prizes, Watch. It prints on two pages; the deck page links to it.
+- **Cheat sheet** (`cheatsheet.html?id=…`): a one-look matchup sheet for one of my decks, laid out like a laminated tournament sheet. Every top-20 deck sits in a color-coded group by type of matchup, with my archetype's real Limitless win rate, whether to go first or second, and a five-step plan: Plan, Setup, Attack, Prizes, Watch. Rules for every game sit on top. It prints on two pages; the deck page links to it.
 
 No build step and no dependencies: plain HTML, CSS and JavaScript modules reading JSON from `data/`.
 
@@ -97,16 +97,17 @@ A deck with `"cheatsheet": true` in its file gets a cheat sheet from `data/cheat
 ```
 ---
 title: Hydrapple cheat sheet
-updated: 2026-12-03
+updated: 2026-12-04
+credit: Plans draw on [a guide](https://…), adapted to this list.
 ---
 
-Intro Markdown: a damage table or anything that applies to every matchup.
+Intro Markdown: rules for every game, a damage table, anything that applies to every matchup.
 
 ## The Pults {violet}
 
 One or two sentences on what this type of matchup has in common.
 
-### Dragapult {dragapult}
+### Dragapult {dragapult second}
 
 - **Plan:** The whole game plan in one sentence.
 - **Setup:** What to bench, hold or lead with.
@@ -115,7 +116,7 @@ One or two sentences on what this type of matchup has in common.
 - **Watch:** Their threat and your answer.
 ```
 
-Each `## ` heading is a type of matchup; its tone in braces colors the group (violet, orange, sky, rose, green, plum, sand, yellow or gray). Each `### ` heading is one meta deck, with its archetype id in braces, then exactly those five steps in that order (the page shows each label in a gutter and bolds the plan). The page adds the win rate, games and meta rank from the meta file, so don't write those in the notes. `node tools/check.mjs` checks that every top-20 deck of the deck's format has a row. Keep every number to card text, with Weakness, Resistance and doubled Energy worked in.
+Each `## ` heading is a type of matchup; its tone in braces colors the group (violet, orange, sky, rose, green, plum, sand, yellow or gray). Each `### ` heading is one meta deck, with its archetype id and the turn order to pick (`first` or `second`) in braces, then exactly those five steps in that order (the page shows each label in a gutter, bolds the plan and shows the turn order as a tag). `credit` is optional and shows under the title; use it whenever the plans lean on someone else's guide. The page adds the win rate, games and meta rank from the meta file, so don't write those in the notes. `node tools/check.mjs` checks that every top-20 deck of the deck's format has a row. Keep every number to card text, with Weakness, Resistance and doubled Energy worked in.
 
 ## Streamed matches
 

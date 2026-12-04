@@ -75,19 +75,22 @@ export function splitChapters(md) {
 //   intro Markdown (before the first ##)
 //   ## Group title {tone}        a type of matchup; the tone colors its band
 //   short note for the group
-//   ### Deck name {archetype id} one row per meta deck, then its plan: one "- **Step:** text" line
-//                                per step in CHEATSHEET_STEPS, in that order
+//   ### Deck name {archetype-id first|second}
+//                                one row per meta deck, with the turn order to choose, then its plan:
+//                                one "- **Step:** text" line per step in CHEATSHEET_STEPS, in that order
 export const CHEATSHEET_TONES = ['violet', 'orange', 'sky', 'rose', 'green', 'plum', 'sand', 'yellow', 'gray'];
 export const CHEATSHEET_STEPS = ['Plan', 'Setup', 'Attack', 'Prizes', 'Watch'];
+export const CHEATSHEET_ORDERS = ['first', 'second'];
 
 // The step labels of a deck row, in order: "- **Plan:** …" lines.
 export function cheatsheetSteps(md) {
   return [...String(md).matchAll(/^\s*[-*]\s+\*\*([^*]+?):\*\*\s+\S/gm)].map((m) => m[1].trim());
 }
 
+// "Name {a b}" -> ['Name', 'a', 'b']
 function braced(head) {
-  const m = head.match(/^(.*?)\s*\{([\w-]+)\}\s*$/);
-  return m ? [m[1].trim(), m[2]] : [head.trim(), null];
+  const m = head.match(/^(.*?)\s*\{([\w -]+)\}\s*$/);
+  return m ? [m[1].trim(), ...m[2].trim().split(/\s+/)] : [head.trim()];
 }
 
 export function parseCheatsheet(md) {
@@ -96,13 +99,13 @@ export function parseCheatsheet(md) {
   const intro = parts.shift().trim();
   const groups = parts.map((p) => {
     const nl = p.indexOf('\n');
-    const [title, tone] = braced(nl < 0 ? p : p.slice(0, nl));
+    const [title, tone = null] = braced(nl < 0 ? p : p.slice(0, nl));
     const rows = (nl < 0 ? '' : p.slice(nl + 1)).split(/^### /m);
     const note = rows.shift().trim();
     const decks = rows.map((r) => {
       const n = r.indexOf('\n');
-      const [name, id] = braced(n < 0 ? r : r.slice(0, n));
-      return { name, id, md: n < 0 ? '' : r.slice(n + 1).trim() };
+      const [name, id = null, order = null] = braced(n < 0 ? r : r.slice(0, n));
+      return { name, id, order, md: n < 0 ? '' : r.slice(n + 1).trim() };
     });
     return { title, tone, note, decks };
   });

@@ -2,7 +2,7 @@
 // Content comes from data/cheatsheets/<deck id>.md (format in markdown.js, parseCheatsheet);
 // win rates come from the meta file's Limitless matrix for the deck's archetypeRef.
 import { loadJSON, h, markNav, showError, matrixLookup, winRate, verdict, fmtDate } from './common.js';
-import { parseCheatsheet, renderMarkdown, slug } from './markdown.js';
+import { parseCheatsheet, renderMarkdown, inline, slug } from './markdown.js';
 
 markNav();
 
@@ -64,6 +64,7 @@ async function main() {
         `Win rates are ${refName} results on Limitless online: ${capture.join(', ')}.`,
         sheet.meta.updated ? ` Notes updated ${fmtDate(sheet.meta.updated, { month: 'short', day: 'numeric', year: 'numeric' })}.` : ''
       ),
+      sheet.meta.credit ? h('p.cs-credit', { html: inline(sheet.meta.credit) }) : '',
       h(
         'div.cs-actions',
         h('button.btn.primary', { type: 'button', onclick: () => window.print() }, 'Print'),
@@ -114,7 +115,8 @@ function group(g, A, place, record) {
               rec && v.mark ? h('span.cs-mark', { 'aria-hidden': 'true' }, v.mark) : '',
               rec ? h('span.visually-hidden', ` win rate, ${v.label}`) : ''
             ),
-            h('p.cs-games', rec ? `${rec.n} games` : 'no games yet', p ? `, #${p.rank} in the meta` : '')
+            h('p.cs-games', rec ? `${rec.n} games` : 'no games yet', p ? `, #${p.rank}` : '', p ? h('span.cs-meta-word', ' in the meta') : ''),
+            d.order ? h(`p.cs-order.go-${d.order}`, `Go ${d.order}`) : ''
           ),
           notes(d.md)
         );
