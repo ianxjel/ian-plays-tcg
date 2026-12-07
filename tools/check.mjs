@@ -26,6 +26,7 @@ const CP = read('data/championship.json');
 for (const t of CP.tiers) if (!CP.groups.some((g) => g.id === t.group)) problems.push(`data/championship.json: tier ${t.id} has unknown group ${t.group}`);
 for (const [i, r] of (CP.extra || []).entries()) if (!tierFor(r.event, CP)) problems.push(`data/championship.json: extra[${i}] event "${r.event}" isn't a CP event`);
 const index = read('data/decks/index.json');
+const TECH_LOG = ['played', 'missed', 'skipped'];
 const files = readdirSync(new URL('data/decks/', root)).filter((f) => f.endsWith('.json') && f !== 'index.json');
 for (const f of files) {
   const d = read(`data/decks/${f}`);
@@ -42,6 +43,15 @@ for (const f of files) {
     if (!Number.isInteger(r.place) || r.place < 1) problems.push(`${where}: results[${i}] needs a whole-number place`);
     if (r.date && !/^\d{4}-\d{2}-\d{2}$/.test(r.date)) problems.push(`${where}: results[${i}] date should be YYYY-MM-DD`);
     if (!tierFor(r.event, CP)) problems.push(`${where}: results[${i}] event "${r.event}" isn't a CP event in data/championship.json (use League Challenge, League Cup, Regional, Special or International)`);
+  }
+  // Logged games: a meta deck id, or opp null with oppName for a deck outside the meta.
+  for (const [i, r] of (d.record || []).entries()) {
+    if (r.opp ? !A[r.opp] : !r.oppName) problems.push(`${where}: record[${i}] needs a known archetype id in "opp", or "opp": null with "oppName"`);
+    const n = ['w', 'l', 't'].map((k) => r[k] ?? 0);
+    if (!n.every((x) => Number.isInteger(x) && x >= 0) || !n.some((x) => x > 0)) problems.push(`${where}: record[${i}] needs whole-number w, l, t with at least one game`);
+    if (r.date && !/^\d{4}-\d{2}-\d{2}$/.test(r.date)) problems.push(`${where}: record[${i}] date should be YYYY-MM-DD`);
+    if (r.tech != null && !TECH_LOG.includes(r.tech)) problems.push(`${where}: record[${i}] tech should be one of ${TECH_LOG.join(', ')}`);
+    if (r.tech != null && !d.tech) problems.push(`${where}: record[${i}] logs a tech card but the deck has no "tech"`);
   }
 }
 for (const id of index) if (!files.includes(`${id}.json`)) problems.push(`data/decks/index.json lists "${id}" but the file is missing`);

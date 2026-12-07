@@ -38,6 +38,7 @@ async function main() {
     D.example ? h('div.banner', 'This is an example deck so you can see the layout. Your own decks will show up on ', h('a', { href: 'decks.html' }, 'My decks'), '.') : '',
     hero(fmt, simple, counts),
     matchupSection(),
+    gamesSection(),
     methodSection()
   );
   runSims(2000);
@@ -158,6 +159,56 @@ function myRecord(opp) {
   if (!recs.length) return null;
   const s = recs.reduce((a, r) => ({ w: a.w + (r.w || 0), l: a.l + (r.l || 0), t: a.t + (r.t || 0) }), { w: 0, l: 0, t: 0 });
   return s;
+}
+
+// Logged games, newest first. A deck with "tech" also counts how often that card made it into play when wanted.
+const TECH_TEXT = { played: 'in play', missed: 'wanted, missed', skipped: 'not needed' };
+
+function gamesSection() {
+  const recs = D.record || [];
+  if (!recs.length) return '';
+  const tot = recs.reduce((a, r) => ({ w: a.w + (r.w || 0), l: a.l + (r.l || 0), t: a.t + (r.t || 0) }), { w: 0, l: 0, t: 0 });
+  const games = tot.w + tot.l + tot.t;
+  const wanted = recs.filter((r) => r.tech === 'played' || r.tech === 'missed');
+  const made = wanted.filter((r) => r.tech === 'played').length;
+  const result = (r) => {
+    const n = (r.w || 0) + (r.l || 0) + (r.t || 0);
+    if (n > 1) return `${r.w || 0}-${r.l || 0}-${r.t || 0}`;
+    return r.w ? 'Win' : r.l ? 'Loss' : 'Tie';
+  };
+  return h(
+    'section.section',
+    h(
+      'div.section-head',
+      h(
+        'div',
+        h('h2', 'Your games'),
+        h(
+          'p.small',
+          `${tot.w}-${tot.l}-${tot.t} over ${games} logged game${games === 1 ? '' : 's'}.`,
+          D.tech && wanted.length ? ` ${D.tech} in play when you wanted it: ${made} of ${wanted.length}.` : ''
+        )
+      )
+    ),
+    h(
+      'ul.games-list',
+      [...recs]
+        .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+        .map((r) =>
+          h(
+            'li',
+            h(
+              'p.game-line',
+              h('b', result(r)),
+              ` vs ${A[r.opp]?.name || r.oppName}`,
+              r.date || r.event ? h('span.when', [r.date ? fmtDate(r.date) : '', r.date && r.event ? ', ' : '', r.event || ''].join('')) : '',
+              D.tech && r.tech ? h(`span.tech-tag.${r.tech}`, `${D.tech}: ${TECH_TEXT[r.tech]}`) : ''
+            ),
+            r.note ? h('p.game-note', r.note) : ''
+          )
+        )
+    )
+  );
 }
 
 function matchupSection() {
