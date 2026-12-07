@@ -457,6 +457,10 @@ table.heat.focused thead th.hl { color: var(--ink); font-weight: 800; }
 .tech-tag { padding: 0 6px; border: 1.5px solid var(--win); border-radius: 4px; font-size: 0.74rem; font-weight: 700; color: var(--win); }
 .tech-tag.missed { border-color: var(--lose); color: var(--lose); }
 .tech-tag.skipped { border-color: var(--line); color: var(--muted); }
+.compare { max-width: var(--measure); margin-top: 12px; }
+.compare h3 { margin: 0 0 2px; font-size: 1rem; }
+.compare .odds td { font-variant-numeric: tabular-nums; }
+.compare tr.total td { border-top: 1.5px solid var(--ink-soft); }
 
 /* Points page */
 .meter { height: 12px; background: var(--even); border-radius: 999px; overflow: hidden; }

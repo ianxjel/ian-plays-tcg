@@ -51,6 +51,7 @@ for (const f of files) {
   if (n.total !== 60) problems.push(`${where}: ${n.total} cards`);
   if (!F.formats.some((x) => x.id === d.format)) problems.push(`${where}: unknown format "${d.format}"`);
   if (d.archetypeRef && !A[d.archetypeRef]) problems.push(`${where}: unknown archetypeRef "${d.archetypeRef}"`);
+  if (d.compare && (d.compare === d.id || !files.includes(`${d.compare}.json`))) problems.push(`${where}: "compare" should name another deck file`);
   if (JSON.stringify(d).includes('TODO')) problems.push(`${where}: still has TODOs`);
   for (const k of Object.keys(d.matchups || {})) if (!A[k]) problems.push(`${where}: matchup for unknown archetype "${k}"`);
   for (const [i, r] of (d.results || []).entries()) {

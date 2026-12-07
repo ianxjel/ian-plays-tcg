@@ -9,7 +9,7 @@ markNav();
 const PILOT_SKILL = 0.6;
 
 const root = document.getElementById('deck');
-let D, A, F, META, CAL, SPEED, LOOK;
+let D, A, F, META, CAL, SPEED, LOOK, OTHER;
 const rows = {};
 
 async function main() {
@@ -27,6 +27,8 @@ async function main() {
   const fmt = F.formats.find((f) => f.id === D.format) || F.formats[F.formats.length - 1];
   META = await loadJSON(fmt.data);
   LOOK = matrixLookup(META, 'limitless');
+  // A test build can name another build to compare logged games with.
+  if (D.compare) OTHER = await loadJSON(`data/decks/${encodeURIComponent(D.compare)}.json`).catch(() => null);
   document.title = `${D.name} — Ian Plays TCG`;
 
   const parsed = parseList(D.list);
@@ -164,13 +166,52 @@ function myRecord(opp) {
 // Logged games, newest first. A deck with "tech" also counts how often that card made it into play when wanted.
 const TECH_TEXT = { played: 'in play', missed: 'wanted, missed', skipped: 'not needed' };
 
+function tally(recs) {
+  return recs.reduce((a, r) => ({ w: a.w + (r.w || 0), l: a.l + (r.l || 0), t: a.t + (r.t || 0) }), { w: 0, l: 0, t: 0 });
+}
+const wlt = (s) => (s.w + s.l + s.t ? `${s.w}-${s.l}-${s.t}` : '–');
+function techLine(deck) {
+  const wanted = (deck.record || []).filter((r) => r.tech === 'played' || r.tech === 'missed');
+  return { made: wanted.filter((r) => r.tech === 'played').length, wanted: wanted.length };
+}
+
+// Two test builds side by side: record against each opponent, overall, and how often each tech showed up.
+function compareBlock() {
+  if (!OTHER) return '';
+  const builds = [D, OTHER];
+  const key = (r) => r.opp || `name:${r.oppName}`;
+  const label = (k) => (k.startsWith('name:') ? k.slice(5) : A[k]?.name || k);
+  const opps = [...new Set(builds.flatMap((b) => (b.record || []).map(key)))].sort((a, b) => label(a).localeCompare(label(b)));
+  const by = (b, k) => tally((b.record || []).filter((r) => key(r) === k));
+  const techCell = (b) => {
+    const t = techLine(b);
+    return t.wanted ? `${t.made} of ${t.wanted}` : '–';
+  };
+  return h(
+    'div.compare',
+    h('h3', 'Test builds compared'),
+    h('p.small', 'Log every test game against the build you played, so the two records stay comparable.'),
+    h(
+      'table.odds',
+      h('thead', h('tr', h('th', 'Against'), h('th', D.name), h('th', h('a', { href: `deck.html?id=${encodeURIComponent(OTHER.id)}` }, OTHER.name)))),
+      h(
+        'tbody',
+        opps.map((k) => h('tr', h('td', label(k)), builds.map((b) => h('td', wlt(by(b, k)))))),
+        h('tr.total', h('td', 'All games'), builds.map((b) => h('td', h('b', wlt(tally(b.record || [])))))),
+        h('tr', h('td', 'Tech in play when wanted'), builds.map((b) => h('td', b.tech ? `${techCell(b)} (${b.tech})` : '–')))
+      )
+    )
+  );
+}
+
 function gamesSection() {
   const recs = D.record || [];
-  if (!recs.length) return '';
-  const tot = recs.reduce((a, r) => ({ w: a.w + (r.w || 0), l: a.l + (r.l || 0), t: a.t + (r.t || 0) }), { w: 0, l: 0, t: 0 });
+  if (!recs.length && !OTHER) return '';
+  if (!recs.length) return h('section.section', h('div.section-head', h('div', h('h2', 'Your games'), h('p.small', 'No games logged with this build yet.'))), compareBlock());
+  const tot = tally(recs);
   const games = tot.w + tot.l + tot.t;
-  const wanted = recs.filter((r) => r.tech === 'played' || r.tech === 'missed');
-  const made = wanted.filter((r) => r.tech === 'played').length;
+  const { made, wanted: nWanted } = techLine(D);
+  const wanted = { length: nWanted };
   const result = (r) => {
     const n = (r.w || 0) + (r.l || 0) + (r.t || 0);
     if (n > 1) return `${r.w || 0}-${r.l || 0}-${r.t || 0}`;
@@ -190,6 +231,7 @@ function gamesSection() {
         )
       )
     ),
+    compareBlock(),
     h(
       'ul.games-list',
       [...recs]

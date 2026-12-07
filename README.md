@@ -36,7 +36,7 @@ By hand:
    - `pokemon`: HP, `ex: true`, and `evolvesFrom` for each Pokémon. This builds the simplified list and the setup odds.
    - `lines`: the main attacker's evolution line and how many Energy it needs to attack.
    - `model`: what the simulator needs: attackers (HP, prizes, type, Weakness, damage), benched Pokémon that are easy gust targets, and how often you can gust.
-     Optional, for tech attackers (see `data/decks/hydrapple-chesnaught-ian.json`): `smartPick: true` on the model sends in whichever attacker one-shots their main attacker for the fewest prizes, and only then uses attackers marked `tech: true`. On an attacker: `thorns` (damage back on whatever damages it while Active, like Needly Armor; off under an evolved-Ability lock), `twice` (attacks twice while Festival Grounds is in play; the model's `festival.byTurn` gives the odds it's out, and an opponent model with `playsFestival: true` brings its own), `recoil` (damage to itself), `avail` (share of games the line is in play) and `max` (bodies per game).
+     Optional, for tech attackers (see `data/decks/hydrapple-chesnaught-ian.json`): `smartPick: true` on the model sends in whichever attacker one-shots their main attacker for the fewest prizes, and only then uses attackers marked `tech: true`. On an attacker: `thorns` (damage back on whatever damages it while Active, like Needly Armor; off under an evolved-Ability lock), `twice` (attacks twice while Festival Grounds is in play; the model's `festival.byTurn` gives the odds it's out, and an opponent model with `playsFestival: true` brings its own), `recoil` (damage to itself), `avail` (share of games the line is in play) and `max` (bodies per game). On the model, `shield: { name, from, lockedBy }` is a bench protector like Rabsca's Spherical Shield: while that Pokémon is in play (from your turn `from`, off under the `lockedBy` lock), the opponent's attack spread can't reach your bench, and their gusts value KOing it a little above its prizes.
    - `archetypeRef`: the closest meta deck id (e.g. `dragapult`), so the page can show that archetype's real results next to the sim.
    - `gameplan` and `matchups`: the written setup, turn plan and tips. Matchup keys are meta deck ids from `data/archetypes.json`.
 3. Check it: `node tools/check.mjs` and `node tools/sim-cli.mjs my-deck-id`.
@@ -65,7 +65,7 @@ Add results to the deck's `record` list and the deck page shows them in the "You
 ]
 ```
 
-Each entry also shows in the page's "Your games" list, newest first, with an optional `note`. A deck outside the meta goes in as `"opp": null` with `"oppName"`; it shows in the list but not in a matchup row. A deck testing a situational card can set `"tech": "Chesnaught"` and mark each game `"tech": "played"`, `"missed"` (wanted but not in play) or `"skipped"` (not needed); the page counts how often it made it into play when wanted.
+Each entry also shows in the page's "Your games" list, newest first, with an optional `note`. A deck outside the meta goes in as `"opp": null` with `"oppName"`; it shows in the list but not in a matchup row. A deck testing a situational card can set `"tech": "Chesnaught"` and mark each game `"tech": "played"`, `"missed"` (wanted but not in play) or `"skipped"` (not needed); the page counts how often it made it into play when wanted. Two test builds of the same deck can point at each other with `"compare": "<other deck id>"`; each deck page then shows both records side by side, by opponent.
 
 ## Update the meta
 
