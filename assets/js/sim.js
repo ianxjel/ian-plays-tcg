@@ -333,6 +333,11 @@ function takeTurn(side, opp, rng) {
       if (opp.next) cands.push({ mon: opp.next, where: 'gust' });
     }
     const fest = !!def.twice && festOn(side, opp, rng);
+    // Rabsca's Spherical Shield: while it's in play, attacks can't damage or put counters on the defender's bench.
+    // Checked as the attack starts, so a Phantom Dive that KOs Rabsca still has its spread blocked.
+    const sh = opp.m.shield;
+    const shielded = !!sh && opp.turn >= (sh.from ?? 2) && !(sh.lockedBy && opp.lockedKinds?.[sh.lockedBy]) && [opp.active, ...opp.bench, opp.next].some((m) => m && m.name === sh.name && m.hp > 0);
+    const worth = (c) => c.mon.prizes + (shielded && def.spread && c.mon.name === sh.name ? 0.75 : 0);
     for (const c of cands) {
       c.d = dmgTo(def, c.mon, roll, true, side);
       c.total = c.d + (c.mon.effectImmune || c.d === 0 ? 0 : ping);
@@ -373,7 +378,7 @@ function takeTurn(side, opp, rng) {
 
     let pick = cands
       .filter((c) => c.ko)
-      .sort((a, b) => b.mon.prizes - a.mon.prizes || (a.where === 'active' ? -1 : 1))[0];
+      .sort((a, b) => worth(b) - worth(a) || (a.where === 'active' ? -1 : 1))[0];
     if (pick && pick.where === 'gust') side.gusts--;
 
     let useAlt = false;
@@ -441,7 +446,8 @@ function takeTurn(side, opp, rng) {
     }
 
     // Bench spread (e.g. Phantom Dive's 6 damage counters).
-    if (def.spread && rng() < (def.spreadP ?? 1)) {
+    if (def.spread && shielded) side.stats.shielded = (side.stats.shielded || 0) + 1;
+    else if (def.spread && rng() < (def.spreadP ?? 1)) {
       const amt = def.spread;
       const targets = [...opp.bench, ...(opp.next ? [opp.next] : [])].filter((m) => !m.effectImmune);
       const koable = targets.filter((m) => m.hp <= amt).sort((a, b) => b.prizes - a.prizes);
