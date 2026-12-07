@@ -2,7 +2,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { parseList, countCards } from '../assets/js/decklist.js';
 import { tierFor } from '../assets/js/cp.js';
-import { splitChapters, parseCheatsheet, cheatsheetSteps, CHEATSHEET_TONES, CHEATSHEET_STEPS, CHEATSHEET_ORDERS } from '../assets/js/markdown.js';
+import { splitChapters, parseCheatsheet, cheatsheetSteps, CHEATSHEET_TONES, CHEATSHEET_STEPS, CHEATSHEET_ORDERS, CHEATSHEET_BUILDS } from '../assets/js/markdown.js';
 import { formatState } from '../assets/js/common.js';
 
 const root = new URL('..', import.meta.url);
@@ -108,6 +108,9 @@ for (const f of sheets) {
       else if (seen.has(k.id)) problems.push(`${where}: ${k.id} appears twice`);
       seen.add(k.id);
       if (!CHEATSHEET_ORDERS.includes(k.order)) problems.push(`${where}: "${k.name}" needs the turn order after its id, e.g. {${k.id || 'deck-id'} first} or {${k.id || 'deck-id'} second}`);
+      if (s.meta.tech && !CHEATSHEET_BUILDS.includes(k.build))
+        problems.push(`${where}: "${k.name}" needs whether to build ${s.meta.tech} after the turn order: one of ${CHEATSHEET_BUILDS.join(', ')}`);
+      if (!s.meta.tech && k.build) problems.push(`${where}: "${k.name}" has "${k.build}" but the front matter has no tech card`);
       const steps = cheatsheetSteps(k.md);
       if (steps.join('|') !== CHEATSHEET_STEPS.join('|'))
         problems.push(`${where}: "${k.name}" needs one "- **Step:** text" line for each of ${CHEATSHEET_STEPS.join(', ')}, in that order (found ${steps.join(', ') || 'none'})`);

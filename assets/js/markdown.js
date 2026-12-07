@@ -75,12 +75,15 @@ export function splitChapters(md) {
 //   intro Markdown (before the first ##)
 //   ## Group title {tone}        a type of matchup; the tone colors its band
 //   short note for the group
-//   ### Deck name {archetype-id first|second}
+//   ### Deck name {archetype-id first|second [build|maybe|skip]}
 //                                one row per meta deck, with the turn order to choose, then its plan:
-//                                one "- **Step:** text" line per step in CHEATSHEET_STEPS, in that order
+//                                one "- **Step:** text" line per step in CHEATSHEET_STEPS, in that order.
+//                                The optional last word says whether to build the sheet's tech card
+//                                (front matter "tech: Chesnaught"); when tech is set every row needs one.
 export const CHEATSHEET_TONES = ['violet', 'orange', 'sky', 'rose', 'green', 'plum', 'sand', 'yellow', 'gray'];
 export const CHEATSHEET_STEPS = ['Plan', 'Setup', 'Attack', 'Prizes', 'Watch'];
 export const CHEATSHEET_ORDERS = ['first', 'second'];
+export const CHEATSHEET_BUILDS = ['build', 'maybe', 'skip'];
 
 // The step labels of a deck row, in order: "- **Plan:** …" lines.
 export function cheatsheetSteps(md) {
@@ -104,8 +107,8 @@ export function parseCheatsheet(md) {
     const note = rows.shift().trim();
     const decks = rows.map((r) => {
       const n = r.indexOf('\n');
-      const [name, id = null, order = null] = braced(n < 0 ? r : r.slice(0, n));
-      return { name, id, order, md: n < 0 ? '' : r.slice(n + 1).trim() };
+      const [name, id = null, order = null, build = null] = braced(n < 0 ? r : r.slice(0, n));
+      return { name, id, order, build, md: n < 0 ? '' : r.slice(n + 1).trim() };
     });
     return { title, tone, note, decks };
   });

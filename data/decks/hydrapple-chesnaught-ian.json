@@ -310,6 +310,7 @@
   "matchups": {
     "mega-rayquaza": {
       "setup": [
+        "Skip Chesnaught: they replay Legendary Pyroduct before attacking, which turns off Needly Armor.",
         "Hold a Forest of Vitality: they play four Legendary Pyroduct, which shuts off Meganium, Hydrapple ex and Chesnaught's Abilities."
       ],
       "turns": [
@@ -325,6 +326,7 @@
     },
     "dragapult": {
       "setup": [
+        "Chesnaught: maybe. Build it once Meganium and Hydrapple ex are set, for the Impound trap and 340 on a Dragapult ex.",
         "Start both Meganium lines and keep Applin and Chespin in hand until they can evolve: Phantom Dive's 6 counters KO an Applin (40), and a Chespin or Chikorita (70) once Munkidori adds 3."
       ],
       "turns": [
@@ -340,12 +342,13 @@
     },
     "basic-box": {
       "setup": [
+        "Skip Chesnaught: their Legendary Pyroduct turns off Needly Armor.",
         "They attack from turn 1 with big Basics. Ogerpon first, Meganium second."
       ],
       "turns": [
         "Turn 2: Ogerpon attacks with 3 Grass. Raging Bolt ex usually carries 3+ Energy, so even without Meganium it's 30 + 30 × 6 = 210.",
         "Turn 3: with Meganium, the same Ogerpon does 300 into a 3-Energy Raging Bolt ex (240) or Mega Kangaskhan ex (300).",
-        "Gust Lillie's Clefairy ex (190) when it shows up: one Myriad Leaf Shower takes it, or Impound traps it at 30 HP (Latias ex can't free a Pokémon that can't retreat)."
+        "Gust Lillie's Clefairy ex (190) when it shows up: one Myriad Leaf Shower takes it."
       ],
       "tips": [
         "Their Legendary Pyroduct turns off Needly Armor, so lean on Ogerpon here.",
@@ -355,6 +358,7 @@
     },
     "slowking": {
       "setup": [
+        "Build Chesnaught: it gives up 1 prize, and Impound or Needly Armor KOs a Slowking.",
         "Slowking (120 HP) is single-prize; you give up 2 per Ogerpon KO. Chesnaught gives up 1."
       ],
       "turns": [
@@ -370,6 +374,7 @@
     },
     "ogerpon-meganium-hydrapple": {
       "setup": [
+        "Chesnaught: maybe. Build it once your Meganium is set: an Impounded Ogerpon ex that hits it dies.",
         "The mirror is a Meganium race. Get yours down first and gust theirs."
       ],
       "turns": [
@@ -385,6 +390,7 @@
     },
     "n-zoroark": {
       "setup": [
+        "Build Chesnaught: Impound KOs a Zoroark ex for 1 prize (Pecharunt ex stops the trap, not the KO).",
         "N's Zoroark ex (280 HP) is Weak to Grass, so you don't need Meganium to win trades."
       ],
       "turns": [
@@ -400,6 +406,7 @@
     },
     "alakazam-dudunsparce": {
       "setup": [
+        "Build Chesnaught as a 1-prize attacker: Impound KOs Alakazam, though Powerful Hand never triggers Needly Armor.",
         "Alakazam's damage grows with their hand. Judge and Unfair Stamp are your best cards here."
       ],
       "turns": [
@@ -415,6 +422,7 @@
     },
     "talonflame-dusknoir": {
       "setup": [
+        "Chesnaught: maybe. An Impounded Talonflame ex that hits it takes 280; Cursed Blast never triggers Needly Armor.",
         "Their Ignition Energy is discarded at the end of their turn, so their Active often has little Energy when you attack."
       ],
       "turns": [
@@ -430,6 +438,7 @@
     },
     "mega-excadrill": {
       "setup": [
+        "Skip Chesnaught: Excadrill resists Grass, so Impound plus Needly Armor is 310, short of 340.",
         "Mega Excadrill ex needs lots of Metal Energy on it, and Myriad Leaf Shower counts those."
       ],
       "turns": [
@@ -444,6 +453,7 @@
     },
     "dhelmise": {
       "setup": [
+        "Build Chesnaught: it survives Vengeful Anchor and Needly Armor KOs the Dhelmise.",
         "Dhelmise (140 HP) is single-prize. Their Dudunsparce ex's Tenacious Tail does 60 for each of your Pokémon ex in play; Chesnaught isn't one."
       ],
       "turns": [

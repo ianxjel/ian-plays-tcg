@@ -81,7 +81,7 @@ async function main() {
     h(
       'div.cs-sheet',
       h('div.cs-cols', { 'aria-hidden': 'true' }, h('span', 'Type of matchup'), h('span', 'Deck'), h('span', 'Notes')),
-      sheet.groups.map((g) => group(g, A, place, record))
+      sheet.groups.map((g) => group(g, A, place, record, sheet.meta.tech))
     )
   );
 
@@ -89,7 +89,14 @@ async function main() {
   if (target) target.scrollIntoView();
 }
 
-function group(g, A, place, record) {
+// The tag for a sheet's tech card (front matter "tech"), e.g. "Build Chesnaught".
+const BUILD = {
+  build: (t) => `Build ${t}`,
+  maybe: (t) => `${t}: maybe`,
+  skip: (t) => `Skip ${t}`,
+};
+
+function group(g, A, place, record, tech) {
   const share = g.decks.reduce((s, d) => s + (place.get(d.id)?.share || 0), 0);
   const count = `${g.decks.length} ${g.decks.length === 1 ? 'deck' : 'decks'}${share ? `, ${share.toFixed(1)}% of the field` : ''}`;
   return h(
@@ -116,7 +123,8 @@ function group(g, A, place, record) {
               rec ? h('span.visually-hidden', ` win rate, ${v.label}`) : ''
             ),
             h('p.cs-games', rec ? `${rec.n} games` : 'no games yet', p ? `, #${p.rank}` : '', p ? h('span.cs-meta-word', ' in the meta') : ''),
-            d.order ? h(`p.cs-order.go-${d.order}`, `Go ${d.order}`) : ''
+            d.order ? h(`p.cs-order.go-${d.order}`, `Go ${d.order}`) : '',
+            tech && BUILD[d.build] ? h(`p.cs-build.${d.build}`, BUILD[d.build](tech)) : ''
           ),
           notes(d.md)
         );
