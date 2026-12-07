@@ -161,11 +161,11 @@ function renderEvents(meta) {
   section.hidden = !ev;
   if (!ev) return;
   document.getElementById('events-sub').textContent = `${ev.name}, ${fmtDay(ev.date)}. ${ev.players.toLocaleString()} players.`;
-  const top8 = ev.top.slice(0, 8);
+  const top8 = ev.top.filter(([place]) => place <= 8);
   const counts = {};
-  for (const [, , , id] of ev.top.slice(0, 16)) counts[id] = (counts[id] || 0) + 1;
+  for (const [place, , , id] of ev.top) if (place <= 16) counts[id] = (counts[id] || 0) + 1;
   const most = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
-  const name = (id) => (A[id] ? A[id].name : id);
+  const name = (id) => (A[id] ? A[id].name : (ev.labels || {})[id] || id);
   const lead = `${name(top8[0][3])} won. ${name(most[0])} put ${most[1]} decks in the top 16.`;
   document.getElementById('events-body').replaceChildren(
     h('p', lead),
@@ -176,7 +176,7 @@ function renderEvents(meta) {
         h('li.list-line', { style: { padding: '10px 16px' } }, h('span', h('strong', `${place}. ${name(id)}`), h('span.detail', `${player} (${country})`)))
       )
     ),
-    h('p.small', { style: { marginTop: '8px' } }, h('a', { href: ev.decklists || ev.url, target: '_blank', rel: 'noopener' }, 'Top decklists on Limitless'))
+    h('p.small', { style: { marginTop: '8px' } }, h('a', { href: ev.decklists || ev.url, target: '_blank', rel: 'noopener' }, 'Top decklists on Limitless'), ev.note ? ` ${ev.note}` : '')
   );
 }
 

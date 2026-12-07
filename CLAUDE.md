@@ -7,7 +7,7 @@ This repo is Ian's Pokémon TCG site: a static site (no build, no dependencies) 
 Use both Limitless and Trainer Hill for meta data.
 
 - Limitless online results for a format: `https://play.limitlesstcg.com/decks?format=standard&set=<SET>` (e.g. `DLR`). Each deck has `/matchups` with the same query string.
-- Limitless major events: `https://limitlesstcg.com/decks`.
+- Limitless major events: `https://limitlesstcg.com/decks`. Tournament pages can be stale copies for a day after decklists post; a card's decklists page (e.g. `limitlesstcg.com/cards/MEG/114/decklists` for Boss's Orders) lists the newest event's placings and decks first. Add each major to the meta file's `events` (newest first).
 - Card text: search `limitlesstcg.com` for the card (card pages may not fetch directly; search snippets include the text).
 - Trainer Hill renders in the browser, so fetching returns "Loading…". Use web search restricted to `trainerhill.com` (e.g. "trainerhill decklist <deck> matchups"); the indexed snippets contain the matchup rows and meta shares. Trainer Hill counts a tie as one third of a win.
 

@@ -17,6 +17,11 @@
       "label": "LAIC 2026–27 (Limitless)",
       "url": "https://limitlesstcg.com/tournaments/574",
       "note": "Latin America International Championships, São Paulo, Nov 20–22, 2026: 2,646 players, first major event with Delta Reign legal."
+    },
+    "vegas": {
+      "label": "Las Vegas Regional (Limitless)",
+      "url": "https://limitlesstcg.com/tournaments/587",
+      "note": "Regional Championship Las Vegas, Dec 4–6, 2026: 2,876 players. Placings and decks from Limitless's published decklists, read Dec 7."
     }
   },
   "top": [
@@ -2793,6 +2798,201 @@
     ]
   },
   "events": [
+    {
+      "name": "Regional Las Vegas, NV",
+      "date": "2026-12-05",
+      "players": 2876,
+      "url": "https://limitlesstcg.com/tournaments/587",
+      "decklists": "https://limitlesstcg.com/tournaments/587/decklists",
+      "labels": {
+        "mega-venusaur": "Mega Venusaur",
+        "cynthias-garchomp": "Cynthia's Garchomp",
+        "alakazam-dusknoir": "Alakazam Dusknoir"
+      },
+      "note": "Top 32 from Limitless's published decklists (Dec 7); no lists were found for 10th and 30th.",
+      "top": [
+        [
+          1,
+          "Evan Kirkpatrick",
+          "US",
+          "basic-box"
+        ],
+        [
+          2,
+          "Kurt Raymond",
+          "US",
+          "n-zoroark"
+        ],
+        [
+          3,
+          "Noah Sakadjian",
+          "US",
+          "n-zoroark"
+        ],
+        [
+          4,
+          "James Kowalski",
+          "US",
+          "basic-box"
+        ],
+        [
+          5,
+          "Shashi Naraine",
+          "CA",
+          "mega-excadrill"
+        ],
+        [
+          6,
+          "Richard Anderson",
+          "US",
+          "slowking"
+        ],
+        [
+          7,
+          "Shoichi Saito",
+          "JP",
+          "dragapult"
+        ],
+        [
+          8,
+          "Maxwell Wyatt",
+          "US",
+          "mega-rayquaza"
+        ],
+        [
+          9,
+          "Nicholas Cucinelli",
+          "US",
+          "basic-box"
+        ],
+        [
+          11,
+          "Hiroyuki Iida",
+          "JP",
+          "rockets-honchkrow"
+        ],
+        [
+          12,
+          "Hunter Hufstutler",
+          "US",
+          "alakazam-dusknoir"
+        ],
+        [
+          13,
+          "Ryuki Okada",
+          "JP",
+          "mega-excadrill"
+        ],
+        [
+          14,
+          "Jack Kolbert",
+          "US",
+          "dragapult"
+        ],
+        [
+          15,
+          "Lucas Tong",
+          "US",
+          "basic-box"
+        ],
+        [
+          16,
+          "Sebastian Lashmet",
+          "US",
+          "ogerpon-meganium-hydrapple"
+        ],
+        [
+          17,
+          "Grant Manley",
+          "US",
+          "mega-venusaur"
+        ],
+        [
+          18,
+          "Andrew Betton",
+          "US",
+          "alakazam-dudunsparce"
+        ],
+        [
+          19,
+          "Asher Kier",
+          "US",
+          "dragapult"
+        ],
+        [
+          20,
+          "Andrew Girdwood",
+          "US",
+          "cynthias-garchomp"
+        ],
+        [
+          21,
+          "Grant Shen",
+          "US",
+          "mega-venusaur"
+        ],
+        [
+          22,
+          "Gabe Shumway",
+          "US",
+          "mega-excadrill"
+        ],
+        [
+          23,
+          "Cerys Jones",
+          "US",
+          "alakazam-dudunsparce"
+        ],
+        [
+          24,
+          "Brent Tonisson",
+          "AU",
+          "dragapult"
+        ],
+        [
+          25,
+          "Justin Stites",
+          "US",
+          "sharpedo-toxtricity"
+        ],
+        [
+          26,
+          "Asher Johnson",
+          "US",
+          "alakazam-dudunsparce"
+        ],
+        [
+          27,
+          "Ethan Hegyi",
+          "US",
+          "crustle"
+        ],
+        [
+          28,
+          "Kevin Kim",
+          "US",
+          "basic-box"
+        ],
+        [
+          29,
+          "Ryan Antonucci",
+          "US",
+          "dragapult"
+        ],
+        [
+          31,
+          "Jordan Nelle",
+          "US",
+          "dragapult"
+        ],
+        [
+          32,
+          "Michael Berry",
+          "US",
+          "dragapult-dusknoir"
+        ]
+      ]
+    },
     {
       "name": "LAIC 2026–27, São Paulo",
       "date": "2026-11-20",

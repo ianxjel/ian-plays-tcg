@@ -16,6 +16,20 @@ for (const f of F.formats) {
   for (const t of [...m.top, ...(m.next || [])]) if (!A[t.id]) problems.push(`${f.data}: unknown archetype "${t.id}"`);
   for (const [src, recs] of Object.entries(m.matrix || {}))
     for (const r of recs) for (const id of [r[0], r[1]]) if (!A[id]) problems.push(`${f.data} ${src}: unknown archetype "${id}"`);
+  // Major events: newest first; each placing is a known archetype or one named in the event's "labels".
+  let prev = '9999';
+  for (const [i, ev] of (m.events || []).entries()) {
+    const where = `${f.data} events[${i}] (${ev.name})`;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(ev.date || '')) problems.push(`${where}: date should be YYYY-MM-DD`);
+    else if (ev.date > prev) problems.push(`${where}: events should be newest first`);
+    prev = ev.date || prev;
+    let last = 0;
+    for (const [place, player, , id] of ev.top || []) {
+      if (!Number.isInteger(place) || place <= last) problems.push(`${where}: placings should be whole numbers in order (${player})`);
+      last = place;
+      if (!A[id] && !ev.labels?.[id]) problems.push(`${where}: "${id}" (${player}) isn't an archetype or in "labels"`);
+    }
+  }
 }
 for (const [id, a] of Object.entries(A)) {
   const mdl = a.model;

@@ -70,7 +70,7 @@ Each entry also shows in the page's "Your games" list, newest first, with an opt
 ## Update the meta
 
 - `data/formats.json`: formats and set changes (release and tournament-legal dates). The countdown and format rail read this.
-- `data/meta/<format>.json`: the top 10 (`top`) and ranks 11 to 20 (`next`, with its own `nextCaptured` date) with shares from Limitless and Trainer Hill, and the matchup matrices.
+- `data/meta/<format>.json`: the top 10 (`top`) and ranks 11 to 20 (`next`, with its own `nextCaptured` date) with shares from Limitless and Trainer Hill, and the matchup matrices. `events` lists major events newest first (the meta page shows the first): `top` rows are `[place, player, country, deck id]`, a deck outside the archetypes gets a display name in `labels`, and `note` prints under the list.
 - `data/archetypes.json`: one profile per meta deck: how it plays, how to beat it, a sample list, and the simulator model. The guide pages' matchup notes are worked out from these profiles by `assets/js/insights.js`, so getting HP, damage, Weakness, prizes and flags right there is what keeps the guides right.
 
 After changing meta data or archetype models, run `node tools/calibrate.mjs` to re-check the simulator against real results. It rewrites `data/sim-calibration.json`.
