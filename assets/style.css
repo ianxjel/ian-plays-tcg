@@ -539,6 +539,10 @@ a.btn { display: inline-block; text-decoration: none; }
 .cs-games { margin: 4px 0 0; font-size: 0.78rem; color: var(--muted); }
 .cs-order { justify-self: start; display: inline-block; margin: 8px 0 0; padding: 1px 8px; border: 1.5px solid var(--tone-deep); border-radius: 999px; font-size: 0.74rem; font-weight: 800; color: var(--tone-deep); }
 .cs-order.go-second { background: var(--tone-deep); color: #fff; }
+.cs-build { display: block; width: fit-content; margin: 6px 0 0; padding: 1px 8px; border: 1.5px solid var(--win); border-radius: 4px; font-size: 0.74rem; font-weight: 800; color: var(--win); }
+.cs-build.build { background: var(--win); color: #fff; }
+.cs-build.maybe { border-style: dashed; }
+.cs-build.skip { border-color: var(--line); color: var(--muted); font-weight: 600; }
 .cs-notes { padding: 11px 16px 12px; font-size: 0.92rem; line-height: 1.45; }
 .cs-notes ul { margin: 0; padding-left: 1.1em; }
 .cs-notes li { margin: 0 0 5px; }
@@ -566,6 +570,7 @@ a.btn { display: inline-block; text-decoration: none; }
   .cs-wr { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
   .cs-games { margin-top: 2px; }
   .cs-order { margin-top: 4px; }
+  .cs-build { grid-column: 1; margin-top: 4px; }
   .cs-step { grid-template-columns: 3.4rem minmax(0, 1fr); column-gap: 8px; }
 }
 @media screen and (max-width: 480px) {
@@ -609,6 +614,7 @@ a.btn { display: inline-block; text-decoration: none; }
   .cs-wr { grid-column: 1; grid-row: 2; }
   .cs-order { grid-column: 2; grid-row: 2; }
   .cs-games { grid-column: 1 / -1; grid-row: 3; }
+  .cs-build { grid-column: 1 / -1; grid-row: 4; }
   .cs-meta-word { display: none; }
   .cs-deck-head h3 { font-size: 7.4pt; }
   .cs-deck-head h3 a { text-decoration-thickness: 1.5px; text-underline-offset: 2px; }
@@ -616,6 +622,7 @@ a.btn { display: inline-block; text-decoration: none; }
   .cs-mark { display: none; }
   .cs-games { margin-top: 1px; font-size: 6pt; line-height: 1.2; }
   .cs-order { justify-self: end; margin: 0; padding: 0 3px; border-width: 1px; font-size: 5.6pt; white-space: nowrap; }
+  .cs-build { margin: 2px 0 0; padding: 0 3px; border-width: 1px; border-radius: 2px; font-size: 5.6pt; white-space: nowrap; }
   .cs-notes { padding: 2px 6px 3px; font-size: 6.9pt; line-height: 1.17; }
   .cs-notes ul { padding-left: 1em; }
   .cs-notes li { margin-bottom: 1px; }
