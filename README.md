@@ -65,6 +65,8 @@ Add results to the deck's `record` list and the deck page shows them in the "You
 ]
 ```
 
+Each entry also shows in the page's "Your games" list, newest first, with an optional `note`. A deck outside the meta goes in as `"opp": null` with `"oppName"`; it shows in the list but not in a matchup row. A deck testing a situational card can set `"tech": "Chesnaught"` and mark each game `"tech": "played"`, `"missed"` (wanted but not in play) or `"skipped"` (not needed); the page counts how often it made it into play when wanted.
+
 ## Update the meta
 
 - `data/formats.json`: formats and set changes (release and tournament-legal dates). The countdown and format rail read this.

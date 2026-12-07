@@ -449,6 +449,14 @@ table.heat.focused thead th.hl { color: var(--ink); font-weight: 800; }
 .trophy .event { color: var(--ink-soft); }
 .trophy .event::before { content: '· '; }
 .results-list { margin: 8px 0 0; padding-left: 20px; }
+.games-list { list-style: none; margin: 12px 0 0; padding: 0; max-width: var(--measure); }
+.games-list li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.game-line { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; row-gap: 4px; }
+.game-line .when { font-size: 0.8rem; color: var(--muted); }
+.game-note { margin: 4px 0 0; font-size: 0.9rem; color: var(--muted); }
+.tech-tag { padding: 0 6px; border: 1.5px solid var(--win); border-radius: 4px; font-size: 0.74rem; font-weight: 700; color: var(--win); }
+.tech-tag.missed { border-color: var(--lose); color: var(--lose); }
+.tech-tag.skipped { border-color: var(--line); color: var(--muted); }
 
 /* Points page */
 .meter { height: 12px; background: var(--even); border-radius: 999px; overflow: hidden; }

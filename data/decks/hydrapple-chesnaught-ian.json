@@ -468,7 +468,20 @@
       ]
     }
   },
-  "record": [],
+  "record": [
+    {
+      "opp": null,
+      "oppName": "Mega Venusaur Ogerpon",
+      "w": 1,
+      "l": 0,
+      "t": 0,
+      "event": "TCG Live",
+      "date": "2026-12-07",
+      "tech": "played",
+      "note": "Went second, won 6-3. Turn 2: Hydrapple ex through their Forest, Boss's Orders on their Chikorita. Turn 4: Dawn and Forest took the Active Chespin (Energy already on it) to Chesnaught; Impound left their Ogerpon ex on 50, it attacked anyway and Needly Armor's 120 KO'd it. Meowth ex found the last Boss's Orders after their Judge."
+    }
+  ],
   "cheatsheet": true,
+  "tech": "Chesnaught",
   "results": []
 }
