@@ -1,0 +1,464 @@
+{
+  "id": "hydrapple-chesnaught-ian",
+  "name": "Hydrapple Chesnaught",
+  "format": "tef-dlr",
+  "status": "testing",
+  "created": "2026-12-07",
+  "summary": "Ogerpon, Meganium and Hydrapple ex with a 1-1-1 Chesnaught. Needly Armor puts 3 damage counters on whatever damages the Active Chesnaught for each Grass on it, and Meganium doubles that; Impound (160) stops the Defending Pokémon retreating. Zinnia's Trust swaps Chesnaught in and out past its Retreat 4.",
+  "archetypeRef": "ogerpon-meganium-hydrapple",
+  "list": "Pokémon: 22\n2 Applin TWM 17\n2 Dipplin TWM 170\n2 Hydrapple ex SCR 167\n1 Celebi MEG 12\n2 Chikorita MEG 8\n2 Bayleef MEG 9\n2 Meganium MEG 10\n1 Teal Mask Ogerpon TWM 190\n3 Teal Mask Ogerpon SVP 166\n1 Fezandipiti ex SFA 84\n1 Meowth ex POR 107\n1 Chespin CRI 5\n1 Quilladin CRI 6\n1 Chesnaught CRI 7\n\nTrainer: 26\n4 Lillie's Determination MEG 184\n2 Boss's Orders LOR-TG 24\n1 Briar SCR 163\n1 Judge PAF 228\n1 Dawn PFL 129\n1 Lana's Aid TWM 155\n1 Team Rocket's Petrel DRI 226\n1 Zinnia's Trust DLR 103\n4 Bug Catching Set TWM 143\n4 Ultra Ball BRS 186\n1 Night Stretcher SSP 251\n1 Poké Pad POR 113\n1 Unfair Stamp TWM 165\n3 Forest of Vitality POR 109\n\nEnergy: 12\n12 Basic {G} Energy SVE 1",
+  "pokemon": {
+    "Applin": {
+      "hp": 40
+    },
+    "Dipplin": {
+      "evolvesFrom": "Applin",
+      "hp": 80
+    },
+    "Hydrapple ex": {
+      "evolvesFrom": "Dipplin",
+      "hp": 330,
+      "ex": true
+    },
+    "Celebi": {
+      "hp": 80
+    },
+    "Chikorita": {
+      "hp": 70
+    },
+    "Bayleef": {
+      "evolvesFrom": "Chikorita",
+      "hp": 110
+    },
+    "Meganium": {
+      "evolvesFrom": "Bayleef",
+      "hp": 160
+    },
+    "Teal Mask Ogerpon": {
+      "hp": 210,
+      "ex": true
+    },
+    "Fezandipiti ex": {
+      "hp": 210,
+      "ex": true
+    },
+    "Meowth ex": {
+      "hp": 170,
+      "ex": true
+    },
+    "Chespin": {
+      "hp": 70
+    },
+    "Quilladin": {
+      "evolvesFrom": "Chespin",
+      "hp": 100
+    },
+    "Chesnaught": {
+      "evolvesFrom": "Quilladin",
+      "hp": 180
+    }
+  },
+  "lines": [
+    {
+      "basic": "Teal Mask Ogerpon",
+      "energy": 3,
+      "accel": 1
+    },
+    {
+      "basic": "Applin",
+      "stage1": "Dipplin",
+      "stage2": "Hydrapple ex",
+      "energy": 2
+    }
+  ],
+  "model": {
+    "starter": {
+      "name": "Chikorita",
+      "hp": 70,
+      "prizes": 1,
+      "weakness": "Fire"
+    },
+    "attackers": [
+      {
+        "name": "Teal Mask Ogerpon ex",
+        "hp": 210,
+        "prizes": 2,
+        "type": "Grass",
+        "weakness": "Fire",
+        "ex": true,
+        "weight": 0.6,
+        "dmg": {
+          "base": 120,
+          "ramp": [
+            0,
+            90,
+            150
+          ],
+          "perOppEnergy": 30
+        },
+        "energy": 3
+      },
+      {
+        "name": "Hydrapple ex",
+        "hp": 330,
+        "prizes": 2,
+        "type": "Grass",
+        "weakness": "Fire",
+        "ex": true,
+        "weight": 0.4,
+        "dmg": {
+          "base": 180,
+          "ramp": [
+            0,
+            90,
+            150
+          ]
+        },
+        "energy": 3
+      },
+      {
+        "name": "Meganium",
+        "hp": 160,
+        "prizes": 1,
+        "type": "Grass",
+        "weakness": "Fire",
+        "tech": true,
+        "weight": 0.1,
+        "dmg": {
+          "base": 140
+        },
+        "energy": 4,
+        "max": 2
+      },
+      {
+        "name": "Dipplin",
+        "hp": 80,
+        "prizes": 1,
+        "type": "Grass",
+        "weakness": "Fire",
+        "tech": true,
+        "weight": 0.1,
+        "dmg": {
+          "base": 80,
+          "ramp": [
+            0,
+            20
+          ]
+        },
+        "energy": 1,
+        "twice": true,
+        "max": 2
+      },
+      {
+        "name": "Chesnaught",
+        "hp": 180,
+        "prizes": 1,
+        "type": "Grass",
+        "weakness": "Fire",
+        "tech": true,
+        "weight": 0.15,
+        "dmg": {
+          "base": 160
+        },
+        "energy": 3,
+        "thorns": 150,
+        "avail": 0.6,
+        "max": 2
+      }
+    ],
+    "bench": [
+      {
+        "name": "Chikorita",
+        "hp": 70,
+        "prizes": 1,
+        "p": 0.5,
+        "weakness": "Fire",
+        "line": true
+      },
+      {
+        "name": "Bayleef",
+        "hp": 110,
+        "prizes": 1,
+        "p": 0.4,
+        "weakness": "Fire",
+        "line": true
+      },
+      {
+        "name": "Meganium",
+        "hp": 160,
+        "prizes": 1,
+        "p": 0.6,
+        "weakness": "Fire"
+      },
+      {
+        "name": "Applin",
+        "hp": 40,
+        "prizes": 1,
+        "p": 0.35,
+        "weakness": "Fire",
+        "line": true
+      },
+      {
+        "name": "Celebi",
+        "hp": 80,
+        "prizes": 1,
+        "p": 0.25,
+        "weakness": "Fire"
+      },
+      {
+        "name": "Dipplin",
+        "hp": 80,
+        "prizes": 1,
+        "p": 0.5,
+        "weakness": "Fire",
+        "line": true
+      },
+      {
+        "name": "Meowth ex",
+        "hp": 170,
+        "prizes": 2,
+        "p": 0.7
+      },
+      {
+        "name": "Fezandipiti ex",
+        "hp": 210,
+        "prizes": 2,
+        "p": 0.4
+      },
+      {
+        "name": "Chespin",
+        "hp": 70,
+        "prizes": 1,
+        "p": 0.25,
+        "weakness": "Fire",
+        "line": true
+      },
+      {
+        "name": "Quilladin",
+        "hp": 100,
+        "prizes": 1,
+        "p": 0.15,
+        "weakness": "Fire",
+        "line": true
+      }
+    ],
+    "speed": {
+      "first": [
+        0,
+        0.6,
+        0.86,
+        0.94,
+        0.97
+      ],
+      "second": [
+        0.3,
+        0.72,
+        0.9,
+        0.95,
+        0.98
+      ]
+    },
+    "consistency": 0.86,
+    "gust": 0.45,
+    "stock": 6,
+    "heal": 20,
+    "reliesOn": {
+      "evolved": 0.4
+    },
+    "benchPrep": 0.65,
+    "setupFragility": 0.35,
+    "disrupt": {
+      "hand": 0.15
+    },
+    "energyFragility": 0.3,
+    "smartPick": true,
+    "early": {
+      "name": "Dipplin",
+      "hp": 80,
+      "prizes": 1,
+      "type": "Grass",
+      "weakness": "Fire",
+      "p": 0.3,
+      "dmg": {
+        "base": 50,
+        "sd": 10
+      },
+      "twice": true
+    }
+  },
+  "gameplan": {
+    "setup": [
+      "Open Celebi going second: Traverse Time finds Bayleef, Meganium and Forest of Vitality. Going first, start Teal Mask Ogerpon ex and Teal Dance right away. There's only one Celebi now.",
+      "Bench Chikorita and Applin on turn one. Hold Chespin until Forest of Vitality or Dawn can take it to Chesnaught in one turn: Dawn finds all three pieces.",
+      "Every Pokémon in the deck is Weak to Fire."
+    ],
+    "turns": [
+      "Turn 1: Teal Dance on a benched Ogerpon, Chikorita and Applin down. Celebi's Traverse Time if you're going second.",
+      "Turn 2: Forest of Vitality, then Bayleef. Second Ogerpon with Teal Dance; Ogerpon can attack with three Grass.",
+      "Turn 3: Meganium. Now each Basic Grass counts as two, for Ogerpon, Hydrapple ex and Chesnaught alike.",
+      "Turn 4 on: Hydrapple ex walls against big attackers; Chesnaught goes in front against single-prize attackers and anything you've trapped with Impound."
+    ],
+    "tips": [
+      "Needly Armor: 3 damage counters on the attacker for each Grass on Chesnaught, and Meganium doubles them. 2 Grass is 120, 3 Grass is 180. Impound (160) plus 180 is 340.",
+      "It needs damage from an attack: counters placed by attacks or Abilities (Powerful Hand, Cursed Blast, Matcha Spin) don't trigger it.",
+      "Zinnia's Trust switches your Active and moves 1 Energy from the Pokémon going to the Bench onto the new Active. Chesnaught from 0 Energy: Zinnia's (1), attach (2), Ripening Charge (3).",
+      "Boss's Orders a support Pokémon ex over 160 HP (Fezandipiti ex, Latias ex, Meowth ex) and Impound it: about half the top 20 plays no Switch, and Unfair Stamp the same turn leaves them 2 cards to find one.",
+      "Legendary Pyroduct turns off Needly Armor, Wild Growth and Ripening Charge. Play Forest of Vitality the turn you attack to replace it.",
+      "Briar when they have exactly 2 prizes left: an Ogerpon KO takes 3."
+    ]
+  },
+  "matchups": {
+    "mega-rayquaza": {
+      "setup": [
+        "Hold a Forest of Vitality: they play four Legendary Pyroduct, which shuts off Meganium, Hydrapple ex and Chesnaught's Abilities."
+      ],
+      "turns": [
+        "Turn 2–3: build Ogerpon to 3 Grass and get Meganium down.",
+        "The turn you attack, play Forest to bump Pyroduct. Ogerpon with 3 Grass (6 with Wild Growth) into a Mega Rayquaza ex with 3 Energy does 30 + 30 × 9 = 300: knocked out, 3 prizes.",
+        "Repeat with the next Forest (Petrel and Celebi find them)."
+      ],
+      "tips": [
+        "Chesnaught is a weak fit: they replay Pyroduct before attacking, so Needly Armor rarely fires, and without Wild Growth Impound needs 3 Grass.",
+        "Their Ethan's Ho-Oh ex is a Fire Pokémon and you are Weak to Fire. Gust it or keep Hydrapple ex out of its range.",
+        "Hydrapple on Limitless: 57% here (191 games)."
+      ]
+    },
+    "dragapult": {
+      "setup": [
+        "Start both Meganium lines and keep Applin and Chespin in hand until they can evolve: Phantom Dive's 6 counters KO an Applin (40), and a Chespin or Chikorita (70) once Munkidori adds 3."
+      ],
+      "turns": [
+        "Turn 2: Forest of Vitality and Bayleef. Under Budew's Item lock, Dawn still finds the whole Chesnaught line.",
+        "Turn 3: Meganium. Ogerpon with 4 Grass (8 with Wild Growth) plus their 2 Energy is 30 + 30 × 10 = 330: a Dragapult ex KO.",
+        "Boss's Orders their Fezandipiti ex (210) or Meowth ex (170) and Impound it: their usual list has no Switch, so they lose the attack and the next Impound takes 2 prizes."
+      ],
+      "tips": [
+        "A Dragapult ex that Phantom Dives into an Impounded Chesnaught with 3 Grass takes 180 back: 160 + 180 = 340, a KO on 320 HP even as Chesnaught falls.",
+        "When they Boss's Orders Meganium, evolve the second Bayleef right away to get Wild Growth back.",
+        "Hydrapple on Limitless: 47% (258 games). The game is about keeping Meganium in play."
+      ]
+    },
+    "basic-box": {
+      "setup": [
+        "They attack from turn 1 with big Basics. Ogerpon first, Meganium second."
+      ],
+      "turns": [
+        "Turn 2: Ogerpon attacks with 3 Grass. Raging Bolt ex usually carries 3+ Energy, so even without Meganium it's 30 + 30 × 6 = 210.",
+        "Turn 3: with Meganium, the same Ogerpon does 300 into a 3-Energy Raging Bolt ex (240) or Mega Kangaskhan ex (300).",
+        "Gust Lillie's Clefairy ex (190) when it shows up: one Myriad Leaf Shower takes it, or Impound traps it at 30 HP (Latias ex can't free a Pokémon that can't retreat)."
+      ],
+      "tips": [
+        "Their Legendary Pyroduct turns off Needly Armor, so lean on Ogerpon here.",
+        "Their main attackers are 2 or 3 prizes (Chien-Pao and Passimian give up 1), so trading Ogerpon for them is fine.",
+        "Hydrapple on Limitless: 63% (154 games)."
+      ]
+    },
+    "slowking": {
+      "setup": [
+        "Slowking (120 HP) is single-prize; you give up 2 per Ogerpon KO. Chesnaught gives up 1."
+      ],
+      "turns": [
+        "Impound (160) KOs Slowking, and a Slowking that damages Chesnaught with 2 Grass on it takes 120 back: knocked out too.",
+        "Ogerpon KOs Slowking without Meganium: 3 Grass + 1 Energy on Slowking is 150.",
+        "Put Hydrapple ex in front once Meganium is down; their damage struggles to get through 330 HP plus Ripening Charge."
+      ],
+      "tips": [
+        "Their Mega Kangaskhan ex (300) is the one to gust for 3 prizes. Impounded, it takes 160 + 180 = 340 if it attacks a 3-Grass Chesnaught.",
+        "Keep Meowth ex and Fezandipiti ex on the bench only when you need them: they're free prizes.",
+        "Hydrapple on Limitless: 56% (88 games)."
+      ]
+    },
+    "ogerpon-meganium-hydrapple": {
+      "setup": [
+        "The mirror is a Meganium race. Get yours down first and gust theirs."
+      ],
+      "turns": [
+        "Turn 2: Boss's Orders their Bayleef or Chikorita if they benched it early.",
+        "Turn 3: Myriad Leaf Shower counts the Energy on both Actives, so a loaded Ogerpon on either side hits very hard. Whoever has Wild Growth first takes the first KO.",
+        "Late: Hydrapple ex's Syrup Storm with 5+ Basic Grass in play does 330 and finishes their Hydrapple ex."
+      ],
+      "tips": [
+        "Impound their Ogerpon ex (210): if it attacks Chesnaught with 2 Grass on it, 160 + 120 = 280 KOs it. Their Hydrapple ex (330) needs 3 Grass (340).",
+        "Their Myriad Leaf Shower counts Chesnaught's Energy too.",
+        "Hydrapple on Limitless: a coin flip (49-49-2)."
+      ]
+    },
+    "n-zoroark": {
+      "setup": [
+        "N's Zoroark ex (280 HP) is Weak to Grass, so you don't need Meganium to win trades."
+      ],
+      "turns": [
+        "Turn 2: Ogerpon with 3 Grass into Zoroark with 2 Energy is 30 + 30 × 5 = 180, doubled to 360: knocked out.",
+        "Impound is 160, doubled to 320: Chesnaught KOs a Zoroark ex too, and gives up only 1 prize.",
+        "Put Hydrapple ex in front when you can: 330 HP survives their usual 250 + 40 with Binding Mochi."
+      ],
+      "tips": [
+        "Pecharunt ex's Ability switches a benched Darkness Pokémon in, so Impound's trap won't hold here.",
+        "Gravity Mountain takes 30 HP off Stage 2s: Chesnaught 150, Meganium 130. Watchtower blanks Meowth ex.",
+        "Hydrapple on Limitless: 71% (66 games)."
+      ]
+    },
+    "alakazam-dudunsparce": {
+      "setup": [
+        "Alakazam's damage grows with their hand. Judge and Unfair Stamp are your best cards here."
+      ],
+      "turns": [
+        "Impound (160) or Meganium's Solar Beam (140) KOs Alakazam (140) for 1 prize. Ogerpon with 3 Grass and 1 Energy on Alakazam does 150, no Meganium needed.",
+        "Unfair Stamp after they KO one of yours: 2 cards plus their draw is about 60 of Powerful Hand.",
+        "Lead with Hydrapple ex once you can: 330 HP takes two hits."
+      ],
+      "tips": [
+        "Powerful Hand places damage counters, which don't trigger Needly Armor.",
+        "Don't bench Meowth ex or Fezandipiti ex unless you need them.",
+        "Hydrapple on Limitless: 39% (75 games), the worst top-10 matchup."
+      ]
+    },
+    "talonflame-dusknoir": {
+      "setup": [
+        "Their Ignition Energy is discarded at the end of their turn, so their Active often has little Energy when you attack."
+      ],
+      "turns": [
+        "Myriad Leaf Shower relies on your own Grass here: with Meganium, Ogerpon with 4 Grass does 270, not enough for Talonflame ex (280).",
+        "Use Hydrapple ex: Syrup Storm counts every Basic Grass you have, and 5 in play with Wild Growth is 330.",
+        "Impound a Talonflame ex: if it attacks Chesnaught with 2 Grass on it, 160 + 120 = 280, a KO."
+      ],
+      "tips": [
+        "Cursed Blast is an Ability that places counters, so it doesn't trigger Needly Armor. Each one still gives you a prize.",
+        "Gust Duskull or Dusclops before Dusknoir comes online.",
+        "Hydrapple on Limitless: 52% (85 games)."
+      ]
+    },
+    "mega-excadrill": {
+      "setup": [
+        "Mega Excadrill ex needs lots of Metal Energy on it, and Myriad Leaf Shower counts those."
+      ],
+      "turns": [
+        "Load the Active Ogerpon to 4 Grass with Meganium (8). Into an Excadrill with 5 Energy (what Maximum Drilling's 330 needs) that's 30 + 30 × 13 = 420, minus 30 for its Grass Resistance: 390, a 340 HP Mega KO for 3 prizes.",
+        "Two Mega KOs win; gust Excadrill when it's on the bench with Energy.",
+        "Genesect ex (220) on the bench is an easy 2 prizes when Excadrill isn't loaded."
+      ],
+      "tips": [
+        "Excadrill resists Grass: Impound does 130, and 130 + 180 = 310 is short of 340. Chesnaught isn't the answer here.",
+        "Maximum Drilling (330) KOs Hydrapple ex exactly."
+      ]
+    },
+    "dhelmise": {
+      "setup": [
+        "Dhelmise (140 HP) is single-prize. Their Dudunsparce ex's Tenacious Tail does 60 for each of your Pokémon ex in play; Chesnaught isn't one."
+      ],
+      "turns": [
+        "Chesnaught in front: it survives Vengeful Anchor (170) with 10 HP, and Needly Armor with 3 Grass puts 180 on the Dhelmise: knocked out.",
+        "Impound (160) KOs Dhelmise outright; so does Ogerpon with 3 Grass once Dhelmise has 1 Energy (150).",
+        "Hydrapple ex tanks; Ripening Charge heals 30 a turn."
+      ],
+      "tips": [
+        "Matcha Spin puts 4 counters on each of your Pokémon and doesn't trigger Needly Armor; after it, Vengeful Anchor KOs Chesnaught (140 left). Needly Armor still fires.",
+        "Keep your ex count low: no Meowth ex or Fezandipiti ex unless needed.",
+        "Hydrapple on Limitless: 60% (45 games)."
+      ]
+    }
+  },
+  "record": [],
+  "cheatsheet": true,
+  "results": []
+}

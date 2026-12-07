@@ -99,6 +99,9 @@ function makeSide(model, goingFirst, rng) {
     outOfAttackers: false,
     stats: { locked: 0, denied: 0, blocked: 0, missed: 0, whiffed: 0, attacks: 0, milled: 0 },
   };
+  s.used = {};
+  s.has = {};
+  for (const a of model.attackers) if (a.avail != null) s.has[a.name] = rng() < a.avail;
   s.active = makeMon(model.starter || { name: 'Starter', hp: 70, prizes: 1 }, 'starter');
   s.bench = [];
   s.next = null;
@@ -121,11 +124,52 @@ function fillBench(s, oppModel, rng) {
   refreshGrants(s);
 }
 
+function expDamage(a, sr) {
+  const d = a.dmg || {};
+  let v = d.base || 0;
+  if (d.ramp) v += d.ramp[Math.min(Math.max(0, sr), d.ramp.length - 1)];
+  return v;
+}
+
+// Chance Festival Grounds is in play for a Festival Lead attack this turn.
+function festOn(side, opp, rng) {
+  if (opp.m.playsFestival) return rng() < 0.85;
+  const f = side.m.festival;
+  if (!f) return false;
+  return rng() < f.byTurn[Math.min(Math.max(0, side.turn - 1), f.byTurn.length - 1)];
+}
+
+// Attackers with "avail" are in play only in some games (thin lines); "max" caps bodies per game.
 function chooseAttacker(side, opp, rng) {
-  let pool = side.m.attackers;
+  const ok = (a) => (a.avail == null || (side.has && side.has[a.name])) && (a.max == null || ((side.used && side.used[a.name]) || 0) < a.max);
+  let pool = side.m.attackers.filter(ok);
+  if (!pool.length) pool = side.m.attackers.filter((a) => a.avail == null && a.max == null);
+  if (!pool.length) pool = side.m.attackers;
+  const a = chooseAttacker0(side, opp, rng, pool);
+  if (side.used) side.used[a.name] = (side.used[a.name] || 0) + 1;
+  return a;
+}
+
+function chooseAttacker0(side, opp, rng, pool) {
   if (opp.active && opp.active.immuneEx) {
     const nonEx = pool.filter((a) => !a.ex);
     if (nonEx.length && rng() < 0.85) pool = nonEx;
+  }
+  if (side.m.smartPick) {
+    // Pick the attacker that one-shots their main attacker for the fewest prizes; tech attackers only then.
+    const target = makeMon(opp.active && opp.active.immuneEx ? opp.active.def : opp.m.attackers[0], 'x');
+    const sr = Math.max(0, side.sinceReady);
+    const kos = pool.filter((a) => {
+      let r = expDamage(a, sr);
+      if (a.twice && festOn(side, opp, rng)) r *= 2;
+      return dmgTo(a, target, r, true, side) >= target.hp;
+    });
+    if (kos.length) {
+      const minP = Math.min(...kos.map((a) => a.prizes ?? 1));
+      return pickWeighted(kos.filter((a) => (a.prizes ?? 1) === minP).map((a) => ({ ...a, weight: (a.weight ?? 1) * (a.thorns ? 3 : 1) })), rng);
+    }
+    const main = pool.filter((a) => !a.tech);
+    if (main.length) pool = main;
   }
   // Players pick the attacker that hits the opponent's main attacker for Weakness when they can.
   const target = opp.m.attackers[0];
@@ -288,10 +332,12 @@ function takeTurn(side, opp, rng) {
       for (const b of opp.bench) cands.push({ mon: b, where: 'gust' });
       if (opp.next) cands.push({ mon: opp.next, where: 'gust' });
     }
+    const fest = !!def.twice && festOn(side, opp, rng);
     for (const c of cands) {
       c.d = dmgTo(def, c.mon, roll, true, side);
       c.total = c.d + (c.mon.effectImmune || c.d === 0 ? 0 : ping);
-      c.ko = c.total > 0 && c.total >= c.mon.hp;
+      c.koFirst = c.total > 0 && c.total >= c.mon.hp;
+      c.ko = c.total > 0 && (fest ? 2 * c.total : c.total) >= c.mon.hp;
     }
 
     // Snipe ability (e.g. Dusknoir Cursed Blast): KO a 2+ prize target outright, or finish the Active.
@@ -345,6 +391,7 @@ function takeTurn(side, opp, rng) {
     }
     if (!useAlt && def.alt && opp.deck <= (def.alt.mill || 0) * 2 + 1) useAlt = true;
 
+    let thorns = 0;
     if (useAlt) {
       opp.deck = Math.max(0, opp.deck - (def.alt.mill || 0));
       side.stats.milled += def.alt.mill || 0;
@@ -357,10 +404,41 @@ function takeTurn(side, opp, rng) {
       }
     } else if (pick) {
       const before = pick.mon.hp;
-      pick.mon.hp -= pick.total;
+      const hitActive = pick.mon === opp.active && pick.total > 0;
+      thorns = hitActive && pick.mon.def && pick.mon.def.thorns && !(opp.lockedKinds && opp.lockedKinds.evolved) ? pick.mon.def.thorns : 0;
+      const second = fest && pick.koFirst;
+      pick.mon.hp -= fest && !pick.koFirst ? 2 * pick.total : pick.total;
       if (pick.mon.hp <= 0) knockOut(side, opp, pick.mon, pick.where, before === pick.mon.max, rng);
+      if (side.prizes <= 0) return 'win';
+      // Festival Lead: the first attack KO'd their Active, so attack the new Active.
+      if (second && opp.active) {
+        const d2 = dmgTo(def, opp.active, roll, true, side);
+        if (d2 > 0) {
+          const b2 = opp.active.hp;
+          opp.active.hp -= d2;
+          if (opp.active.hp <= 0) knockOut(side, opp, opp.active, 'active', b2 === opp.active.max, rng);
+        }
+      }
     }
     if (side.prizes <= 0) return 'win';
+
+    // Needly Armor: damage counters back on the attacker, even if Chesnaught was Knocked Out.
+    if (thorns && side.active && !side.active.effectImmune) {
+      side.active.hp -= thorns;
+      if (side.active.hp <= 0) {
+        knockOut(opp, side, side.active, 'thorns', false, rng);
+        if (opp.prizes <= 0) return 'oppwin';
+      }
+    }
+
+    // Self-damage (Tapu Bulu's Wood Hammer).
+    if (def.recoil && side.active && side.active.def === def) {
+      side.active.hp -= def.recoil;
+      if (side.active.hp <= 0) {
+        knockOut(opp, side, side.active, 'recoil', false, rng);
+        if (opp.prizes <= 0) return 'oppwin';
+      }
+    }
 
     // Bench spread (e.g. Phantom Dive's 6 damage counters).
     if (def.spread && rng() < (def.spreadP ?? 1)) {

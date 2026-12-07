@@ -36,6 +36,7 @@ By hand:
    - `pokemon`: HP, `ex: true`, and `evolvesFrom` for each Pokémon. This builds the simplified list and the setup odds.
    - `lines`: the main attacker's evolution line and how many Energy it needs to attack.
    - `model`: what the simulator needs: attackers (HP, prizes, type, Weakness, damage), benched Pokémon that are easy gust targets, and how often you can gust.
+     Optional, for tech attackers (see `data/decks/hydrapple-chesnaught-ian.json`): `smartPick: true` on the model sends in whichever attacker one-shots their main attacker for the fewest prizes, and only then uses attackers marked `tech: true`. On an attacker: `thorns` (damage back on whatever damages it while Active, like Needly Armor; off under an evolved-Ability lock), `twice` (attacks twice while Festival Grounds is in play; the model's `festival.byTurn` gives the odds it's out, and an opponent model with `playsFestival: true` brings its own), `recoil` (damage to itself), `avail` (share of games the line is in play) and `max` (bodies per game).
    - `archetypeRef`: the closest meta deck id (e.g. `dragapult`), so the page can show that archetype's real results next to the sim.
    - `gameplan` and `matchups`: the written setup, turn plan and tips. Matchup keys are meta deck ids from `data/archetypes.json`.
 3. Check it: `node tools/check.mjs` and `node tools/sim-cli.mjs my-deck-id`.
