@@ -6,7 +6,7 @@
   "created": "2026-12-07",
   "summary": "Ogerpon, Meganium and Hydrapple ex with a 1-1 Rabsca and a Tapu Bulu, the second test build next to Hydrapple Chesnaught. Rabsca's Spherical Shield stops your opponent's attacks from damaging or putting counters on your Benched Pokémon, which blanks Phantom Dive's spread; Tapu Bulu is a 1-prize attacker for Wood Hammer (220).",
   "archetypeRef": "ogerpon-meganium-hydrapple",
-  "list": "Pokémon: 22\n2 Applin TWM 17\n2 Dipplin TWM 170\n2 Hydrapple ex SCR 167\n1 Celebi MEG 12\n2 Chikorita MEG 8\n2 Bayleef MEG 9\n2 Meganium MEG 10\n1 Teal Mask Ogerpon TWM 190\n3 Teal Mask Ogerpon SVP 166\n1 Fezandipiti ex SFA 84\n1 Meowth ex POR 107\n1 Rellor TEF 23\n1 Rabsca TEF 24\n1 Tapu Bulu SFA 6\n\nTrainer: 26\n4 Lillie's Determination MEG 184\n2 Boss's Orders LOR-TG 24\n1 Briar SCR 163\n1 Judge PAF 228\n1 Dawn PFL 129\n1 Lana's Aid TWM 155\n1 Team Rocket's Petrel DRI 226\n4 Bug Catching Set TWM 143\n4 Ultra Ball BRS 186\n2 Night Stretcher SSP 251\n1 Poké Pad POR 113\n1 Unfair Stamp TWM 165\n3 Forest of Vitality POR 109\n\nEnergy: 12\n12 Basic {G} Energy SVE 1",
+  "list": "Pokémon: 23\n2 Applin TWM 17\n2 Dipplin TWM 170\n2 Hydrapple ex SCR 167\n2 Celebi MEG 12\n2 Chikorita MEG 8\n2 Bayleef MEG 9\n2 Meganium MEG 10\n1 Teal Mask Ogerpon TWM 190\n3 Teal Mask Ogerpon SVP 166\n1 Fezandipiti ex SFA 84\n1 Meowth ex POR 107\n1 Rellor TEF 23\n1 Rabsca TEF 24\n1 Tapu Bulu SFA 6\n\nTrainer: 25\n4 Lillie's Determination MEG 184\n2 Boss's Orders LOR-TG 24\n1 Briar SCR 163\n1 Judge PAF 228\n1 Dawn PFL 129\n1 Lana's Aid TWM 155\n4 Bug Catching Set TWM 143\n4 Ultra Ball BRS 186\n2 Night Stretcher SSP 251\n1 Poké Pad POR 113\n1 Unfair Stamp TWM 165\n3 Forest of Vitality POR 109\n\nEnergy: 12\n12 Basic {G} Energy SVE 1",
   "pokemon": {
     "Applin": {
       "hp": 40
@@ -201,7 +201,7 @@
         "name": "Celebi",
         "hp": 80,
         "prizes": 1,
-        "p": 0.25,
+        "p": 0.4,
         "weakness": "Fire"
       },
       {
@@ -324,7 +324,7 @@
       "turns": [
         "Turn 2–3: build Ogerpon to 3 Grass and get Meganium down.",
         "The turn you attack, play Forest to bump Pyroduct. Ogerpon with 3 Grass (6 with Wild Growth) into a Mega Rayquaza ex with 3 Energy does 30 + 30 × 9 = 300: knocked out, 3 prizes.",
-        "Repeat with the next Forest (Petrel and Celebi find them)."
+        "Repeat with the next Forest: Celebi's Traverse Time finds them."
       ],
       "tips": [
         "Wood Hammer (220) alone doesn't KO their 280+ HP attackers or Ho-Oh ex (230).",
