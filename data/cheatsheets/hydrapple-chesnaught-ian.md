@@ -163,7 +163,7 @@ Weakness doubles Myriad Leaf Shower and Impound. **No Meganium needed:** 3 Grass
 - **Setup:** Never put Celebi in play (their retreat lock strands it). Keep a 1-prize Pokémon in front early.
 - **Attack:** 3 Grass on Ogerpon into Zoroark ex (280, 2 Energy): 360. Impound: 320, a KO for 1 prize.
 - **Prizes:** The turn before they reach 2 prizes, keep a bench spot for Meowth ex to find Briar.
-- **Watch:** Pecharunt ex frees them from Impound. N's Darmanitan grows with Energy in your discard.
+- **Watch:** Watchtower turns off Meowth ex: Forest over it first. Pecharunt ex breaks Impound.
 
 ### Sharpedo Toxtricity {sharpedo-toxtricity first skip}
 

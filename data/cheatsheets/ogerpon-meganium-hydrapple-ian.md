@@ -1,6 +1,6 @@
 ---
 title: Hydrapple cheat sheet
-updated: 2026-12-04
+updated: 2026-12-07
 credit: Plans draw on [Sergio Alcaide Nieto's Hydrapple ex guide](https://metafy.gg/guides/view/hydrapple-ex-the-complete-competitive-guid-pV0cZKlCWVA) (Metafy), adapted to this list: no Tapu Bulu or Noctowl. Every number is rechecked against card text.
 ---
 
@@ -159,7 +159,7 @@ Weakness doubles Myriad Leaf Shower. **No Meganium needed:** 3 Grass into a 2-En
 - **Setup:** Never put Celebi in play (their retreat lock strands it). Keep a 1-prize Pokémon in front early.
 - **Attack:** 3 Grass, no Meganium needed, into Zoroark ex (280, 2 Energy): 180, doubled to 360.
 - **Prizes:** The turn before they reach 2 prizes, keep a bench spot for Meowth ex to find Briar.
-- **Watch:** N's Darmanitan grows with Energy in your discard and hits your Weakness. Red Card at 3 prizes.
+- **Watch:** Watchtower turns off Meowth ex: Forest over it first. Darmanitan counts Energy in your discard.
 
 ### Sharpedo Toxtricity {sharpedo-toxtricity first}
 
