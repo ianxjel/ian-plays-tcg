@@ -189,7 +189,7 @@ function compareBlock() {
   };
   return h(
     'div.compare',
-    h('h3', 'Test builds compared'),
+    h('h3', 'Builds compared'),
     h('p.small', 'Log every test game against the build you played, so the two records stay comparable.'),
     h(
       'table.odds',
@@ -198,7 +198,7 @@ function compareBlock() {
         'tbody',
         opps.map((k) => h('tr', h('td', label(k)), builds.map((b) => h('td', wlt(by(b, k)))))),
         h('tr.total', h('td', 'All games'), builds.map((b) => h('td', h('b', wlt(tally(b.record || [])))))),
-        h('tr', h('td', 'Tech in play when wanted'), builds.map((b) => h('td', b.tech ? `${techCell(b)} (${b.tech})` : '–')))
+        builds.some((b) => b.tech) ? h('tr', h('td', 'Tech in play when wanted'), builds.map((b) => h('td', b.tech ? `${techCell(b)} (${b.tech})` : '–'))) : ''
       )
     )
   );

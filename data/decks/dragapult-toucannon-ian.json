@@ -1,0 +1,362 @@
+{
+  "id": "dragapult-toucannon-ian",
+  "name": "Dragapult Toucannon",
+  "format": "tef-dlr",
+  "status": "testing",
+  "created": "2026-12-08",
+  "summary": "Ian's second option for the Atlanta Regional: Dragapult ex with a Toucannon line as the single-prize attacker and four Crushing Hammers. Updated from Toucannon Hammers: no Dawn, a 2nd Budew and Area Zero Underdepths, Moltres for Pokémon ex, Judge and Rosa's Encouragement.",
+  "archetypeRef": "dragapult",
+  "compare": "hydrapple-atlanta-ian",
+  "results": [],
+  "list": "Pokémon: 20\n4 Dreepy ASC 247\n4 Drakloak ASC 248\n2 Dragapult ex PRE 165\n2 Pikipek PBL 66\n1 Trumbeak PBL 67\n2 Toucannon PBL 94\n2 Budew ASC 221\n1 Moltres PFL 14\n1 Fezandipiti ex SFA 92\n1 Meowth ex POR 121\n\nTrainer: 32\n4 Lillie's Determination MEG 184\n2 Boss's Orders LOR-TG 24\n2 Crispin PRE 171\n1 Judge DRI 222\n1 Rosa's Encouragement POR 114\n4 Crushing Hammer UPR 166\n4 Buddy-Buddy Poffin TWM 223\n4 Poké Pad POR 113\n2 Ultra Ball BRS 186\n3 Rare Candy GRI 165\n2 Night Stretcher SSP 251\n1 Unfair Stamp TWM 165\n2 Area Zero Underdepths SCR 174\n\nEnergy: 8\n2 Basic {P} Energy SVALT 116\n2 Basic {P} Energy SVE 21\n2 Basic {R} Energy Energy 46\n2 Basic {R} Energy SVE 10",
+  "pokemon": {
+    "Dreepy": {
+      "hp": 70
+    },
+    "Drakloak": {
+      "evolvesFrom": "Dreepy",
+      "hp": 90
+    },
+    "Dragapult ex": {
+      "evolvesFrom": "Drakloak",
+      "hp": 320,
+      "ex": true
+    },
+    "Pikipek": {
+      "hp": 70
+    },
+    "Trumbeak": {
+      "evolvesFrom": "Pikipek",
+      "hp": 90
+    },
+    "Toucannon": {
+      "evolvesFrom": "Trumbeak",
+      "hp": 150
+    },
+    "Fezandipiti ex": {
+      "hp": 210,
+      "ex": true
+    },
+    "Meowth ex": {
+      "hp": 170,
+      "ex": true
+    },
+    "Budew": {
+      "hp": 30
+    },
+    "Moltres": {
+      "hp": 120
+    }
+  },
+  "lines": [
+    {
+      "basic": "Dreepy",
+      "stage1": "Drakloak",
+      "stage2": "Dragapult ex",
+      "energy": 2
+    },
+    {
+      "basic": "Pikipek",
+      "stage1": "Trumbeak",
+      "stage2": "Toucannon",
+      "energy": 1
+    }
+  ],
+  "model": {
+    "starter": {
+      "name": "Dreepy",
+      "hp": 70,
+      "prizes": 1
+    },
+    "attackers": [
+      {
+        "name": "Dragapult ex",
+        "hp": 320,
+        "prizes": 2,
+        "type": "Dragon",
+        "ex": true,
+        "energy": 2,
+        "weight": 0.75,
+        "dmg": {
+          "base": 200
+        },
+        "spread": 60,
+        "spreadName": "Phantom Dive"
+      },
+      {
+        "name": "Toucannon",
+        "hp": 150,
+        "prizes": 1,
+        "type": "Colorless",
+        "weakness": "Lightning",
+        "resist": "Fighting",
+        "energy": 1,
+        "weight": 0.25,
+        "dmg": {
+          "base": 200,
+          "sd": 40
+        }
+      },
+      {
+        "name": "Moltres",
+        "hp": 120,
+        "prizes": 1,
+        "type": "Fire",
+        "weakness": "Water",
+        "energy": 1,
+        "weight": 0.05,
+        "dmg": {
+          "base": 110
+        },
+        "avail": 0.5,
+        "max": 1
+      }
+    ],
+    "bench": [
+      {
+        "name": "Dreepy",
+        "hp": 70,
+        "prizes": 1,
+        "p": 0.6,
+        "line": true
+      },
+      {
+        "name": "Drakloak",
+        "hp": 90,
+        "prizes": 1,
+        "p": 0.6,
+        "line": true
+      },
+      {
+        "name": "Pikipek",
+        "hp": 70,
+        "prizes": 1,
+        "p": 0.45,
+        "line": true
+      },
+      {
+        "name": "Trumbeak",
+        "hp": 90,
+        "prizes": 1,
+        "p": 0.25,
+        "line": true
+      },
+      {
+        "name": "Budew",
+        "hp": 30,
+        "prizes": 1,
+        "p": 0.45
+      },
+      {
+        "name": "Meowth ex",
+        "hp": 170,
+        "prizes": 2,
+        "p": 0.6
+      },
+      {
+        "name": "Fezandipiti ex",
+        "hp": 210,
+        "prizes": 2,
+        "p": 0.4
+      },
+      {
+        "name": "Moltres",
+        "hp": 120,
+        "prizes": 1,
+        "p": 0.25
+      }
+    ],
+    "consistency": 0.86,
+    "gust": 0.6,
+    "stock": 4,
+    "benchPrep": 0.6,
+    "reload": 0.75,
+    "disrupt": {
+      "energy": 0.25,
+      "hand": 0.18
+    },
+    "reliesOn": {
+      "evolved": 0.45,
+      "colorless": 0.1
+    },
+    "setupFragility": 0.65,
+    "energyFragility": 0.45
+  },
+  "gameplan": {
+    "setup": [
+      "Open Dreepy if you can. Buddy-Buddy Poffin on turn 1 gets two Dreepy, or a Dreepy and a Pikipek.",
+      "Dragapult ex gets the Energy first: Phantom Dive needs one Fire and one Psychic. Toucannon only needs one Energy of any type.",
+      "Rare Candy skips Drakloak or Trumbeak once a Basic has been in play a turn; Poké Pad and Buddy-Buddy Poffin find the Basics.",
+      "Two Budew: Itchy Pollen stops their Items next turn, so lead it when they need Items to set up."
+    ],
+    "turns": [
+      "Turn 1: two Dreepy plus Pikipek, attach Energy to a Dreepy. Meowth ex only if you need a Supporter.",
+      "Turn 2: Drakloak and Recon Directive. Crushing Hammer the attacker they powered up.",
+      "Turn 3: Dragapult ex, Phantom Dive. Put the 6 counters where they set up two KOs next turn.",
+      "Turn 4 on: Toucannon draws a card a turn with Aerial Draw and attacks for one prize when trading with an ex would cost you two."
+    ],
+    "tips": [
+      "Feather Rondo does 60 plus 20 for each Benched Pokémon on both sides: 8 benched is 220. Count both benches before you pick it.",
+      "Area Zero Underdepths lets you bench 8 while Dragapult ex (a Tera Pokémon) is in play, which makes Feather Rondo bigger. It also bumps Legendary Pyroduct.",
+      "Two Area Zero Underdepths: keep one for after they bump the first; every extra benched Pokémon is 20 more Feather Rondo.",
+      "Moltres's Fighting Wings costs one Fire: 20, or 110 into a Pokémon ex. It finishes an ex that Phantom Dive left low, for one prize.",
+      "Rosa's Encouragement works only when you're behind on prizes: it attaches 2 Basic Energy from your discard to a Stage 2 (Dragapult ex or Toucannon).",
+      "Legendary Pyroduct and Team Rocket's Watchtower both turn off Toucannon's Aerial Draw. Feather Rondo still works.",
+      "Toucannon is weak to Lightning (×2). Don't leave it Active against a Lightning attacker."
+    ]
+  },
+  "matchups": {
+    "mega-rayquaza": {
+      "setup": [
+        "Bench two Dreepy and a Pikipek turn 1; keep Crushing Hammers for their Fire and Lightning Energy."
+      ],
+      "turns": [
+        "Turn 2: Drakloak ×2. Hammer the Energy on a benched Rayquaza: its attack counts Fire and Lightning Energy on their whole board.",
+        "Turn 3: Phantom Dive the Active and put 6 counters on a benched Mega Rayquaza ex (280 HP).",
+        "Next turn: Boss's Orders it and Phantom Dive again: 200 plus the 60 already there is 260, so it needs one more hit of chip first. Plan two Phantom Dives' worth of counters on it."
+      ],
+      "tips": [
+        "Two Mega KOs win. Spend gusts on Rayquaza and Kangaskhan, not Talonflame ex (2 prizes).",
+        "Legendary Pyroduct turns off Drakloak and Toucannon's Aerial Draw. Area Zero Underdepths bumps it.",
+        "Their attackers are Colorless, so Toucannon's Lightning Weakness doesn't come up. Use it to finish damaged Pokémon for one prize."
+      ]
+    },
+    "dragapult": {
+      "setup": [
+        "Race to the first Phantom Dive and keep the bench small: your Dreepy and Pikipek (70 HP) die to their spread."
+      ],
+      "turns": [
+        "Turn 2: Drakloak and Recon Directive. Hammer their Dragapult line's Energy if they're a turn ahead.",
+        "Turn 3: Phantom Dive their Active and put counters on their Drakloak (90 HP) or Dreepy to set up a double KO.",
+        "Later: trade Dragapult for Dragapult, and bring Toucannon in when their bench is full so they have to spend a 2-prize attack on a 1-prize Pokémon."
+      ],
+      "tips": [
+        "The player who takes more bench prizes wins the mirror.",
+        "Feather Rondo needs 13 benched Pokémon to KO a Dragapult ex alone; with Phantom Dive counters already on it, far fewer.",
+        "Unfair Stamp right after they take a KO."
+      ]
+    },
+    "basic-box": {
+      "setup": [
+        "They attack on turn 1. Lead with a single-prize Pokémon and bench only what you need."
+      ],
+      "turns": [
+        "Turn 1–2: expect your Active to be KO'd; keep two Dreepy lines going.",
+        "Turn 2: Hammer whichever attacker they powered (Raging Bolt ex, Lillie's Clefairy ex).",
+        "Turn 3+: Phantom Dive 2-prize targets and gust Lillie's Clefairy ex as soon as it lands."
+      ],
+      "tips": [
+        "Lillie's Clefairy ex makes your Dragon Pokémon weak to Psychic. KO it first.",
+        "Every Pokémon they have gives 2 or 3 prizes, so Toucannon trading 1 prize for 2 is your edge in this race.",
+        "Raging Bolt ex is a Dragon, so it has no Weakness bonus on you; Kangaskhan's coin-flip damage swings, so keep a backup attacker benched."
+      ]
+    },
+    "slowking": {
+      "setup": [
+        "Get Toucannon going: this is a long single-prize game and Aerial Draw keeps you drawing."
+      ],
+      "turns": [
+        "Turn 2: KO Slowpoke before it evolves if you can reach it.",
+        "Turn 3+: Phantom Dive KOs Slowking (120 HP) and spreads onto benched Slowpoke (70 HP); Feather Rondo KOs Slowking with 3 or more Pokémon benched."
+      ],
+      "tips": [
+        "If they bench Lillie's Clefairy ex you become Psychic-weak: gust it first.",
+        "They use few Energy, so save Crushing Hammer for Mega Kangaskhan ex.",
+        "Don't overextend: every extra benched Pokémon is a prize for them.",
+        "Copied Trifrost does 110 to three of your Pokémon: each Drakloak (90) is a prize. Evolve to Dragapult ex or keep only the Drakloak you need once Kyurem is in their discard."
+      ]
+    },
+    "ogerpon-meganium-hydrapple": {
+      "setup": [
+        "Take out their engine: Meganium (160 HP, 1 prize) doubles their Energy."
+      ],
+      "turns": [
+        "Turn 2: Hammer the Ogerpon that has the most Energy.",
+        "Turn 3: Phantom Dive leaves Teal Mask Ogerpon ex (210 HP) at 10 HP, so put counters on it the turn before, or gust Meganium instead; Feather Rondo KOs Meganium with 5 benched.",
+        "Later: spread 60 onto Hydrapple ex (330 HP) early so two hits are enough."
+      ],
+      "tips": [
+        "Myriad Leaf Shower counts Energy on both Active Pokémon. Toucannon with one Energy takes less from it than a Dragapult ex with two.",
+        "Hydrapple ex heals, so finish it in back-to-back turns."
+      ]
+    },
+    "alakazam-dudunsparce": {
+      "setup": [
+        "Their damage is 2 counters per card in their hand. Unfair Stamp shrinks it."
+      ],
+      "turns": [
+        "Turn 2: spread is not online yet; gust Abra or Kadabra with Boss's Orders if it stops Alakazam.",
+        "Turn 3+: Phantom Dive KOs Alakazam (140 HP); put counters on Abra (50) and Kadabra (80). Feather Rondo KOs Alakazam with 4 benched."
+      ],
+      "tips": [
+        "Every one of their Pokémon is single-prize; Toucannon lets you match them prize for prize.",
+        "Aerial Draw grows your hand, not theirs, so it's safe to use every turn."
+      ]
+    },
+    "n-zoroark": {
+      "setup": [
+        "N's Zoroark ex has 280 HP. Pre-damage the benched one so your next Phantom Dive KOs it."
+      ],
+      "turns": [
+        "Turn 2: KO N's Zorua (70 HP) on the bench with Boss's Orders if you can.",
+        "Turn 3: Phantom Dive and put 60 on the benched Zoroark ex.",
+        "Next: gust it: 200 + 60 = 260, one short. Add a second round of counters or finish it with Feather Rondo."
+      ],
+      "tips": [
+        "Team Rocket's Watchtower turns off Toucannon's Aerial Draw (Toucannon is Colorless). Dragapult and Drakloak aren't affected.",
+        "Their Munkidori moves counters onto your Pokémon too; count it before you leave a Dragapult at low HP.",
+        "Unfavored on Limitless: you need the spread plan to work."
+      ]
+    },
+    "mega-excadrill": {
+      "setup": [
+        "Mega Excadrill ex needs a lot of Metal Energy, so Crushing Hammer is at its best here."
+      ],
+      "turns": [
+        "Turn 2: Hammer whatever Energy they attached; spread later on their benched Basics to slow their engine.",
+        "Turn 3+: two Phantom Dives with 60 pre-placed KO a 340 HP Excadrill for 3 prizes."
+      ],
+      "tips": [
+        "Don't let Excadrill reach 2 extra Energy: its big attack then OHKOs you.",
+        "Two Mega KOs win. Toucannon is the Pokémon to put in front of it when you can afford to lose one prize."
+      ]
+    },
+    "dhelmise": {
+      "setup": [
+        "Their Hide 'n' Sneak Pokémon ignore your bench counters. Spread only works on Dhelmise and their ex."
+      ],
+      "turns": [
+        "Turn 2–3: gust Lillie's Clefairy ex the moment it hits the bench.",
+        "Turn 3+: Phantom Dive KOs Dhelmise (140 HP); Feather Rondo does too with 4 benched, for one prize back."
+      ],
+      "tips": [
+        "Clefairy ex makes Dragapult weak to Psychic, letting Dhelmise OHKO you. It is your number one target.",
+        "Toucannon (single prize, Colorless) is a good trade into Banette."
+      ]
+    },
+    "talonflame-dusknoir": {
+      "setup": [
+        "Each Cursed Blast they use gives you a prize. Keep low-HP 2-prizers off your bench."
+      ],
+      "turns": [
+        "Turn 2: spread is not online, so Hammer the Kangaskhan's Energy.",
+        "Turn 3+: Phantom Dive Talonflame ex (280 HP) after 60 is already on it, then a second hit; put counters on Duskull and Dusclops."
+      ],
+      "tips": [
+        "Mega Kangaskhan ex has 300 HP: plan two hits, and take the 3 prizes.",
+        "Don't bench Meowth ex late: Cursed Blast plus an attack takes it for 2."
+      ]
+    }
+  },
+  "record": [
+    {
+      "opp": "slowking",
+      "w": 1,
+      "l": 0,
+      "t": 0,
+      "event": "TCG Live",
+      "date": "2026-12-08",
+      "note": "Went second; won 6-4. Turn 3: both Crushing Hammers hit and stripped Slowking's Energy, so it couldn't attack; Toucannon came up with Area Zero. Feather Rondo (220 with 8 benched across both sides) KO'd two Slowking, then Lillie's Clefairy ex (240) after Boss's Orders. Their copied Trifrost KO'd two Drakloak; Unfair Stamp and Feather Rondo took the next Slowking, and Phantom Dive finished Latias ex."
+    }
+  ]
+}
