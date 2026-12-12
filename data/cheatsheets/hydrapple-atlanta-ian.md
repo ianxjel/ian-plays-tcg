@@ -1,26 +1,26 @@
 ---
 title: Hydrapple Atlanta cheat sheet
-updated: 2026-12-08
+updated: 2026-12-11
 tech: Tapu Bulu
-credit: Plans follow [Sergio Alcaide Nieto's Hydrapple ex guide](https://metafy.gg/guides/view/hydrapple-ex-the-complete-competitive-guid-pV0cZKlCWVA) (Metafy), including when to use Tapu Bulu, adapted to this list: 15 Grass, no Briar or Noctowl. Every number is rechecked against card text.
+credit: Plans follow [Sergio Alcaide Nieto's Hydrapple ex guide](https://metafy.gg/guides/view/hydrapple-ex-the-complete-competitive-guid-pV0cZKlCWVA) (Metafy), adapted to this list; numbers rechecked against card text.
 ---
 
-- **Turn order** is on each row; against an unknown deck, go first.
-- **Open** Celebi, then Ogerpon, Applin, Chikorita; Tapu Bulu last (Retreat 3). Never Celebi in front against N's Zoroark or Basic Box.
-- **Build** Hydrapple ex, Meganium, one or two Ogerpon and a spot for Meowth ex. Tapu Bulu: see each row's tag (maybe: after those).
-- **Hold** Basics until Forest of Vitality takes a line to Stage 2 in one turn. When Celebi uses Traverse Time, keep Forest for next turn.
-- **Ultra Ball** Energy first (15 Grass), then a spare Hydrapple-line card or a skipped Tapu Bulu. Keep the second Meganium line.
-- **Dig** for Pokémon with Teal Dance, then Bug Catching Set, then Poké Pad. For a Trainer, Bug Catching Set and Poké Pad first.
-- **Race:** take the first KO and line up the next. At 3 prizes or fewer, charge the next attacker first (Special Red Card).
+- **Turn order** is on each row; unknown deck: go first.
+- **Open** Celebi, then Ogerpon, Applin, Chikorita; Tapu Bulu last. Never Celebi in front vs Zoroark or Basic Box.
+- **Build** Hydrapple ex, Meganium, one or two Ogerpon and Meowth ex's spot; Tapu Bulu per each row's tag.
+- **Hold** Basics until Forest takes a line to Stage 2 in one turn. After Traverse Time, keep Forest for next turn.
+- **Ultra Ball** Energy first, then a spare Hydrapple-line card or a skipped Tapu Bulu. Keep the 2nd Meganium line.
+- **Dig** with Teal Dance, then Bug Catching Set, then Poké Pad; for a Trainer, thin with those first.
+- **Race:** take the first KO and line up the next. At 3 prizes or fewer, charge the next attacker (Special Red Card).
 
-"Grass" means Basic Grass Energy cards. With Meganium in play each counts as 2 Energy, and the numbers below assume Meganium unless they say otherwise.
+"Grass" means Basic Grass Energy cards; with Meganium in play each counts as 2 Energy, as the numbers below assume unless they say otherwise.
 
 | Energy counted | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
 |---|---|---|---|---|---|---|---|
 | Damage | 210 | 240 | 270 | 300 | 330 | 360 | 390 |
 | Enough for | Ogerpon ex, Fezandipiti ex | Raging Bolt ex, Ho-Oh ex | Dudunsparce ex | Rayquaza, Talonflame, Kangaskhan | Dragapult, Greninja, Lopunny, Hydrapple | Lucario | Excadrill (resists 30) |
 
-Myriad Leaf Shower counts the Energy on both Active Pokémon; Syrup Storm counts the Grass on all of yours. **Wood Hammer** (Tapu Bulu, 1 prize, no Ability) is 220 for 2 Grass with Meganium or 4 without, with 30 to itself; Grass Weakness makes it 440.
+Myriad Leaf Shower counts Energy on both Actives; Syrup Storm, the Grass on all yours. **Wood Hammer** (Tapu Bulu, no Ability): 220 for 2 Grass with Meganium, 4 without; 440 into Grass Weakness.
 
 ## The Pults {violet}
 
@@ -134,13 +134,13 @@ Three prizes each, so two KOs win. **Hit each one once:** 330 HP needs 10 Energy
 - **Prizes:** No KO on a fresh Excadrill? Boss's Orders Genesect ex (4 Grass: 240) or Fezandipiti ex for 2.
 - **Watch:** Maximum Drilling: 200, 330 with 5 Energy (KOs Hydrapple ex). Hero's Cape (440): 8 Grass in play.
 
-### Mega Lucario {mega-lucario first build}
+### Mega Lucario & Hariyama {mega-lucario first build}
 
 - **Plan:** Tapu Bulu has no Ability, so it breaks Cornerstone Mask Ogerpon ex; Ogerpon takes two Mega Lucario.
 - **Setup:** Both Meganium lines (Gravity Mountain makes it 130: one Aura Jab). Hydrapple ex in front once up.
 - **Attack:** Wood Hammer into Cornerstone (210, Weak to Grass): 440. Lucario (340, 2 Energy): 5 Grass on Ogerpon.
-- **Prizes:** Two Mega Lucario ex (3 + 3), or Cornerstone (2) first. Lunatone and Solrock (110) are 1 each.
-- **Watch:** Cornerstone takes no damage from Ability Pokémon: Ogerpon, Hydrapple ex and Meganium can't hit it.
+- **Prizes:** Two Mega Lucario ex (3 + 3), or Cornerstone (2) first. Hariyama (150) and Lunatone (110) are 1 each.
+- **Watch:** Cornerstone blocks your Ability Pokémon. Hariyama gusts as it evolves; Wild Press (210) KOs Ogerpon.
 
 ### Lopunny Dudunsparce {lopunny-dudunsparce first skip}
 
@@ -161,6 +161,14 @@ Weakness doubles Myriad Leaf Shower and Wood Hammer. **No Meganium needed:** 3 G
 - **Attack:** 3 Grass, no Meganium needed, into Zoroark ex (280, 2 Energy): 360. Wood Hammer: 440.
 - **Prizes:** 2-2-2, or 1-1-2-2 with Budew or Darmanitan. Behind 2? Unfair Stamp plus Tapu Bulu catches up.
 - **Watch:** Watchtower turns off Meowth ex: Forest over it first. Darmanitan counts Energy in your discard.
+
+### Cynthia's Garchomp {cynthias-garchomp first build}
+
+- **Plan:** Lead with Tapu Bulu: Wood Hammer KOs any Garchomp ex, and their KO back only takes 1 prize.
+- **Setup:** Bench Tapu Bulu early and keep Ogerpon charging on the Bench, not in front: each Ogerpon KO gives them 2.
+- **Attack:** Garchomp ex (330, 400 with Power Weight): Wood Hammer 440, or 3 Grass on Ogerpon with Meganium (420).
+- **Prizes:** 2-2-2 on Garchomp ex. Gible (70) and Gabite (100) are Weak to Grass too: cheap early KOs.
+- **Watch:** Draconic Buster is 260 plus 30 per Roserade; 2 Roserade and Premium Power Pro (350) KO Hydrapple ex.
 
 ### Sharpedo Toxtricity {sharpedo-toxtricity first build}
 
