@@ -486,6 +486,15 @@
       "event": "League Cup",
       "date": "2026-12-12",
       "note": "Round 3, down-paired against a 1-1 player."
+    },
+    {
+      "opp": "dragapult",
+      "w": 0,
+      "l": 1,
+      "t": 0,
+      "event": "League Cup",
+      "date": "2026-12-12",
+      "note": "Round 4."
     }
   ]
 }
