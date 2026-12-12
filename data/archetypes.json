@@ -2691,6 +2691,116 @@
           "hand": 0.2
         }
       }
+    },
+    "cynthias-garchomp": {
+      "name": "Cynthia's Garchomp",
+      "short": "Garchomp",
+      "energy": "Fighting",
+      "limitless": "garchomp",
+      "summary": "Cynthia's Garchomp ex (Stage 2, 330 HP, 400 with Cynthia's Power Weight) attacks with Corkscrew Dive (100, then draw until 6 cards) or Draconic Buster (260, discarding all its Energy). Each Cynthia's Roserade adds 30 to the attacks of Cynthia's Pokémon. Gabite's Champion's Call searches any Cynthia's Pokémon.",
+      "plan": [
+        "Gible into Gabite, whose Champion's Call finds the next Cynthia's Pokémon each turn; one Rare Candy skips Gabite.",
+        "Roselia into Roserade: each Cheer On to Glory adds 30 to their Active-hitting attacks.",
+        "Corkscrew Dive (100) refills the hand to 6; Draconic Buster (260) one-shots most Pokémon ex, then needs new Energy.",
+        "Cynthia's Power Weight puts Garchomp ex at 400 HP."
+      ],
+      "keyCards": [
+        "Cynthia's Garchomp ex",
+        "Cynthia's Gabite",
+        "Cynthia's Roserade",
+        "Cynthia's Power Weight",
+        "Fighting Gong",
+        "Premium Power Pro"
+      ],
+      "beatIt": [
+        "Cynthia's Garchomp ex, Gabite and Gible are Weak to Grass.",
+        "Draconic Buster discards all of Garchomp's Energy, so the next attack needs a rebuild.",
+        "Knock out or gust Roserade to take 30 off every attack."
+      ],
+      "sample": {
+        "player": "Jack Lor",
+        "event": "Regional Las Vegas, NV (99th)",
+        "date": "2026-12-03",
+        "url": "https://limitlesstcg.com/decks/list/32090"
+      },
+      "confidence": "low",
+      "engine": {
+        "evolved": "Gabite's Champion's Call and Roserade's Cheer On to Glory"
+      },
+      "model": {
+        "starter": {
+          "name": "Cynthia's Gible",
+          "hp": 70,
+          "prizes": 1,
+          "weakness": "Grass"
+        },
+        "attackers": [
+          {
+            "name": "Cynthia's Garchomp ex",
+            "hp": 400,
+            "prizes": 2,
+            "type": "Fighting",
+            "weakness": "Grass",
+            "ex": true,
+            "energy": 2,
+            "weight": 1,
+            "dmg": {
+              "base": 290
+            }
+          }
+        ],
+        "bench": [
+          {
+            "name": "Cynthia's Gible",
+            "hp": 70,
+            "prizes": 1,
+            "p": 0.5,
+            "weakness": "Grass",
+            "line": true
+          },
+          {
+            "name": "Cynthia's Gabite",
+            "hp": 100,
+            "prizes": 1,
+            "p": 0.6,
+            "weakness": "Grass",
+            "line": true
+          },
+          {
+            "name": "Cynthia's Roselia",
+            "hp": 70,
+            "prizes": 1,
+            "p": 0.4,
+            "weakness": "Fire",
+            "line": true
+          },
+          {
+            "name": "Cynthia's Roserade",
+            "hp": 130,
+            "prizes": 1,
+            "p": 0.6,
+            "weakness": "Fire"
+          }
+        ],
+        "speed": {
+          "first": [
+            0,
+            0.1,
+            0.65,
+            0.88,
+            0.95
+          ],
+          "second": [
+            0,
+            0.2,
+            0.72,
+            0.9,
+            0.95
+          ]
+        },
+        "setupFragility": 0.45,
+        "energyFragility": 0.25
+      }
     }
   }
 }

@@ -108,7 +108,8 @@ function group(g, A, place, record, tech) {
         const p = place.get(d.id);
         const rec = record(d.id);
         const v = verdict(rec?.wr);
-        const name = A[d.id] ? h('a', { href: `guide.html?id=${encodeURIComponent(d.id)}` }, d.name) : d.name;
+        // Only top-20 decks have a written guide; others (e.g. Cynthia's Garchomp) show the name alone.
+        const name = A[d.id] && p ? h('a', { href: `guide.html?id=${encodeURIComponent(d.id)}` }, d.name) : d.name;
         return h(
           'article.cs-deck',
           { id: d.id },
