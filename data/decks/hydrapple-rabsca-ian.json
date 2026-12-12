@@ -475,9 +475,56 @@
       ]
     }
   },
-  "record": [],
+  "record": [
+    {
+      "opp": null,
+      "oppName": "Greninja Zoroark",
+      "w": 1,
+      "l": 0,
+      "t": 0,
+      "event": "League Cup",
+      "date": "2026-12-11",
+      "note": "Round 2, match win (game scores not logged)."
+    },
+    {
+      "opp": "dragapult",
+      "w": 1,
+      "l": 0,
+      "t": 0,
+      "event": "League Cup",
+      "date": "2026-12-11",
+      "note": "Round 3, match win (game scores not logged). Their list played Handheld Fan."
+    },
+    {
+      "opp": null,
+      "oppName": "Marnie's Grimmsnarl",
+      "w": 1,
+      "l": 0,
+      "t": 0,
+      "event": "League Cup",
+      "date": "2026-12-11",
+      "note": "Round 4, match win (game scores not logged)."
+    },
+    {
+      "opp": null,
+      "oppName": "Cynthia's Garchomp",
+      "w": 0,
+      "l": 1,
+      "t": 0,
+      "event": "League Cup",
+      "date": "2026-12-11",
+      "note": "Top 4, best-of-3 loss. Ogerpon ex stayed in the Active Spot attacking, so each Garchomp KO took 2 prizes; leading with Tapu Bulu would have given up 1 at a time."
+    }
+  ],
   "cheatsheet": false,
   "tech": "Rabsca or Tapu Bulu",
-  "results": [],
+  "results": [
+    {
+      "place": 4,
+      "event": "League Cup",
+      "date": "2026-12-11",
+      "note": "4 Swiss rounds (9-12 players). Round 1 loss for arriving late, then wins over Greninja Zoroark, Dragapult and Marnie's Grimmsnarl; lost to Cynthia's Garchomp in the top 4. Ian's first top cut."
+    }
+  ],
   "compare": "hydrapple-chesnaught-ian"
 }
