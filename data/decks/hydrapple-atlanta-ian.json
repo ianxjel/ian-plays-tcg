@@ -466,6 +466,26 @@
       "event": "TCG Live",
       "date": "2026-12-08",
       "note": "They went first and I took 4 mulligans; won 6-3. Celebi's Traverse Time, then turn 2 under Forest: Meganium and Hydrapple ex, and Cruel Arrow KO'd Kadabra, but Fezandipiti ex left in front fell to Powerful Hand (12 cards). Turn 3: Hydrapple ex in front, Boss's Orders on Abra and Unfair Stamp (their hand 14 to 2); they retreated and passed. Syrup Storm KO'd Duskull, then Alakazam; Hydrapple ex survived Cursed Blast plus Powerful Hand (19 counters)."
+    },
+    {
+      "opp": null,
+      "oppName": "Hide 'n' Sneak",
+      "w": 1,
+      "l": 0,
+      "t": 0,
+      "event": "League Cup",
+      "date": "2026-12-12",
+      "note": "Round 2, after a round 1 bye (29 players, 5 rounds, top 8)."
+    },
+    {
+      "opp": null,
+      "oppName": "Hide 'n' Sneak",
+      "w": 0,
+      "l": 1,
+      "t": 0,
+      "event": "League Cup",
+      "date": "2026-12-12",
+      "note": "Round 3, down-paired against a 1-1 player."
     }
   ]
 }
