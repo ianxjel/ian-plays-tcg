@@ -4,12 +4,12 @@
   "format": "tef-dlr",
   "status": "ready",
   "created": "2026-12-07",
-  "summary": "Ian's list for the Atlanta Regional (January 2027): Teal Mask Ogerpon ex and Hydrapple ex powered by Meganium's Wild Growth, which makes every Basic Grass Energy count as two. 15 Grass, 2 Poké Pad and 2 Celebi for consistency, with Tapu Bulu as the 1-prize attacker; no Briar, Petrel or Energy Switch.",
+  "summary": "Ian's list for the Atlanta Regional (January 2027): Teal Mask Ogerpon ex and Hydrapple ex powered by Meganium's Wild Growth, which makes every Basic Grass Energy count as two. 13 Grass, 2 Poké Pad and 2 Celebi, a 1-1 Rellor and Rabsca whose Spherical Shield keeps Phantom Dive off the bench, and Tapu Bulu as the 1-prize attacker. Played with 15 Grass and no Rabsca until December 12.",
   "archetypeRef": "ogerpon-meganium-hydrapple",
   "compare": "dragapult-toucannon-ian",
   "cheatsheet": true,
   "results": [],
-  "list": "Pokémon: 21\n1 Teal Mask Ogerpon TWM 190\n3 Teal Mask Ogerpon SVP 166\n1 Fezandipiti ex SFA 84\n1 Tapu Bulu SFA 6\n2 Dipplin TWM 170\n2 Chikorita MEG 8\n1 Meowth ex POR 107\n2 Applin TWM 17\n2 Celebi MEG 12\n2 Hydrapple ex SCR 167\n2 Meganium MEG 10\n2 Bayleef MEG 9\n\nTrainer: 24\n4 Bug Catching Set TWM 143\n4 Lillie's Determination MEG 184\n1 Judge PAF 228\n1 Unfair Stamp TWM 165\n2 Boss's Orders LOR-TG 24\n3 Forest of Vitality POR 109\n1 Dawn PFL 129\n1 Lana's Aid TWM 155\n1 Night Stretcher SSP 251\n4 Ultra Ball BRS 186\n2 Poké Pad POR 113\n\nEnergy: 15\n15 Basic {G} Energy SVE 1",
+  "list": "Pokémon: 23\n1 Teal Mask Ogerpon TWM 190\n3 Teal Mask Ogerpon SVP 166\n1 Fezandipiti ex SFA 84\n1 Tapu Bulu SFA 6\n1 Rellor TEF 23\n1 Rabsca TEF 24\n2 Dipplin TWM 170\n2 Chikorita MEG 8\n1 Meowth ex POR 107\n2 Applin TWM 17\n2 Celebi MEG 12\n2 Hydrapple ex SCR 167\n2 Meganium MEG 10\n2 Bayleef MEG 9\n\nTrainer: 24\n4 Bug Catching Set TWM 143\n4 Lillie's Determination MEG 184\n1 Judge PAF 228\n1 Unfair Stamp TWM 165\n2 Boss's Orders LOR-TG 24\n3 Forest of Vitality POR 109\n1 Dawn PFL 129\n1 Lana's Aid TWM 155\n1 Night Stretcher SSP 251\n4 Ultra Ball BRS 186\n2 Poké Pad POR 113\n\nEnergy: 13\n13 Basic {G} Energy SVE 1",
   "pokemon": {
     "Applin": {
       "hp": 40
@@ -51,6 +51,13 @@
     },
     "Tapu Bulu": {
       "hp": 140
+    },
+    "Rellor": {
+      "hp": 50
+    },
+    "Rabsca": {
+      "evolvesFrom": "Rellor",
+      "hp": 70
     }
   },
   "lines": [
@@ -219,22 +226,41 @@
         "hp": 210,
         "prizes": 2,
         "p": 0.4
+      },
+      {
+        "name": "Rellor",
+        "hp": 50,
+        "prizes": 1,
+        "p": 0.15,
+        "weakness": "Fire",
+        "line": true
+      },
+      {
+        "name": "Rabsca",
+        "hp": 70,
+        "prizes": 1,
+        "p": 0.3,
+        "pIf": {
+          "oppType": "Dragon",
+          "p": 0.7
+        },
+        "weakness": "Fire"
       }
     ],
     "speed": {
       "first": [
         0,
-        0.646,
+        0.623,
         0.84,
-        0.94,
+        0.95,
         0.97
       ],
       "second": [
         0.3,
-        0.77,
-        0.921,
-        0.96,
-        0.99
+        0.757,
+        0.911,
+        0.95,
+        0.979
       ]
     },
     "consistency": 0.86,
@@ -249,7 +275,7 @@
     "disrupt": {
       "hand": 0.15
     },
-    "energyFragility": 0.2,
+    "energyFragility": 0.27,
     "smartPick": true,
     "early": {
       "name": "Dipplin",
@@ -263,13 +289,18 @@
         "sd": 10
       },
       "twice": true
+    },
+    "shield": {
+      "name": "Rabsca",
+      "from": 2,
+      "lockedBy": "evolved"
     }
   },
   "gameplan": {
     "setup": [
       "Open Celebi going second: Traverse Time finds Bayleef, Meganium and Forest of Vitality. Going first, start Teal Mask Ogerpon ex and Teal Dance right away.",
-      "Bench Chikorita and Applin on turn one (against Dragapult, keep Applin back: Phantom Dive's 6 counters KO it). Start both Meganium lines; the first Meganium is what they gust.",
-      "Ultra Ball: discard Energy before a piece of the second Meganium line. With 15 Grass there is plenty to spare.",
+      "Bench Chikorita and Applin on turn one (against Dragapult, keep Applin back: Phantom Dive's 6 counters KO it). Start both Meganium lines; the first Meganium is what they gust. Against bench attackers (every Dragapult build, Slowking), bench Rellor with them and evolve it under Forest of Vitality; Dawn finds both pieces.",
+      "Ultra Ball right before Lillie's Determination: discard the extra Supporters it would shuffle away anyway, never a Stage 2 line piece. Otherwise discard Energy before a piece of the second Meganium line.",
       "Every Pokémon in the deck is Weak to Fire."
     ],
     "turns": [
@@ -291,7 +322,8 @@
     "mega-rayquaza": {
       "setup": [
         "Tapu Bulu: maybe, to finish a damaged Mega for 1 prize given up.",
-        "Hold a Forest of Vitality: they play four Legendary Pyroduct, which shuts off Meganium and Hydrapple ex's Abilities."
+        "Hold a Forest of Vitality: they play four Legendary Pyroduct, which shuts off Meganium and Hydrapple ex's Abilities.",
+        "Skip Rabsca: Legendary Pyroduct turns off its Ability, and they don't attack the bench."
       ],
       "turns": [
         "Turn 2–3: build Ogerpon to 3 Grass and get Meganium down.",
@@ -307,7 +339,8 @@
     "dragapult": {
       "setup": [
         "Start both Meganium lines and keep Applin off the bench until you can evolve it: Phantom Dive's 6 counters KO an Applin (40), and a Chikorita (70) once Munkidori adds 3.",
-        "Leave Tapu Bulu in the deck: it only takes a bench spot here. Keep Fezandipiti ex off the bench early."
+        "Leave Tapu Bulu in the deck: it only takes a bench spot here. Keep Fezandipiti ex off the bench early.",
+        "Build Rabsca: Spherical Shield stops Phantom Dive's 6 counters on your bench, even when Rabsca is the Active. If it's KO'd, Night Stretcher or Lana's Aid and Forest bring it back the same turn."
       ],
       "turns": [
         "Turn 1–2: Celebi's Solar Cutter or Dipplin KOs Budew (30), but that KO turns on their Unfair Stamp: bench first.",
@@ -323,7 +356,8 @@
     "basic-box": {
       "setup": [
         "Build Tapu Bulu: almost everything they play gives up 2 or 3 prizes, so a 1-prize attacker makes their first KO need Boss's Orders.",
-        "They attack from turn 1 with big Basics. Ogerpon first, Meganium second."
+        "They attack from turn 1 with big Basics. Ogerpon first, Meganium second.",
+        "Skip Rabsca: their Legendary Pyroduct turns it off."
       ],
       "turns": [
         "Turn 3: with Meganium, Ogerpon with 3 Grass does 300 into a 3-Energy Raging Bolt ex (240) or Mega Kangaskhan ex (300).",
@@ -339,7 +373,8 @@
     "slowking": {
       "setup": [
         "Tapu Bulu: maybe. Slowking (120 HP) is single-prize; you give up 2 per Ogerpon KO.",
-        "Copied Thunder Raid does 210 to a benched Pokémon ex, enough for a benched Ogerpon ex or Fezandipiti ex: bench ex only when you need them."
+        "Copied Thunder Raid does 210 to a benched Pokémon ex, enough for a benched Ogerpon ex or Fezandipiti ex: bench ex only when you need them.",
+        "Build Rabsca: copied Trifrost (110 to three) and Thunder Raid (210 to a benched Pokémon ex) are attacks, so Spherical Shield stops them on your bench."
       ],
       "turns": [
         "Ogerpon KOs Slowking without Meganium: 3 Grass + 1 Energy on Slowking is 150. Wood Hammer (220) does it for 1 prize given up.",
@@ -354,7 +389,8 @@
     "ogerpon-meganium-hydrapple": {
       "setup": [
         "Build Tapu Bulu: take the first KO with it so they can't trade 2-2-2.",
-        "The mirror is a Meganium race. Get yours down first and gust theirs."
+        "The mirror is a Meganium race. Get yours down first and gust theirs.",
+        "Skip Rabsca: the mirror doesn't attack the bench."
       ],
       "turns": [
         "Turn 2: Boss's Orders their Bayleef or Chikorita if they benched it early.",
@@ -370,7 +406,8 @@
     "n-zoroark": {
       "setup": [
         "Build Tapu Bulu: N's Zoroark ex is Weak to Grass, so Wood Hammer's 220 doubles to 440, a KO for 1 prize given up.",
-        "Never put Celebi in play (their retreat lock strands it). Keep a 1-prize Pokémon in front early."
+        "Never put Celebi in play (their retreat lock strands it). Keep a 1-prize Pokémon in front early.",
+        "Skip Rabsca."
       ],
       "turns": [
         "Turn 2: Ogerpon with 3 Grass into Zoroark with 2 Energy is 30 + 30 × 5 = 180, doubled to 360: knocked out.",
@@ -386,7 +423,8 @@
     "alakazam-dudunsparce": {
       "setup": [
         "Go first and skip Celebi and Dawn: too slow here. Build Tapu Bulu as a 1-prize attacker.",
-        "Alakazam's damage grows with their hand. Judge and Unfair Stamp are your best cards here."
+        "Alakazam's damage grows with their hand. Judge and Unfair Stamp are your best cards here.",
+        "Skip Rabsca: Powerful Hand only hits your Active."
       ],
       "turns": [
         "Meganium's Solar Beam (140) KOs Alakazam (140); so does Ogerpon with 3 Grass and 1 Energy on Alakazam (150), no Meganium needed.",
@@ -402,7 +440,8 @@
     "talonflame-dusknoir": {
       "setup": [
         "Tapu Bulu: maybe, to give up 1 prize instead of 2.",
-        "Their Ignition Energy is discarded at the end of their turn, so their Active often has little Energy when you attack."
+        "Their Ignition Energy is discarded at the end of their turn, so their Active often has little Energy when you attack.",
+        "Skip Rabsca: Cursed Blast is an Ability, so Spherical Shield doesn't stop it."
       ],
       "turns": [
         "Myriad Leaf Shower relies on your own Grass here: with Meganium, Ogerpon with 4 Grass does 270, not enough for Talonflame ex (280).",
@@ -417,7 +456,8 @@
     "mega-excadrill": {
       "setup": [
         "Go second. Leave Tapu Bulu in the deck: Excadrill's Grass Resistance makes Wood Hammer 190.",
-        "Hydrapple ex is the main attacker: Syrup Storm counts every Grass on your Pokémon, so Energy on benched Ogerpon builds it up."
+        "Hydrapple ex is the main attacker: Syrup Storm counts every Grass on your Pokémon, so Energy on benched Ogerpon builds it up.",
+        "Skip Rabsca."
       ],
       "turns": [
         "Gust a benched Drilbur once it holds Metal Energy: it's Weak to Grass, so Syrup Storm KOs it and their Energy goes with it (540 in your Dec 7 game).",
@@ -433,7 +473,8 @@
     "dhelmise": {
       "setup": [
         "Build Tapu Bulu: Wood Hammer (220) KOs Dhelmise (140) for a 1-for-1 prize trade.",
-        "Dhelmise is single-prize. Their Dudunsparce ex's Tenacious Tail does 60 for each of your Pokémon ex in play; Tapu Bulu isn't ex."
+        "Dhelmise is single-prize. Their Dudunsparce ex's Tenacious Tail does 60 for each of your Pokémon ex in play; Tapu Bulu isn't ex.",
+        "Rabsca: maybe, since Matcha Spin's 4 counters on each of your Pokémon is an attack."
       ],
       "turns": [
         "Ogerpon with 3 Grass KOs Dhelmise once it has 1 Energy (150), no Meganium needed.",
@@ -455,7 +496,7 @@
       "t": 0,
       "event": "TCG Live",
       "date": "2026-12-07",
-      "note": "They went first; won 6-2 against the Metagross build. Turn 2 under Forest: Meganium and Hydrapple ex, then Meowth ex for Boss's Orders, and Syrup Storm KO'd the Drilbur holding all 4 Metal Energy (540 with Weakness). Hydrapple ex KO'd Metang, then Mega Excadrill ex for 3. Special Red Card took 11 cards; the Ogerpon charged with Teal Dance KO'd Metagross."
+      "note": "15-Grass list. They went first; won 6-2 against the Metagross build. Turn 2 under Forest: Meganium and Hydrapple ex, then Meowth ex for Boss's Orders, and Syrup Storm KO'd the Drilbur holding all 4 Metal Energy (540 with Weakness). Hydrapple ex KO'd Metang, then Mega Excadrill ex for 3. Special Red Card took 11 cards; the Ogerpon charged with Teal Dance KO'd Metagross."
     },
     {
       "opp": null,
@@ -465,7 +506,7 @@
       "t": 0,
       "event": "TCG Live",
       "date": "2026-12-08",
-      "note": "They went first and I took 4 mulligans; won 6-3. Celebi's Traverse Time, then turn 2 under Forest: Meganium and Hydrapple ex, and Cruel Arrow KO'd Kadabra, but Fezandipiti ex left in front fell to Powerful Hand (12 cards). Turn 3: Hydrapple ex in front, Boss's Orders on Abra and Unfair Stamp (their hand 14 to 2); they retreated and passed. Syrup Storm KO'd Duskull, then Alakazam; Hydrapple ex survived Cursed Blast plus Powerful Hand (19 counters)."
+      "note": "15-Grass list. They went first and I took 4 mulligans; won 6-3. Celebi's Traverse Time, then turn 2 under Forest: Meganium and Hydrapple ex, and Cruel Arrow KO'd Kadabra, but Fezandipiti ex left in front fell to Powerful Hand (12 cards). Turn 3: Hydrapple ex in front, Boss's Orders on Abra and Unfair Stamp (their hand 14 to 2); they retreated and passed. Syrup Storm KO'd Duskull, then Alakazam; Hydrapple ex survived Cursed Blast plus Powerful Hand (19 counters)."
     },
     {
       "opp": null,
@@ -475,7 +516,7 @@
       "t": 0,
       "event": "League Cup",
       "date": "2026-12-12",
-      "note": "Round 2, after a round 1 bye (29 players, 5 rounds, top 8)."
+      "note": "15-Grass list. Round 2, after a round 1 bye (29 players, 5 rounds, top 8)."
     },
     {
       "opp": null,
@@ -485,7 +526,7 @@
       "t": 0,
       "event": "League Cup",
       "date": "2026-12-12",
-      "note": "Round 3, down-paired against a 1-1 player."
+      "note": "15-Grass list. Round 3, down-paired against a 1-1 player."
     },
     {
       "opp": "dragapult",
@@ -494,7 +535,16 @@
       "t": 0,
       "event": "League Cup",
       "date": "2026-12-12",
-      "note": "Round 4."
+      "note": "15-Grass list. Round 4."
+    },
+    {
+      "opp": "greninja",
+      "w": 0,
+      "l": 1,
+      "t": 0,
+      "event": "TCG Live",
+      "date": "2026-12-12",
+      "note": "13-Grass Rabsca list. They went first; I conceded at 2 prizes each after Boss's Orders brought up Fezandipiti ex. Ultra Ball discarded a Meganium on turn 1 and an Applin on turn 2 just before Lillie's Determination, which delayed both Stage 2 lines; Hydrapple ex later KO'd a Greninja ex with Syrup Storm. Rabsca was prized."
     }
   ]
 }
