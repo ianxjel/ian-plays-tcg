@@ -4,12 +4,12 @@
   "format": "tef-dlr",
   "status": "ready",
   "created": "2026-12-07",
-  "summary": "Ian's list for the Atlanta Regional (January 2027): Teal Mask Ogerpon ex and Hydrapple ex powered by Meganium's Wild Growth, which makes every Basic Grass Energy count as two. 13 Grass, 2 Poké Pad and 2 Celebi, a 1-1 Rellor and Rabsca whose Spherical Shield keeps Phantom Dive off the bench, and Tapu Bulu as the 1-prize attacker. Played with 15 Grass and no Rabsca until December 12.",
+  "summary": "Ian's list for the Atlanta Regional (January 2027): Teal Mask Ogerpon ex and Hydrapple ex powered by Meganium's Wild Growth, which makes every Basic Grass Energy count as two. 13 Grass, 2 Poké Pad, 2 Dawn and 1 Celebi, a 1-1 Rellor and Rabsca whose Spherical Shield keeps Phantom Dive off the bench, and Tapu Bulu as the 1-prize attacker. Played with 15 Grass and no Rabsca until December 12, and with 2 Celebi and 1 Dawn until December 13.",
   "archetypeRef": "ogerpon-meganium-hydrapple",
   "compare": "dragapult-toucannon-ian",
   "cheatsheet": true,
   "results": [],
-  "list": "Pokémon: 23\n1 Teal Mask Ogerpon TWM 190\n3 Teal Mask Ogerpon SVP 166\n1 Fezandipiti ex SFA 84\n1 Tapu Bulu SFA 6\n1 Rellor TEF 23\n1 Rabsca TEF 24\n2 Dipplin TWM 170\n2 Chikorita MEG 8\n1 Meowth ex POR 107\n2 Applin TWM 17\n2 Celebi MEG 12\n2 Hydrapple ex SCR 167\n2 Meganium MEG 10\n2 Bayleef MEG 9\n\nTrainer: 24\n4 Bug Catching Set TWM 143\n4 Lillie's Determination MEG 184\n1 Judge PAF 228\n1 Unfair Stamp TWM 165\n2 Boss's Orders LOR-TG 24\n3 Forest of Vitality POR 109\n1 Dawn PFL 129\n1 Lana's Aid TWM 155\n1 Night Stretcher SSP 251\n4 Ultra Ball BRS 186\n2 Poké Pad POR 113\n\nEnergy: 13\n13 Basic {G} Energy SVE 1",
+  "list": "Pokémon: 23\n1 Teal Mask Ogerpon TWM 190\n3 Teal Mask Ogerpon SVP 166\n1 Fezandipiti ex SFA 84\n1 Tapu Bulu SFA 6\n1 Rellor TEF 23\n1 Rabsca TEF 24\n2 Dipplin TWM 170\n2 Chikorita MEG 8\n1 Meowth ex POR 107\n2 Applin TWM 17\n1 Celebi MEG 12\n2 Hydrapple ex SCR 167\n2 Meganium MEG 10\n2 Bayleef MEG 9\n\nTrainer: 24\n4 Bug Catching Set TWM 143\n4 Lillie's Determination MEG 184\n1 Judge PAF 228\n1 Unfair Stamp TWM 165\n2 Boss's Orders LOR-TG 24\n3 Forest of Vitality POR 109\n2 Dawn PFL 129\n1 Lana's Aid TWM 155\n1 Night Stretcher SSP 251\n4 Ultra Ball BRS 186\n2 Poké Pad POR 113\n\nEnergy: 13\n13 Basic {G} Energy SVE 1",
   "pokemon": {
     "Applin": {
       "hp": 40
@@ -250,15 +250,15 @@
     "speed": {
       "first": [
         0,
-        0.623,
-        0.84,
+        0.647,
+        0.85,
         0.95,
         0.97
       ],
       "second": [
         0.3,
-        0.757,
-        0.911,
+        0.781,
+        0.92,
         0.95,
         0.979
       ]
@@ -544,7 +544,17 @@
       "t": 0,
       "event": "TCG Live",
       "date": "2026-12-12",
-      "note": "13-Grass Rabsca list. They went first; I conceded at 2 prizes each after Boss's Orders brought up Fezandipiti ex. Ultra Ball discarded a Meganium on turn 1 and an Applin on turn 2 just before Lillie's Determination, which delayed both Stage 2 lines; Hydrapple ex later KO'd a Greninja ex with Syrup Storm. Rabsca was prized."
+      "note": "13-Grass Rabsca list, 2 Celebi. They went first; I conceded at 2 prizes each after Boss's Orders brought up Fezandipiti ex. Ultra Ball discarded a Meganium on turn 1 and an Applin on turn 2 just before Lillie's Determination, which delayed both Stage 2 lines; Hydrapple ex later KO'd a Greninja ex with Syrup Storm. Rabsca was prized."
+    },
+    {
+      "opp": null,
+      "oppName": "Wailord Clawitzer",
+      "w": 1,
+      "l": 0,
+      "t": 0,
+      "event": "TCG Live",
+      "date": "2026-12-13",
+      "note": "1 Celebi, 2 Dawn list. Went first with Fezandipiti ex as the only Basic; Meowth ex fetched Lillie's for turn 2, Celebi's Traverse Time took Chikorita, Bayleef and Meganium while Forest waited in hand, and on turn 3 Forest made Meganium and Ogerpon KO'd Wailord (240). They conceded. A full Bench (Fezandipiti ex, Meowth ex, Celebi) left no room for Applin and Hydrapple ex."
     }
   ]
 }
