@@ -1,8 +1,8 @@
 ---
 title: Hydrapple Atlanta cheat sheet
-updated: 2026-12-11
+updated: 2026-12-15
 tech: Tapu Bulu
-credit: Plans follow [Sergio Alcaide Nieto's Hydrapple ex guide](https://metafy.gg/guides/view/hydrapple-ex-the-complete-competitive-guid-pV0cZKlCWVA) (Metafy), adapted to this list; numbers rechecked against card text.
+credit: Plans follow [Sergio Alcaide Nieto's Hydrapple ex guide](https://metafy.gg/guides/view/hydrapple-ex-the-complete-competitive-guid-pV0cZKlCWVA) (Metafy), adapted to this list; Dragapult, Basic Box, Festival Lead and mirror lines also use [Sebastian Lashmet's notes on his Vegas Hydrapple](https://limitlesstcg.com/decks/list/32034) (16th). Numbers rechecked against card text.
 ---
 
 - **Turn order** is on each row; unknown deck: go first.
@@ -31,8 +31,8 @@ Dragapult ex has 320 HP and its 2 Energy count for you: **4 Grass on Ogerpon is 
 - **Plan:** Prize map 1-1-2-2: two small KOs while you build, then one-shot two Dragapult ex.
 - **Setup:** Play every Item before Budew locks them. Keep both Meganium lines and a Boss's Orders; Tapu Bulu can go.
 - **Attack:** Budew (30): Celebi or Dipplin. Drakloak (90): Cruel Arrow (100, anywhere). Dragapult ex: 4 Grass.
-- **Prizes:** Budew or Drakloak twice, then two Dragapult ex.
-- **Watch:** Nothing powered: no Crispin plus Boss's Orders. 10 Grass KOs without Meganium. Judge their last-4 turn.
+- **Prizes:** Budew or Drakloak twice (Boss's Orders the one holding Energy), then two Dragapult ex.
+- **Watch:** Nothing powered: no Crispin plus Boss's Orders. Grass off Meganium; 10 Grass KOs without it. Judge at 4.
 
 ### Dragapult Dudunsparce {dragapult-dudunsparce second skip}
 
@@ -75,7 +75,7 @@ Legendary Pyroduct turns off Wild Growth and Ripening Charge. **Play Forest of V
 - **Plan:** First KO wins the race: almost everything they have gives up 2 or 3, so even 3-3 works from behind.
 - **Setup:** No Celebi in front. Lead Applin or Tapu Bulu: to take 2 they need Boss's Orders, and they play two.
 - **Attack:** Wood Hammer: Ogerpon ex, Fezandipiti ex, Clefairy ex. Raging Bolt ex (240): 4 Grass on Ogerpon (270).
-- **Prizes:** 2-2-2 on their big Basics, or a 3-Energy Kangaskhan (3 Grass: 300) and one more.
+- **Prizes:** 2-2-2, or a 3-Energy Kangaskhan (3 Grass: 300) and one more. Moltres: Stamp, KO it, then Kang.
 - **Watch:** With 2 Grass on your Active Ogerpon, theirs KOs it (240). Pyroduct and Chien-Pao clear your Forest.
 
 ## Single-prize attackers {sky}
@@ -111,7 +111,7 @@ They can win in three KOs on your Pokémon ex; you need six. **Bench few Pokémo
 - **Plan:** Use their Festival Grounds: your Dipplin attacks twice too, two 1-prize KOs a turn.
 - **Setup:** Bench Tapu Bulu at once (it takes two of their Dipplin hits) and fill the bench. Hold Forest.
 - **Attack:** Do the Wave with 5 benched: 100, twice. Wood Hammer KOs anything, Seaking (110) included.
-- **Prizes:** 1-1-2-2 with Dipplin; rebuy it with Lana's Aid or Night Stretcher. Gust their Pokémon ex.
+- **Prizes:** A 1-1 Dipplin turn, then Boss's Orders each Thwackey (100, their search). Rebuy Dipplin: Lana's Aid.
 - **Watch:** A Gladion's Final Battle turn (360) KOs anything: after their first KO, promote a 1-prize Pokémon.
 
 ### Rocket's Honchkrow {rockets-honchkrow first maybe}
@@ -216,7 +216,7 @@ A Meganium race. **Take the first KO with Tapu Bulu.**
 
 ### Ogerpon Meganium Hydrapple {ogerpon-meganium-hydrapple first build}
 
-- **Plan:** Race to the first KO with Tapu Bulu and deny Wild Growth.
+- **Plan:** Race to the first KO: Tapu Bulu, or Dipplin on turn 2 so their first KO takes 1. Deny Wild Growth.
 - **Setup:** Celebi is fine. Hold Forest when it helps them more; spares are Ultra Ball fodder. Room for Fezandipiti ex.
 - **Attack:** Wood Hammer KOs a Teal Mask Ogerpon ex (210). Boss's Orders their Chikorita or Bayleef before it evolves.
 - **Prizes:** Take their Hydrapple ex when their Ogerpon can't hit 330 back, then their only Ogerpon or Meganium.
