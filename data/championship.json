@@ -2,13 +2,22 @@
   "season": "2027",
   "seasonName": "2027 Championship Series",
   "start": "2026-09-18",
-  "updated": "2026-11-29",
+  "updated": "2026-12-16",
   "division": "Masters",
   "zone": "USA & Canada",
-  "aceTrainer": 200,
   "worlds": {
     "invites": 140,
-    "note": "No fixed CP number for a Worlds invite this season: USA & Canada Masters get 140 invites, handed out from the top of the CP leaderboard. Winning a Regional or Special, or a top 4 at an International, is a direct invite."
+    "note": "No fixed CP number for a Worlds invite this season: USA & Canada Masters get 140 invites, handed out from the top of the CP leaderboard. Winning a Regional or Special, or a top 4 at an International, is a direct invite.",
+    "line": {
+      "rank": 140,
+      "cp": 335,
+      "date": "2026-12-16",
+      "note": "Rises through the season; update it from the leaderboard before each major.",
+      "source": {
+        "label": "US & Canada Masters CP leaderboard (pokedata.ovh)",
+        "url": "https://pokedata.ovh/2027/?game=TCG&region=US+and+Canada&division=Masters&search=&country=&page=3"
+      }
+    }
   },
   "sources": [
     {
