@@ -38,7 +38,7 @@ Ian always allows merging: open a PR and merge it yourself once `node tools/chec
 
 ## Championship Points
 
-`data/championship.json` holds the season's CP tables (placements, CP, kickers), Best Finish Limits per group, the Ace Trainer target and the Worlds invite note, with sources. Logic is in `assets/js/cp.js`. Check the tables against pokemon.com at the start of each season.
+`data/championship.json` holds the season's CP tables (placements, CP, kickers), Best Finish Limits per group, the Worlds invite note and the 140th-place line (`worlds.line`: CP and date; update it from the leaderboard before each major), with sources. Logic is in `assets/js/cp.js`. Check the tables against pokemon.com at the start of each season.
 
 ## Refreshing the meta
 

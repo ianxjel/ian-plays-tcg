@@ -11,17 +11,23 @@ async function main() {
   const decks = await Promise.all(ids.map((id) => loadJSON(`data/decks/${id}.json`)));
   const T = tally(collectFinishes(decks, C), C);
   const lc = T.groups.find((g) => g.id === 'league-challenge');
+  const L = C.worlds.line;
   const assumed = T.scored.filter((s) => s.assumed && s.cp > 0);
 
   const parts = [
     h(
       'div.stat-strip',
       h('div', h('div.v', `${T.total} CP`), h('div.k', `${C.seasonName}, ${C.division}`)),
-      h('div', h('div.v', `${Math.min(T.total, C.aceTrainer)} / ${C.aceTrainer}`), h('div.k', T.total >= C.aceTrainer ? 'Ace Trainer reached' : `${C.aceTrainer - T.total} CP to Ace Trainer`)),
+      h('div', h('div.v', `${T.total} / ${L.cp}`), h('div.k', T.total >= L.cp ? `Above the ${ordinal(L.rank)}-place line` : `${L.cp - T.total} CP to ${ordinal(L.rank)} place`)),
       h('div', h('div.v', `${lc.counted.length} / ${lc.bfl}`), h('div.k', 'League Challenge slots used'))
     ),
-    h('div.meter', { style: { marginTop: '12px' }, title: `${T.total} of ${C.aceTrainer} CP` }, h('span', { style: { width: `${Math.min(100, (T.total / C.aceTrainer) * 100)}%` } })),
-    h('p.small', 'Ace Trainer progress (200 CP).'),
+    h('div.meter', { style: { marginTop: '12px' }, title: `${T.total} of ${L.cp} CP` }, h('span', { style: { width: `${Math.min(100, (T.total / L.cp) * 100)}%` } })),
+    h(
+      'p.small',
+      `Worlds race: the top ${C.worlds.invites} in ${C.zone} get invites. ${ordinal(L.rank)} place had ${L.cp} CP on ${fmtDate(L.date, { month: 'short', day: 'numeric' })} (`,
+      h('a', { href: L.source.url }, 'leaderboard'),
+      `). ${L.note}`
+    ),
     h(
       'section.section',
       h('div.section-head', h('div', h('h2', 'Best Finish Limits'), h('p.small', 'Only your best finishes of each kind count, up to the BFL. A better finish replaces your lowest one once the slots are full.'))),
