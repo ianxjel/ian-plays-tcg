@@ -1,0 +1,24 @@
+# Same top 20 and shares as order.txt, but every Dragapult build plays one Moltres (decks/moltres-field/).
+# Limitless online, Standard DLR (506 events, 30,016 players), fetched December 19, 2026.
+# Rank order with share of entries; "Other" (3.71%) is left out.
+# https://play.limitlesstcg.com/decks?format=standard
+dragapult 8.79 ../moltres-field/dragapult.txt
+mega-rayquaza 6.62
+basic-box 5.58
+n-zoroark 4.96
+slowking 4.75
+mega-excadrill 4.30
+ogerpon-meganium-hydrapple 4.25
+alakazam-dudunsparce 3.60
+talonflame-dusknoir 3.10
+dhelmise 2.57
+mega-lucario 2.45
+rockets-honchkrow 2.38
+crustle 2.22
+lucario-hariyama 2.21
+festival-lead 1.92
+dragapult-dudunsparce 1.90 ../moltres-field/dragapult-dudunsparce.txt
+dragapult-blaziken 1.81 ../moltres-field/dragapult-blaziken.txt
+cynthias-garchomp 1.68
+greninja 1.63
+lopunny-dudunsparce 1.63
