@@ -24,12 +24,25 @@ pub struct Plan {
     /// the top card (Slowking's Seek Inspiration). Never benched; worth something when
     /// known to be on top. Read from "# library: Name; Name".
     pub library: Vec<u16>,
+    /// Support Pokémon: there for an Ability, not to attack (Rabsca's Bench shield).
+    /// The pilot gives them no Energy, doesn't open with them, and values having them
+    /// in play. Read from "# support: Name=value; ...".
+    pub support: Vec<(u16, f32)>,
 }
 
 impl Plan {
     pub fn from_deck_text(text: &str) -> Plan {
         let mut out = Plan::default();
         for line in text.lines() {
+            if let Some(rest) = line.trim().strip_prefix("# support:") {
+                for part in rest.split(';') {
+                    let (name, v) = part.trim().rsplit_once('=').unwrap_or((part.trim(), "0"));
+                    if let Some(d) = ct_core::cards::all_card_defs().iter().find(|d| d.name == name.trim()) {
+                        out.support.push((d.name_id, v.trim().parse().unwrap_or(0.0)));
+                    }
+                }
+                continue;
+            }
             if let Some(rest) = line.trim().strip_prefix("# library:") {
                 for name in rest.split(';') {
                     if let Some(d) = ct_core::cards::all_card_defs().iter().find(|d| d.name == name.trim()) {
@@ -72,6 +85,14 @@ fn smart() -> bool {
 
 pub fn set_plans(p0: Plan, p1: Plan) {
     PLANS.with(|p| *p.borrow_mut() = [p0, p1]);
+}
+
+/// The support value of a Pokémon in this player's plan, if it is a support Pokémon.
+fn support_entry(p: PlayerId, name_id: u16) -> Option<f32> {
+    if !USE_PLANS.with(|u| u.get()) {
+        return None;
+    }
+    PLANS.with(|pl| pl.borrow()[p as usize].support.iter().find(|x| x.0 == name_id).map(|x| x.1))
 }
 
 fn plan_entry(p: PlayerId, name_id: u16) -> Option<(f32, usize)> {
@@ -258,6 +279,13 @@ fn slot_value(s: &GameState, p: PlayerId, si: usize, w: &Weights) -> f32 {
     };
     if d.prize_value >= 2 {
         v += 6.0;
+    }
+    if let Some(sv) = support_entry(p, d.name_id) {
+        // A support Pokémon: worth its Ability, not its attack. Energy on it is wasted.
+        v += sv - slot.energies.len() as f32 * w.energy * 0.5;
+        v -= w.liability * d.prize_value as f32 * frac * frac;
+        v += (hp - dmg) / 40.0;
+        return v;
     }
     // Energy counts toward this Pokémon's main attack, matched by type.
     let (prov, any) = query_provided_energy_ext(s, slot);
@@ -747,6 +775,7 @@ pub fn fast_policy_v(s: &GameState, rng: &mut Rng, ver: u8) -> usize {
                 if let Some(d) = hand_def(s, actor, hand_idx) {
                     let wt = match d.kind {
                         CardKind::Pokemon => 12.0, // evolve
+                        CardKind::Energy if slot_def(s, actor, slot_idx as usize).and_then(|t| support_entry(actor, t.name_id)).is_some() => 0.05,
                         CardKind::Energy => {
                             let tgt = get_slot(s, actor, SlotRef::from_index(slot_idx as usize).unwrap());
                             let td = slot_def(s, actor, slot_idx as usize);
@@ -1101,9 +1130,21 @@ fn prior(s: &GameState, me: PlayerId, a: usize, legal: &[usize], scale: f32) -> 
             let there = attacker_score(s, me, b as usize + 1);
             if there > here + 10.0 { 0.0 } else { -20.0 }
         }
-        Action::PlayHandOnSlot { hand_idx, .. } => {
+        Action::PlayHandOnSlot { hand_idx, slot_idx } => {
             let d = hand_def(s, me, hand_idx);
-            if d.map(|d| d.kind == CardKind::Pokemon).unwrap_or(false) { 8.0 } else { 0.0 }
+            let to_support = slot_def(s, me, slot_idx as usize).and_then(|t| support_entry(me, t.name_id)).is_some();
+            if d.map(|d| d.kind == CardKind::Pokemon).unwrap_or(false) {
+                8.0
+            } else if d.map(|d| d.kind == CardKind::Energy).unwrap_or(false) && to_support {
+                // Energy on a support Pokémon is wasted.
+                -25.0
+            } else {
+                0.0
+            }
+        }
+        Action::SelectHand(h) if matches!(s.pending.top(), Some(PendingStep::SetupChooseActive { .. })) => {
+            // Don't open with a support Pokémon in the Active Spot.
+            if hand_def(s, me, h).and_then(|d| support_entry(me, d.name_id)).is_some() { -30.0 } else { 0.0 }
         }
         Action::SelectDeck(i) => {
             let c = s.players[me as usize].deck.as_slice().get(i as usize).copied();
@@ -1179,6 +1220,25 @@ fn search_prior(s: &GameState, me: PlayerId, d: &'static ct_core::cards::CardDef
         let on_board = |name_id: u16| {
             (0..MAX_SLOTS).any(|si| slot_def(s, me, si).map(|x| x.name_id == name_id).unwrap_or(false))
         };
+        // A support Pokémon worth having, or the Basic it evolves from.
+        if let Some(&(_, sv)) = plan.support.iter().find(|x| x.0 == d.name_id) {
+            if sv > 0.0 {
+                if on_board(d.name_id) {
+                    return 0.0;
+                }
+                return match d.evolves_from {
+                    Some(pre) if on_board(pre) => 30.0,
+                    Some(_) => 0.0,
+                    None => 15.0,
+                };
+            }
+            let feeds = plan.support.iter().any(|&(nid, v)| {
+                v > 0.0 && ct_core::cards::all_card_defs().iter().any(|x| x.name_id == nid && x.evolves_from == Some(d.name_id))
+            });
+            let line_on_board = on_board(d.name_id)
+                || plan.support.iter().any(|&(nid, v)| v > 0.0 && on_board(nid));
+            return if feeds && !line_on_board { 12.0 } else { 0.0 };
+        }
         // An attacker in the plan, or the Stage 1 between a Basic and a planned Stage 2.
         let planned = plan.get(d.name_id).is_some()
             || plan.attackers.iter().any(|&(nid, _, _)| {

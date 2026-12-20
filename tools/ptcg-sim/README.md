@@ -193,6 +193,11 @@ Each deck file also carries its plan in comment lines the pilot reads:
   for a copy attack. The pilot never benches them, puts them on top of its
   deck with Academy at Night and Ciphermaniac's Codebreaking, and values one
   it knows is on top.
+- `# support: Name=value; ...` names Pokémon that are there for an Ability,
+  not to attack (Rabsca's Bench shield in Ian's lists:
+  `# support: Rabsca=30; Rellor=12`). The pilot doesn't attach Energy to them
+  or open with them, searches for the next piece of the line, and adds the
+  value to the board score while they are in play.
 
 Run `./target/release/cards <deck.txt>` to see what the engine resolved.
 

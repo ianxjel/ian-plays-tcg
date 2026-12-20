@@ -62,3 +62,18 @@ The comparison of Atlanta list versions was stopped after four of seven lists to
 
 - **The 2 Grass result needs caution.** In 20 logged games against Dragapult, the bot attached Energy to Rellor 7 times, opened Rellor in the Active 3 times, and evolved into Rabsca only 4 times. Nothing in the bot's plan values Rabsca's Bench shield, so it plays the tech worse than Ian would. Some of that 8-point gap is the bot, and some is real: two more Grass add damage to Myriad Leaf Shower and Syrup Storm.
 - **Not run yet:** the Dec 7 original and the two test builds.
+
+## Rellor/Rabsca vs 2 Grass, with the bot taught to play Rabsca
+
+After the run above, the deck files got a `# support: Rabsca=30; Rellor=12` line (see the README). With it, the bot gives Rellor and Rabsca no Energy and doesn't open with Rellor. It also searches for the line and values Rabsca in play. In 20 logged games against Dragapult, Energy on Rellor went from 7 times to 2, and Rellor got benched twice as often. Same settings and seed:
+
+| List | All 20 | Without Slowking and Festival Lead | vs Dragapult (104 games) |
+|---|---|---|---|
+| Current, old bot | 62.7% ± 1.6 | 59.5% ± 1.8 | 50% |
+| Current, Rabsca played properly | 62.1% ± 1.6 | 59.2% ± 1.7 | 58% |
+| 2 Grass instead of Rellor/Rabsca | 71.0% ± 1.5 | 69.0% ± 1.7 | 70% |
+
+- Playing Rabsca properly helps against Dragapult (+8, about one standard error), but it doesn't move the total.
+- The 2-Grass version stays about 9 points ahead, around four standard errors. Its gains are spread across matchups where Rabsca does nothing (Basic Box, Alakazam, Mega Rayquaza, Lopunny, the mirror). That is what two more Grass for Myriad Leaf Shower and Syrup Storm, and more hits off Bug Catching Set, would do.
+- It is the sim's strongest list result so far, but still an estimate. Top Hydrapple lists at Las Vegas ran 16 Grass.
+
