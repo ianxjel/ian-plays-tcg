@@ -1,5 +1,6 @@
 # mega-excadrill: Cameron Ware, 17th at LAIC 2026–27 — https://limitlesstcg.com/decks/list/31370 (from data/guides/mega-excadrill.md)
 # Set codes: CRI is written CHR and 30C is written 30TH, as ct-engine spells them.
+# attackers: Mega Excadrill ex=0.8/5; Genesect ex=0.2/2
 Pokémon: 19
 4 Beldum TEF 113
 4 Metang TEF 114

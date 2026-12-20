@@ -1,5 +1,6 @@
 # mega-rayquaza: Gleydson Bernardo Pimentel Silva, 41st at LAIC 2026–27 — https://limitlesstcg.com/decks/list/31387 (from data/guides/mega-rayquaza.md)
 # Set codes: CRI is written CHR and 30C is written 30TH, as ct-engine spells them.
+# attackers: Mega Rayquaza ex=0.45/3; Mega Kangaskhan ex=0.35/3; Talonflame ex=0.2/2
 Pokémon: 16
 4 Mega Kangaskhan ex MEG 104
 2 Ethan's Ho-Oh ex DRI 39

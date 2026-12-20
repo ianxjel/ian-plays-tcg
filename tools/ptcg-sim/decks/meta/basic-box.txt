@@ -1,5 +1,6 @@
 # basic-box: Alex Schemanske, 12th at LAIC 2026–27 — https://limitlesstcg.com/decks/list/31365 (from data/guides/basic-box.md)
 # Set codes: CRI is written CHR and 30C is written 30TH, as ct-engine spells them.
+# attackers: Mega Kangaskhan ex=0.4/3; Teal Mask Ogerpon ex=0.25/3; Raging Bolt ex=0.15/3; Lillie's Clefairy ex=0.2/2
 Pokémon: 20
 4 Mega Kangaskhan ex MEG 104
 3 Meowth ex POR 62

@@ -1,4 +1,4 @@
-//! run <deckA> <deckB> <games> <threads> [--log] [--samples N] [--seed S]
+//! run <deckA> <deckB> <games> <threads> [--log] [--trace] [--samples N] [--seed S] [--cfg k=v,...] [--b-cfg k=v,...]
 //! Plays the pilot against itself, deck A vs deck B, alternating seats.
 //! Prints wins for A split by whether A went first.
 
@@ -23,8 +23,10 @@ struct Tally {
 fn main() {
     init_standard();
     let args: Vec<String> = std::env::args().collect();
-    let deck_a = parse_ptcgl_decklist(&std::fs::read_to_string(&args[1]).unwrap()).expect("deck A");
-    let deck_b = parse_ptcgl_decklist(&std::fs::read_to_string(&args[2]).unwrap()).expect("deck B");
+    let text_a = std::fs::read_to_string(&args[1]).unwrap();
+    let text_b = std::fs::read_to_string(&args[2]).unwrap();
+    let deck_a = parse_ptcgl_decklist(&text_a).expect("deck A");
+    let deck_b = parse_ptcgl_decklist(&text_b).expect("deck B");
     let games: usize = args[3].parse().unwrap();
     let threads: usize = args[4].parse().unwrap();
     let log = args.iter().any(|x| x == "--log");
@@ -33,17 +35,25 @@ fn main() {
     let mut base_seed = 1u64;
     for i in 0..args.len() {
         if args[i] == "--b-horizon" {
-            let mut q = pilot_b.unwrap_or(pilot);
+            let mut q = pilot_b.clone().unwrap_or(pilot.clone());
             q.horizon = args[i + 1].parse().unwrap();
             pilot_b = Some(q);
         }
         if args[i] == "--b-samples" {
-            let mut q = pilot_b.unwrap_or(pilot);
+            let mut q = pilot_b.clone().unwrap_or(pilot.clone());
             q.samples = args[i + 1].parse().unwrap();
             pilot_b = Some(q);
         }
         if args[i] == "--samples" {
             pilot.samples = args[i + 1].parse().unwrap();
+        }
+        if args[i] == "--cfg" {
+            pilot.apply_cfg(&args[i + 1]);
+        }
+        if args[i] == "--b-cfg" {
+            let mut q = pilot_b.clone().unwrap_or(pilot.clone());
+            q.apply_cfg(&args[i + 1]);
+            pilot_b = Some(q);
         }
         if args[i] == "--horizon" {
             pilot.horizon = args[i + 1].parse().unwrap();
@@ -55,7 +65,9 @@ fn main() {
             base_seed = args[i + 1].parse().unwrap();
         }
     }
-    let pilot_b = pilot_b.unwrap_or(pilot);
+    let mut pilot_b = pilot_b.unwrap_or(pilot.clone());
+    pilot.plan = ptcgsim::Plan::from_deck_text(&text_a);
+    pilot_b.plan = ptcgsim::Plan::from_deck_text(&text_b);
     let next = Arc::new(AtomicUsize::new(0));
     let tally = Arc::new(Mutex::new(Tally::default()));
     let t0 = Instant::now();
@@ -63,6 +75,7 @@ fn main() {
     for _ in 0..threads {
         let next = next.clone();
         let tally = tally.clone();
+        let (pilot, pilot_b) = (pilot.clone(), pilot_b.clone());
         hs.push(std::thread::spawn(move || loop {
             let i = next.fetch_add(1, Ordering::SeqCst);
             if i >= games {

@@ -1,4 +1,5 @@
 # dragapult-dudunsparce: Maximus Sandoval, 30th at LAIC 2026–27 — https://limitlesstcg.com/decks/list/31380 (from data/guides/dragapult-dudunsparce.md)
+# attackers: Dragapult ex=0.88/2; Dudunsparce ex=0.12/1
 Pokémon: 20
 4 Dreepy TWM 128
 4 Drakloak TWM 129

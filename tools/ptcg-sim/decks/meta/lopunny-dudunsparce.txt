@@ -1,5 +1,6 @@
 # lopunny-dudunsparce: delulurick, 1st of 70 at Circuito TCG #7 (online) — https://play.limitlesstcg.com/tournament/6af435bf00d53a11f5b90fd1/player/delulurick/decklist (from data/guides/lopunny-dudunsparce.md)
 # Set codes: CRI is written CHR and 30C is written 30TH, as ct-engine spells them.
+# attackers: Mega Lopunny ex=0.7/1; Mega Froslass ex=0.3/1
 Pokémon: 19
 4 Dunsparce TEF 128
 3 Dudunsparce TEF 129

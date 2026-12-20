@@ -1,5 +1,5 @@
 diff --git a/core/src/effect.rs b/core/src/effect.rs
-index bef84f5..576efd8 100644
+index bef84f5..b21b73e 100644
 --- a/core/src/effect.rs
 +++ b/core/src/effect.rs
 @@ -5,7 +5,7 @@ use crate::cards::{
@@ -11,7 +11,18 @@ index bef84f5..576efd8 100644
      PlayerId, SlotRef, Stage, TrainerKind, ZoneMask, opponent,
  };
  
-@@ -258,11 +258,19 @@ pub fn query_provided_energy_ext(
+@@ -73,7 +73,9 @@ pub fn matches_card_filter(def_id: CardDefId, filter: CardFilter) -> bool {
+         }
+         CardFilter::Stage1Pokemon => def.kind == CardKind::Pokemon && def.stage == Stage::Stage1,
+         CardFilter::EvolutionPokemon => {
+-            def.kind == CardKind::Pokemon && def.stage != Stage::Basic
++            // Local patch: Talonflame ex (DLR 88, def 3054) is a Stage 2 that the card
++            // data lists as a Basic (Excited Dive puts it on the Bench from hand).
++            def.kind == CardKind::Pokemon && (def.stage != Stage::Basic || def.id == 3054)
+         }
+         CardFilter::NonRuleBoxPokemon => {
+             def.kind == CardKind::Pokemon && !def.flags.contains(CardFlags::IS_RULE_BOX)
+@@ -258,11 +260,19 @@ pub fn query_provided_energy_ext(
  ) -> ([u8; EnergyType::COUNT], u8) {
      let mut counts = [0u8; EnergyType::COUNT];
      let mut any_count = 0u8;
@@ -32,7 +43,7 @@ index bef84f5..576efd8 100644
              } else if let Some(hooks) = script_hooks() {
                  (hooks.query_special_energy)(state, slot, def.id, &mut counts, &mut any_count);
              } else {
-@@ -652,3 +660,45 @@ pub fn is_slot_cannot_attack(state: &GameState, player: PlayerId) -> bool {
+@@ -652,3 +662,45 @@ pub fn is_slot_cannot_attack(state: &GameState, player: PlayerId) -> bool {
  pub fn opponent_of(player: PlayerId) -> PlayerId {
      opponent(player)
  }
@@ -79,10 +90,20 @@ index bef84f5..576efd8 100644
 +    slot.energies.as_slice().iter().map(|&c| energy_card_units(state, c)).sum()
 +}
 diff --git a/core/src/engine.rs b/core/src/engine.rs
-index b862301..7c61575 100644
+index b862301..70503d7 100644
 --- a/core/src/engine.rs
 +++ b/core/src/engine.rs
-@@ -1438,7 +1438,7 @@ impl GameState {
+@@ -23,6 +23,9 @@ use crate::types::{
+     PlayerId, SlotRef, SpecialConditions as SC, Stage, TOTAL_CARDS, TrainerKind, opponent,
+ };
+ 
++/// Local patch: `HandToBottom` with this `draw_after` puts the card on top instead.
++pub const HAND_TO_TOP: u8 = 255;
++
+ const MAX_MULLIGAN_LOOPS: u8 = 50;
+ const MAX_AUTO_STEPS: usize = 64;
+ 
+@@ -1438,7 +1441,7 @@ impl GameState {
              && !is_slot_cannot_retreat(self, p)
          {
              let retreat_cost = query_retreat_cost(self, p);
@@ -91,7 +112,80 @@ index b862301..7c61575 100644
                  for b in 0..MAX_BENCH {
                      if !pl.bench[b].is_empty() {
                          mask[Action::RetreatToBench(b as u8).encode()] = true;
-@@ -4257,19 +4257,26 @@ impl GameState {
+@@ -2016,7 +2019,7 @@ impl GameState {
+                 Action::EndOrDone,
+             ) => {
+                 self.pending.pop();
+-                if draw_after > 0 {
++                if draw_after > 0 && draw_after != HAND_TO_TOP {
+                     self.pending.push(PendingStep::DrawCards {
+                         player,
+                         count: draw_after,
+@@ -2035,12 +2038,19 @@ impl GameState {
+                 let Some(card) = self.players[player as usize].hand.remove_at(h as usize) else {
+                     return Err("bad hand idx");
+                 };
+-                self.push_to_deck_bottom(player, &[card]);
++                if draw_after == HAND_TO_TOP {
++                    // Local patch (Academy at Night): the chosen card goes on top, and
++                    // its owner knows it is there.
++                    self.players[player as usize].deck.push(card);
++                    self.players[player as usize].knowledge.known_deck_top.push(card);
++                } else {
++                    self.push_to_deck_bottom(player, &[card]);
++                }
+                 let left = remaining.saturating_sub(1);
+                 let hand_empty = self.players[player as usize].hand.is_empty();
+                 if left == 0 || hand_empty {
+                     self.pending.pop();
+-                    if draw_after > 0 {
++                    if draw_after > 0 && draw_after != HAND_TO_TOP {
+                         self.pending.push(PendingStep::DrawCards {
+                             player,
+                             count: draw_after,
+@@ -3016,15 +3026,21 @@ impl GameState {
+                     self.step_ctx.top_deck_selected.clear();
+                 }
+                 if matches!(dest, SearchDest::TopDeck) {
+-                    // Fail-to-find after selecting some top-deck targets: put
+-                    // every already-selected card back before shuffling.
++                    // Local patch: stopping early still puts the cards already chosen
++                    // on top after the shuffle (Ciphermaniac's Codebreaking), and the
++                    // player knows them.
+                     let mut picked = [0u8; 16];
+                     let n = self.step_ctx.top_deck_selected.as_slice().len();
+                     picked[..n].copy_from_slice(self.step_ctx.top_deck_selected.as_slice());
++                    if shuffle_after {
++                        self.shuffle_player_deck(player);
++                    }
+                     for &c in &picked[..n] {
+                         self.players[player as usize].deck.push(c);
++                        self.players[player as usize].knowledge.known_deck_top.push(c);
+                     }
+                     self.step_ctx.top_deck_selected.clear();
++                    return Ok(());
+                 }
+                 if shuffle_after {
+                     self.shuffle_player_deck(player);
+@@ -3153,6 +3169,8 @@ impl GameState {
+                         picked[..n].copy_from_slice(self.step_ctx.top_deck_selected.as_slice());
+                         for &c in &picked[..n] {
+                             self.players[player as usize].deck.push(c);
++                            // Local patch: the player knows the cards they put on top.
++                            self.players[player as usize].knowledge.known_deck_top.push(c);
+                         }
+                         self.step_ctx.top_deck_selected.clear();
+                     } else if shuffle_after {
+@@ -3435,6 +3453,8 @@ impl GameState {
+                         picked[..n].copy_from_slice(self.step_ctx.top_deck_selected.as_slice());
+                         for &c in &picked[..n] {
+                             self.players[player as usize].deck.push(c);
++                            // Local patch: the player knows the cards they put on top.
++                            self.players[player as usize].knowledge.known_deck_top.push(c);
+                         }
+                         self.step_ctx.top_deck_selected.clear();
+                     } else if let Some(next_filter) = then_filter {
+@@ -4257,19 +4277,26 @@ impl GameState {
                  },
                  Action::SelectActiveEnergy(e_idx),
              ) => {
@@ -157,10 +251,34 @@ index 6bde79e..1298c75 100644
      let d = sv_extra_trainers::query_incoming_damage(state, attacker, target_owner, target_slot, d)?;
      mega_trainers::query_incoming_damage(state, attacker, target_owner, target_slot, d)
 diff --git a/sets/src/scripts/pokemon_b.rs b/sets/src/scripts/pokemon_b.rs
-index 5196c8c..f638827 100644
+index 5196c8c..b6a0600 100644
 --- a/sets/src/scripts/pokemon_b.rs
 +++ b/sets/src/scripts/pokemon_b.rs
-@@ -4592,7 +4592,11 @@ pub fn execute_attack(
+@@ -4479,9 +4479,21 @@ pub fn execute_attack(
+         // 1370 Kyurem — Trifrost: discard all Energy, 110 to 3 opp Pokémon
+         (1370, 0) => {
+             discard_all_energy_from_slot(state, attacker, SlotRef::Active);
++            // Local patch: "each of 3 of your opponent's Pokémon" means 3 different
++            // Pokémon (the original let the same one be picked three times).
+             let opp_cnt = count_pokemon_in_play(state, defender).min(3);
+-            for _ in 0..opp_cnt {
+-                primitives::snipe_any_target(state, attacker, 110);
++            if opp_cnt > 0 {
++                state.pending.push(PendingStep::MultiTargetDamage {
++                    attacker,
++                    target_player: defender,
++                    remaining: opp_cnt as u8,
++                    damage: 110,
++                    bench_only: false,
++                    target_filter: None,
++                    require_damage: false,
++                    ignore_effects: false,
++                    chosen_mask: 0,
++                });
+             }
+             true
+         }
+@@ -4592,7 +4604,11 @@ pub fn execute_attack(
          }
          // 1400 Hydrapple ex — Syrup Storm: 30 + 30 per {G} Energy on own Pokémon
          (1400, 0) => {
@@ -173,11 +291,71 @@ index 5196c8c..f638827 100644
              state.deal_active_damage(attacker, 30u16.saturating_add(n.saturating_mul(30)));
              true
          }
+diff --git a/sets/src/scripts/pokemon_c.rs b/sets/src/scripts/pokemon_c.rs
+index def5466..1433baf 100644
+--- a/sets/src/scripts/pokemon_c.rs
++++ b/sets/src/scripts/pokemon_c.rs
+@@ -3836,10 +3836,35 @@ pub fn execute_attack(
+             }
+             true
+         }
++        // Local patch: N's Zoroark ex (JTG 98) Night Joker — use an attack of one of
++        // your Benched N's Pokémon. Simplification: the Benched N's Pokémon (other than
++        // N's Zoroark ex) with the strongest attack is the source; the player then
++        // chooses which of its attacks to use.
++        (NS_ZOROARK_EX_JTG, 0) => {
++            let mut best: Option<(CardDefId, u16)> = None;
++            for b in 0..MAX_BENCH {
++                let slot = &state.players[attacker as usize].bench[b];
++                let Some(top) = slot.top_card() else { continue };
++                let d = card_def(state.cards[top as usize].def_id);
++                if d.id == NS_ZOROARK_EX_JTG || !d.name.starts_with("N's ") {
++                    continue;
++                }
++                let dmg = d.attacks.iter().map(|a| a.damage).max().unwrap_or(0);
++                if best.map(|(_, bd)| dmg > bd).unwrap_or(true) {
++                    best = Some((d.id, dmg));
++                }
++            }
++            if let Some((src, _)) = best {
++                state.pending.push(PendingStep::ChooseAttack { player: attacker, source_def: src });
++            }
++            true
++        }
+         // Slowking: discard the top card; if it is a non-Rule-Box Pokémon,
+         // copy one of its attacks.
+         (SLOWKING_SSP, 0) => {
+             if let Some(card) = state.players[attacker as usize].deck.pop() {
++                let left = state.players[attacker as usize].deck.len();
++                state.players[attacker as usize].knowledge.on_deck_pop(left);
+                 state.players[attacker as usize].discard.push(card);
+                 let def = card_def(state.cards[card as usize].def_id);
+                 if def.kind == CardKind::Pokemon
 diff --git a/sets/src/scripts/special_mechanics.rs b/sets/src/scripts/special_mechanics.rs
-index a203005..e93e7ff 100644
+index a203005..90dee89 100644
 --- a/sets/src/scripts/special_mechanics.rs
 +++ b/sets/src/scripts/special_mechanics.rs
-@@ -1714,6 +1714,13 @@ pub fn query_prevent_counter_placement(
+@@ -882,7 +882,8 @@ pub fn query_special_energy(
+             *any_count = any_count.saturating_add(1);
+         }
+         CARD_NEO_UPPER_ENERGY => {
+-            if top_def.map(|d| d.stage == Stage::Stage2).unwrap_or(false) {
++            // Local patch: Talonflame ex (def 3054) is a Stage 2 listed as a Basic.
++            if top_def.map(|d| d.stage == Stage::Stage2 || d.id == 3054).unwrap_or(false) {
+                 *any_count = any_count.saturating_add(2);
+             } else {
+                 counts[EnergyType::Colorless.idx()] = counts[EnergyType::Colorless.idx()].saturating_add(1);
+@@ -896,7 +897,8 @@ pub fn query_special_energy(
+             }
+         }
+         CARD_IGNITION_ENERGY => {
+-            let amt = if top_def.map(|d| d.stage != Stage::Basic).unwrap_or(false) {
++            // Local patch: Talonflame ex (def 3054) is a Stage 2 listed as a Basic.
++            let amt = if top_def.map(|d| d.stage != Stage::Basic || d.id == 3054).unwrap_or(false) {
+                 3
+             } else {
+                 1
+@@ -1714,6 +1716,13 @@ pub fn query_prevent_counter_placement(
      ) {
          return true;
      }
@@ -191,7 +369,7 @@ index a203005..e93e7ff 100644
      let Some(top) = get_slot(state, owner, slot).top_card() else {
          return false;
      };
-@@ -2123,3 +2130,23 @@ pub fn on_evolve_global(
+@@ -2123,3 +2132,23 @@ pub fn on_evolve_global(
      }
      handled
  }
@@ -215,6 +393,28 @@ index a203005..e93e7ff 100644
 +    }
 +    false
 +}
+diff --git a/sets/src/scripts/sv_extra_trainers.rs b/sets/src/scripts/sv_extra_trainers.rs
+index 3b4ad7b..7e0b1cd 100644
+--- a/sets/src/scripts/sv_extra_trainers.rs
++++ b/sets/src/scripts/sv_extra_trainers.rs
+@@ -2106,10 +2106,13 @@ pub fn use_stadium(state: &mut GameState, player: PlayerId, def_id: CardDefId) -
+             true
+         }
+         CARD_ACADEMY_AT_NIGHT => {
+-            if let Some(card) = state.players[player as usize].hand.remove_at(0) {
+-                // `deck.push` is the top of the deck (the stack pops from the end).
+-                state.players[player as usize].deck.push(card);
+-            }
++            // Local patch: the player chooses which card goes on top (was always the
++            // first card in hand).
++            state.pending.push(PendingStep::HandToBottom {
++                player,
++                remaining: 1,
++                draw_after: ct_core::engine::HAND_TO_TOP,
++            });
+             true
+         }
+         CARD_GRAND_TREE => {
 diff --git a/sets/src/standard.rs b/sets/src/standard.rs
 index e2e0726..a31d45e 100644
 --- a/sets/src/standard.rs

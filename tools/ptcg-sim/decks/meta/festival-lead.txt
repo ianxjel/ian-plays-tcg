@@ -1,4 +1,5 @@
 # festival-lead: Murilo Mercadante, 5th at LAIC 2026–27 — https://limitlesstcg.com/decks/list/31362 (from data/guides/festival-lead.md)
+# attackers: Dipplin=0.75/1; Seaking=0.25/1
 Pokémon: 20
 2 Applin TWM 126
 2 Applin TWM 17

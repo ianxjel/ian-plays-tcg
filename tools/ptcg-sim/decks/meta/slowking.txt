@@ -1,5 +1,7 @@
 # slowking: the list Alejandro Luciano Eijo took to 9th at LAIC 2026–27 — https://limitlesstcg.com/decks/list/30165 (from data/guides/slowking.md)
 # Set codes: CRI is written CHR and 30C is written 30TH, as ct-engine spells them.
+# attackers: Slowking=0.85/2; Mega Kangaskhan ex=0.15/3
+# library: Kyurem; Zeraora; Metagross
 Pokémon: 22
 4 Slowpoke SCR 57
 3 Slowking SCR 58

@@ -1,4 +1,5 @@
 # dragapult-blaziken: CornDog_XX, 1st of 105 at SEASAC League Challenge #24 (online) — https://play.limitlesstcg.com/tournament/6aeeb490c931f53978d954e2/player/corndog_xx/decklist (from data/guides/dragapult-blaziken.md)
+# attackers: Dragapult ex=0.9/2; Blaziken ex=0.1/2
 Pokémon: 21
 4 Dreepy TWM 128
 4 Drakloak TWM 129

@@ -1,5 +1,6 @@
 # dhelmise: the list Victória Bechara took to 45th at LAIC 2026–27 — https://limitlesstcg.com/decks/list/30856 (from data/guides/dhelmise.md)
 # Set codes: CRI is written CHR and 30C is written 30TH, as ct-engine spells them.
+# attackers: Dhelmise=0.8/1; Banette=0.2/1
 Pokémon: 26
 4 Poltchageist PBL 5
 2 Sinistcha PBL 6

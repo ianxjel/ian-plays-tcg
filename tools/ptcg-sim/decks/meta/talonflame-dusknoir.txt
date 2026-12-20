@@ -1,5 +1,6 @@
 # talonflame-dusknoir: Damian Fernandez Urroz, 2nd at LAIC 2026–27 — https://limitlesstcg.com/decks/list/31360 (from data/guides/talonflame-dusknoir.md)
 # Set codes: CRI is written CHR and 30C is written 30TH, as ct-engine spells them.
+# attackers: Talonflame ex=0.75/1; Mega Kangaskhan ex=0.25/3
 Pokémon: 23
 4 Duskull PRE 35
 3 Dusclops PRE 36

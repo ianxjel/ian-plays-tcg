@@ -22,7 +22,9 @@ struct T {
 fn main() {
     init_standard();
     let args: Vec<String> = std::env::args().collect();
-    let mine = parse_ptcgl_decklist(&std::fs::read_to_string(&args[1]).unwrap()).expect("my deck");
+    let mine_text = std::fs::read_to_string(&args[1]).unwrap();
+    let mine = parse_ptcgl_decklist(&mine_text).expect("my deck");
+    let my_plan = ptcgsim::Plan::from_deck_text(&mine_text);
     let order_path = std::path::Path::new(&args[2]);
     let dir = order_path.parent().unwrap();
     let games: usize = args[3].parse().unwrap();
@@ -35,10 +37,11 @@ fn main() {
             "--samples" => pilot.samples = args[i + 1].parse().unwrap(),
             "--seed" => base_seed = args[i + 1].parse().unwrap(),
             "--out" => out = Some(args[i + 1].clone()),
+            "--cfg" => pilot.apply_cfg(&args[i + 1]),
             _ => {}
         }
     }
-    let mut opps: Vec<(String, f64, [CardDefId; 60])> = Vec::new();
+    let mut opps: Vec<(String, f64, [CardDefId; 60], ptcgsim::Plan)> = Vec::new();
     for line in std::fs::read_to_string(order_path).unwrap().lines() {
         let line = line.trim();
         if line.is_empty() || line.starts_with('#') {
@@ -49,7 +52,7 @@ fn main() {
         let share: f64 = it.next().map(|x| x.parse().unwrap()).unwrap_or(1.0);
         let text = std::fs::read_to_string(dir.join(format!("{id}.txt"))).expect("deck file");
         let deck = parse_ptcgl_decklist(&text).unwrap_or_else(|e| panic!("{id}: {e}"));
-        opps.push((id, share, deck));
+        opps.push((id, share, deck, ptcgsim::Plan::from_deck_text(&text)));
     }
     let jobs: Vec<(usize, usize)> = (0..games).flat_map(|g| (0..opps.len()).map(move |o| (o, g))).collect();
     let jobs = Arc::new(jobs);
@@ -60,6 +63,9 @@ fn main() {
     let mut hs = Vec::new();
     for _ in 0..threads {
         let (jobs, next, tally, opps) = (jobs.clone(), next.clone(), tally.clone(), opps.clone());
+        let mut mine_pilot = pilot.clone();
+        mine_pilot.plan = my_plan.clone();
+        let pilot = pilot.clone();
         hs.push(std::thread::spawn(move || loop {
             let k = next.fetch_add(1, Ordering::SeqCst);
             if k >= jobs.len() {
@@ -67,7 +73,9 @@ fn main() {
             }
             let (o, g) = jobs[k];
             let seed = base_seed.wrapping_mul(1_000_003).wrapping_add(g as u64 * 7919);
-            let r = play_game(mine, opps[o].2, seed, (g % 2) as u8, &pilot, &pilot, false);
+            let mut opp_pilot = pilot.clone();
+            opp_pilot.plan = opps[o].3.clone();
+            let r = play_game(mine, opps[o].2, seed, (g % 2) as u8, &mine_pilot, &opp_pilot, false);
             let mut t = tally.lock().unwrap();
             let e = &mut t[o];
             match (r.a_won, r.a_first) {
@@ -95,7 +103,7 @@ fn main() {
     md.push_str(&format!("{} vs the meta: {} games per deck, --samples {}, --seed {}\n\n", args[1], games, pilot.samples, base_seed));
     md.push_str("| Deck | Share | Win | Going first | Going second |\n|---|---|---|---|---|\n");
     let (mut wsum, mut ssum) = (0.0, 0.0);
-    for (i, (id, share, _)) in opps.iter().enumerate() {
+    for (i, (id, share, _, _)) in opps.iter().enumerate() {
         let e = t[i];
         let (w, n) = (e.fw + e.sw, e.fn_ + e.sn);
         md.push_str(&format!("| {id} | {share:.2}% | {} | {} | {} |\n", pct(w, n), pct(e.fw, e.fn_), pct(e.sw, e.sn)));

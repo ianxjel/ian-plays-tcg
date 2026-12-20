@@ -34,7 +34,7 @@ Ian's decks can have a printable matchup cheat sheet: `data/cheatsheets/<deck id
 
 ## Full-game simulator
 
-`tools/ptcg-sim/` is a Rust self-play simulator on ct-engine (`setup.sh` clones it at a pinned commit and applies `engine-fixes.patch`). Opponent lists for the current top 20 are in `tools/ptcg-sim/decks/meta/` with `order.txt` (rank and share); refresh them when the meta file's top 20 changes. ct-engine's `TODO(engine)` notes are unreliable in both directions, so test a deck's key cards in play (extend `src/bin/check_mechanics.rs`) and add fixes to `engine-fixes.patch`. Use `--samples 48` or more, report results as estimates with the turn-order split and game counts, and compare each matchup with the real Limitless/Trainer Hill rows before trusting it (see the Limits section of its README).
+`tools/ptcg-sim/` is a Rust self-play simulator on ct-engine (`setup.sh` clones it at a pinned commit and applies `engine-fixes.patch`). Opponent lists for the current top 20 are in `tools/ptcg-sim/decks/meta/` with `order.txt` (rank and share); refresh them when the meta file's top 20 changes, and give each list its `# attackers:` plan line from `data/archetypes.json` (plus `# library:` for a copy-attack deck like Slowking). ct-engine's `TODO(engine)` notes are unreliable in both directions, so test a deck's key cards in play (extend `src/bin/check_mechanics.rs`) and add fixes to `engine-fixes.patch`. Use `--samples 48` or more (`--cfg samples=64` for gauntlets), A/B test pilot changes with `--b-cfg` in mirrors before keeping them, report results as estimates with the turn-order split and game counts, and compare each matchup with the real Limitless/Trainer Hill rows before trusting it (see the Limits section of its README).
 
 ## Merging
 

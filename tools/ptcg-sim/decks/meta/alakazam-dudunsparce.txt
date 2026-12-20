@@ -1,5 +1,6 @@
 # alakazam-dudunsparce: Daifu Guzmán, 64th at LAIC 2026–27 — https://limitlesstcg.com/decks/list/31404 (from data/guides/alakazam-dudunsparce.md)
 # Set codes: CRI is written CHR and 30C is written 30TH, as ct-engine spells them.
+# attackers: Alakazam=1/1
 Pokémon: 21
 4 Abra MEG 54
 4 Kadabra MEG 55

@@ -33,14 +33,31 @@ Options:
 
 - `--samples N`: how many reshuffled worlds the pilot tries per option
   (default 12). More is stronger and slower. In mirror games, 24 beat 12 in
-  71 of 100, and 48 beat 24 in 59 of 99.
+  71 of 100, 48 beat 24 in 59 of 99, and 96 beat 48 in 55 of 100.
 - `--horizon N`: how many player-turns it looks ahead (default 4, two full
   rounds).
-- `--b-samples N` and `--b-horizon N`: give deck B a different pilot, for
-  testing pilots against each other.
+- `--cfg k=v,...`: any pilot setting, for both decks (list below). Put it
+  before `--b-cfg`.
+- `--b-cfg k=v,...`, `--b-samples N` and `--b-horizon N`: give deck B a
+  different pilot, for testing pilots against each other.
 - `--seed S`: sets the base seed, so a run can be repeated.
 - `--log`: prints every move. `--trace` also prints each option's score, and
   `TRACE_ROLLOUT=1` adds the end board of every look-ahead.
+
+Pilot settings for `--cfg`:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `samples` | 12 | Worlds per option. |
+| `horizon` | 4 | Player-turns to look ahead. |
+| `plans` | 1 | Use the deck's plan lines (see "Deck files"). |
+| `prior` | 1 | Strength of the play-convention nudges. 0 turns them off. |
+| `smart` | 1 | Look-ahead play that resolves copied attacks, holds self-KO Abilities and aims searches. |
+| `sh` | 0 | Successive halving: drop weak options early and spend the samples on the rest. |
+| `mcts` | 0 | Tree search over the pilot's own turn instead of one move at a time. |
+| `fp` | 1 | Version of the look-ahead policy (2 adds gust-for-KO rules, 3 is deterministic). |
+| `maxcand` | 28 | Most options compared at one decision. |
+| `w.prize`, `w.energy`, ... | | Board-score weights (see `Weights` in `src/lib.rs`). |
 
 At `--samples 48` a game takes about 2 seconds per core, so 400 games on two
 cores take about 7 minutes.
@@ -48,14 +65,14 @@ cores take about 7 minutes.
 ## Run the whole meta
 
 ```sh
-./target/release/gauntlet decks/hydrapple-atlanta-ian.txt decks/meta/order.txt 100 2 --samples 48 --out results/new-run.md
+./target/release/gauntlet decks/hydrapple-atlanta-ian.txt decks/meta/order.txt 100 2 --cfg samples=64 --out results/new-run.md
 ```
 
 `decks/meta/order.txt` lists the top 20 decks with their share, and each id
 points to `decks/meta/<id>.txt`. The gauntlet plays your deck against each one
 and prints a table: win rate, going first, going second. It ends with a
-share-weighted average. 100 games against each of the 20 took 28 minutes on
-two cores.
+share-weighted average. `--cfg` and `--seed` work as in `run`. 100 games
+against each of the 20 at `samples=64` take about 45 minutes on two cores.
 
 ## How the pilot plays
 
@@ -64,12 +81,23 @@ At every decision with more than one option, the pilot:
 1. Groups identical options, such as two copies of the same card.
 2. Tries each option in N resampled worlds. In each one, its own deck order
    and the opponent's hand, deck and prizes are reshuffled, so it never sees
-   hidden cards (ct-engine's `determinize`).
-3. Plays on to the horizon with a fast rule-based policy. That policy develops
-   first (Abilities, Trainers, evolutions, Energy to Pokémon that need it,
-   Basics), swaps in a stronger ready attacker, and then uses the attack that
-   does the most.
-4. Scores the board and picks the option with the best average.
+   hidden cards (ct-engine's `determinize`). Cards it put on top of its own
+   deck stay there, because it knows them. Every option is tried in the same
+   N worlds, so options are compared on the same luck.
+3. Plays on to the horizon with a fast rule-based policy (below).
+4. Scores the board, adds a small nudge toward conventional play, and picks
+   the option with the best average.
+
+The look-ahead policy develops first (Abilities, Trainers, evolutions, Energy
+to the Pokémon that need it, Basics), swaps in a stronger ready attacker, and
+then uses the attack that does the most. It also:
+
+- plays attacks that copy another attack (Seek Inspiration, Night Joker)
+  through to the end before comparing them,
+- uses an Ability that Knocks Out its own Pokémon (Cursed Blast) only when it
+  takes a prize or leaves their Active in range of this turn's attack,
+- aims searches: Energy when an attacker is short and none is in hand, then
+  the next piece of a planned attacker's line, then anything.
 
 The score counts:
 
@@ -82,8 +110,29 @@ The score counts:
 - damage on each side. Damage counts more the closer it is to a Knock Out,
   and more on multi-prize Pokémon.
 
-Nothing in the pilot is specific to a deck. That is why it plays decks built
-on a combo or a lock worse than people do (see "Limits" below).
+The nudges: don't end the turn or stop a search while there's still
+something to take, don't retreat except into a stronger attacker, put
+Pokémon into play, and search for the next piece of a planned attacker's
+line.
+
+### What was tested
+
+Each change was played against the version without it, same deck on both
+sides, 160 to 200 games (one standard error is about 4 points):
+
+| Change | Dragapult mirror | Ian's mirror | Kept |
+|---|---|---|---|
+| Horizon 4 instead of 2 | 59% | | Yes |
+| Successive halving | 53.5% | | No (no gain) |
+| Tree search over the turn | 49% at best | | No (no gain) |
+| Gust-for-KO rules in the look-ahead (`fp=2`) | 42.5% | 47.5% | No (worse) |
+| Deck plans | 53.1% | 57.5% | Yes |
+| Play-convention nudges | 50% | 51.2% | Yes, for more natural play |
+| Deterministic look-ahead (`fp=3`) | 54.4% | 45% | No (mixed) |
+| Smart look-ahead (copied attacks, self-KO Abilities, aimed searches) | 53.8% | 50% | Yes |
+
+The smart look-ahead is about even in mirrors. It is there for the decks
+that copy attacks, sacrifice Pokémon or need a search to find Energy.
 
 The pilot is in `src/lib.rs`. The runners are in `src/bin/`.
 
@@ -113,12 +162,24 @@ is `30TH` (Limitless writes `30C`).
 - **`dragapult-owyn-moltres.txt`** swaps one Risky Ruins for Moltres PFL 14.
   That cut is a guess, not a real list.
 
+Each deck file also carries its plan in comment lines the pilot reads:
+
+- `# attackers: Name=weight/energy; ...` names the main attackers, how much of
+  the deck's damage each one does (from `data/archetypes.json`) and how much
+  Energy it usually attacks with. The pilot values Energy toward that attack
+  and doesn't count those Pokémon as exposed on the Bench. Example:
+  `# attackers: Hydrapple ex=0.5/2; Teal Mask Ogerpon ex=0.4/3; Tapu Bulu=0.1/4`.
+- `# library: Name; ...` (Slowking only) names Pokémon that are attack cards
+  for a copy attack. The pilot never benches them, puts them on top of its
+  deck with Academy at Night and Ciphermaniac's Codebreaking, and values one
+  it knows is on top.
+
 Run `./target/release/cards <deck.txt>` to see what the engine resolved.
 
 ## Engine fixes (`engine-fixes.patch`)
 
 ct-engine's readme says every Standard card is implemented. Testing in play
-found four cards that weren't working, and the patch fixes them:
+found these that weren't working, and the patch fixes them:
 
 - **Meganium (MEG 10) Wild Growth.** Each Basic Grass Energy provides two
   Grass. That counts for attack costs, retreat costs, Myriad Leaf Shower and
@@ -130,6 +191,23 @@ found four cards that weren't working, and the patch fixes them:
   to Stage 2 line, such as Alakazam and Garchomp.
 - **Crustle (DRI 12) Mysterious Rock Inn.** Attacks from Pokémon ex do no
   damage to it.
+- **N's Zoroark ex (JTG) Night Joker.** It did nothing. Now it uses an attack
+  of one of your Benched N's Pokémon. Against N's Zoroark, Ian's 60 went from
+  winning 95% in the sim to 73% (real: 71%).
+- **Talonflame ex (DLR 88) as a Stage 2.** ct-engine lists it as a Basic, so
+  one Ignition Energy gave it only one Energy and Talon Hunt (two Energy)
+  needed two Ignitions in a turn. It now counts as an Evolution Pokémon for
+  Ignition Energy (three Energy), Neo Upper Energy and Hilda. Against
+  Talonflame Dusknoir, Ian's 60 went from 82% to 55% (real: 52%). Excited
+  Dive still isn't modelled: Talonflame ex is benched from hand like a Basic.
+- **Academy at Night.** It always put the first card in hand on top of the
+  deck. Now the player picks the card.
+- **Ciphermaniac's Codebreaking.** The two cards go on top after the shuffle,
+  also when the search stops early, and the player knows they are there (so
+  the pilot can plan around them). Seek Inspiration's discard keeps that
+  knowledge in step.
+- **Kyurem (SFA 47) Trifrost.** It could hit the same Pokémon three times.
+  Now it hits three different Pokémon.
 
 `./target/release/check_mechanics` plays quick games and prints a line for
 each of these and a few other cards. Each line says what to expect.
@@ -139,34 +217,28 @@ damage math by hand.
 ct-engine's `TODO(engine)` notes are only partly up to date:
 
 - **Listed as missing, but working:** Forest of Vitality, Battle Cage, Risky
-  Ruins, Festival Lead and Shaymin's Flower Curtain.
-- **Not on the list, but broken:** Rabsca and Rare Candy.
+  Ruins, Festival Lead, Shaymin's Flower Curtain, Slowking's Seek
+  Inspiration and Legendary Pyroduct.
+- **Not on the list, but broken:** Rabsca, Rare Candy, Night Joker,
+  Academy at Night and Trifrost.
 
-So test a card in play rather than trusting the notes. One known gap remains:
-ct-engine has Talonflame ex as a Basic, so Excited Dive isn't modelled. It is
-benched from hand like any Basic instead.
+So test a card in play rather than trusting the notes.
 
 ## Limits
 
-The gauntlet from December 20, 2026 is in `results/`. It is compared with each
-deck's real Limitless online record against Ogerpon Meganium Hydrapple:
+The latest gauntlet (December 20, 2026, `results/2026-12-20-hydrapple-atlanta-vs-meta-v3.md`) is compared with each deck's real Limitless online record against Ogerpon Meganium Hydrapple. The average gap is 9.2 points over the 18 decks with real data (13.8 in the first run):
 
-- **Close to real:** 10 of 18 decks land within 10 points. Mega Rayquaza,
-  Basic Box, the mirror, Rocket's Honchkrow, Dragapult Dudunsparce, Greninja
-  and Lopunny Dudunsparce are within 6.
-- **Far too kind to the Hydrapple side (19 points or more):** Festival Lead,
-  Slowking, Talonflame Dusknoir, N's Zoroark, Dhelmise and Crustle. Each wins
-  with a combo or a lock that the generic pilot doesn't play well.
-- **Dragapult:** 14 points high.
+- **Close to real (within 5 points):** Dragapult, Mega Rayquaza, Basic Box, the mirror, Alakazam Dudunsparce, Talonflame Dusknoir, Mega Lucario, Rocket's Honchkrow, Dragapult Dudunsparce and Dragapult Blaziken. Greninja is within 10.
+- **Far too kind to the Hydrapple side:** Festival Lead (+39) and Slowking (+31). The bot still plays these combo decks badly: Festival Lead attacks too rarely, and Slowking seldom lines up Seek Inspiration on Kyurem or Zeraora. Crustle (+16), Dhelmise (+14) and N's Zoroark (+12) are closer but still kind.
+- **Too hard on the Hydrapple side:** Mega Excadrill (−16) and Lopunny Dudunsparce (−11). Both real rows have under 70 games.
 
-So use the sim to compare two versions of a list against the same opponent,
-and treat the rows above as close to real only where they track real results.
+So use the sim to compare two versions of a list against the same opponent, and treat a row as close to real only where it tracks real results.
 
 ## Results
 
-- `results/2026-12-20-hydrapple-atlanta-vs-meta.md`: Hydrapple Atlanta 60 vs
-  the top 20, 100 games each, next to the real results.
-- Moltres check, run December 20 with all fixes, 200 games each, `--samples 48`, `--seed 7`:
+- `results/2026-12-20-hydrapple-atlanta-vs-meta-v3.md`: Hydrapple Atlanta 60 vs the top 20 with the current bot and engine, 100 games each, next to the real results and the first run.
+- `results/2026-12-20-hydrapple-atlanta-vs-meta.md`: the first run, before deck plans, the smart look-ahead and the last five engine fixes (Night Joker, Talonflame ex, Academy at Night, Codebreaking, Trifrost).
+- Moltres check, run earlier on December 20 (before deck plans and the last five engine fixes), 200 games each, `--samples 48`, `--seed 7`:
 
 | Hydrapple Atlanta 60 vs | Win | Going first | Going second |
 |---|---|---|---|

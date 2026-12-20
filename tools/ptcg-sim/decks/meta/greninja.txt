@@ -1,5 +1,6 @@
 # greninja: Robson Fortes, 101st at LAIC 2026–27 — https://limitlesstcg.com/decks/list/31428 (from data/guides/greninja.md)
 # Set codes: CRI is written CHR and 30C is written 30TH, as ct-engine spells them.
+# attackers: Greninja ex=0.75/1; Mega Starmie ex=0.25/3
 Pokémon: 23
 3 Froakie CHR 20
 2 Frogadier CHR 21

@@ -1,4 +1,5 @@
 # cynthias-garchomp: Andrew Girdwood, 20th at Regional Las Vegas, NV (December 2026) — https://limitlesstcg.com/decks/list/32037
+# attackers: Cynthia's Garchomp ex=1/2
 Pokémon: 18
 4 Cynthia's Gible DRI 102
 4 Cynthia's Gabite DRI 103
