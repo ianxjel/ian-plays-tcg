@@ -1,4 +1,5 @@
 # rockets-honchkrow: Michel Eugenio, 32nd at LAIC 2026–27 — https://limitlesstcg.com/decks/list/31381 (from data/guides/rockets-honchkrow.md)
+# attackers: Team Rocket's Honchkrow=0.8/2; Team Rocket's Porygon2=0.2/3
 Pokémon: 12
 4 Team Rocket's Murkrow DRI 127
 3 Team Rocket's Honchkrow ASC 127

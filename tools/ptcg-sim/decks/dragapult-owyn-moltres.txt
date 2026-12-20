@@ -1,3 +1,4 @@
+# attackers: Dragapult ex=1/2
 Pokémon: 19
 4 Dreepy TWM 128
 4 Drakloak TWM 129

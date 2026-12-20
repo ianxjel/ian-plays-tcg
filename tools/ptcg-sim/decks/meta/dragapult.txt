@@ -1,4 +1,5 @@
 # dragapult: Owyn Kamerman, 3rd at LAIC 2026–27 — https://limitlesstcg.com/decks/list/31361 (from data/guides/dragapult.md)
+# attackers: Dragapult ex=1/2
 Pokémon: 19
 4 Dreepy TWM 128
 4 Drakloak TWM 129

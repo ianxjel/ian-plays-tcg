@@ -1,5 +1,6 @@
 # crustle: Marco Cifuentes, 11th at LAIC 2026–27 — https://limitlesstcg.com/decks/list/31364 (from data/guides/crustle.md)
 # Set codes: CRI is written CHR and 30C is written 30TH, as ct-engine spells them.
+# attackers: Crustle=0.7/3; Mega Kangaskhan ex=0.3/3
 Pokémon: 11
 3 Dwebble DRI 11
 3 Crustle DRI 12

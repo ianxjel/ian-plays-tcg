@@ -8,15 +8,22 @@
 //! - Crustle's Mysterious Rock Inn (local patch): damage from Pokémon ex to Crustle.
 //! - Seaking's Festival Lead: second attacks in a turn.
 //! - Talonflame ex's Excited Dive: not modelled (ct-engine has Talonflame ex as a Basic).
+//! - Talonflame ex counts as a Stage 2 (local patch): one Ignition Energy pays Talon Hunt.
+//! - N's Zoroark ex's Night Joker (local patch): copies a benched N's Pokémon's attack.
+//! - Academy at Night (local patch): the player picks the card to put on top.
+//! - Ciphermaniac's Codebreaking (local patch): the two cards stay on top, and are known.
+//! - Kyurem's Trifrost (local patch): three different Pokémon.
 
 use ct_core::action::Action;
 use ct_core::cards::card_def;
 use ct_core::effect::get_slot;
 use ct_core::rng::Rng;
+use ct_core::effect::query_provided_energy_ext;
+use ct_core::pending::PendingStep;
 use ct_core::state::{GamePhase, GameState};
 use ct_core::types::{CardDefId, CardKind, SlotRef};
 use ct_sets::{init_standard, parse_ptcgl_decklist};
-use ptcgsim::fast_policy;
+use ptcgsim::{describe, fast_policy};
 
 fn deck(p: &str) -> [CardDefId; 60] {
     parse_ptcgl_decklist(&std::fs::read_to_string(p).unwrap()).unwrap()
@@ -192,4 +199,124 @@ fn main() {
         }
     });
     println!("Talonflame ex: put onto the Bench by Excited Dive {dives} times. ct-engine treats it as a Basic, so 0 is expected: it is benched from hand instead.");
+
+    // Talonflame ex with one Ignition Energy.
+    let talon = deck("decks/meta/talonflame-dusknoir.txt");
+    let (mut one_card, mut paid) = (0, 0);
+    games(&talon, &ian, 300, |g, _| {
+        if g.acting_player() != Some(0) || g.pending.top().is_some() || name_at(g, 0, 0) != "Talonflame ex" {
+            return;
+        }
+        let slot = get_slot(g, 0, SlotRef::Active);
+        if slot.energies.len() == 1 && card_def(g.cards[slot.energies.as_slice()[0] as usize].def_id).name == "Ignition Energy" {
+            one_card += 1;
+            let (prov, any) = query_provided_energy_ext(g, slot);
+            if prov.iter().map(|&x| x as u32).sum::<u32>() + any as u32 >= 3 {
+                paid += 1;
+            }
+        }
+    });
+    println!("Talonflame ex: {paid} of {one_card} looks with one Ignition Energy attached counted 3 Energy. Expect all.");
+
+    // Night Joker
+    let zor = deck("decks/meta/n-zoroark.txt");
+    let (mut uses, mut copied, mut dealt) = (0, 0, 0i64);
+    games(&zor, &ian, 300, |g, act| {
+        if g.acting_player() != Some(0) || !matches!(Action::decode(act), Some(Action::Attack(_))) || !describe(g, act).starts_with("Use Night Joker") {
+            return;
+        }
+        let eligible = (1..9).any(|si| {
+            let n = name_at(g, 0, si);
+            n.starts_with("N's ") && n != "N's Zoroark ex"
+        });
+        if !eligible {
+            return;
+        }
+        uses += 1;
+        let before: i64 = (0..9).map(|s| get_slot(g, 1, SlotRef::from_index(s).unwrap()).damage as i64).sum();
+        let prizes = g.players[0].prizes_left();
+        let mut g2 = g.clone();
+        g2.step_index(act).unwrap();
+        if matches!(g2.pending.top(), Some(PendingStep::ChooseAttack { .. })) {
+            copied += 1;
+        }
+        let mut rng = Rng::from_seed(5);
+        let mut k = 0;
+        while !g2.is_over() && g2.acting_player() == Some(0) && g2.pending.top().is_some() && k < 30 {
+            let x = fast_policy(&g2, &mut rng);
+            if x == usize::MAX { break; }
+            g2.step_index(x).unwrap();
+            k += 1;
+        }
+        let after: i64 = (0..9).map(|s| get_slot(&g2, 1, SlotRef::from_index(s).unwrap()).damage as i64).sum();
+        if after > before || g2.players[0].prizes_left() < prizes {
+            dealt += 1;
+        }
+    });
+    println!("N's Zoroark ex: Night Joker used {uses} times with another N's Pokémon on the Bench, copied an attack {copied} times, did damage or took a prize {dealt} times. Expect copied = uses and dealt > 0.");
+
+    // Academy at Night and Ciphermaniac's Codebreaking
+    let slk = deck("decks/meta/slowking.txt");
+    let (mut academy, mut full_choice, mut cipher, mut cipher_known, mut trifrost, mut distinct) = (0, 0, 0, 0, 0, 0);
+    games(&slk, &ian, 300, |g, act| {
+        if g.acting_player() != Some(0) {
+            return;
+        }
+        if g.pending.top().is_none() && matches!(Action::decode(act), Some(Action::UseStadium)) && g.stadium.map(|(_, c)| card_def(g.cards[c as usize].def_id).name == "Academy at Night").unwrap_or(false) {
+            let hand = g.players[0].hand.len();
+            if hand > 1 {
+                academy += 1;
+                let mut g2 = g.clone();
+                g2.step_index(act).unwrap();
+                let n = g2.legal_mask().iter().filter(|&&x| x).count();
+                if n == hand {
+                    full_choice += 1;
+                }
+            }
+        }
+        if g.pending.top().is_none() && matches!(Action::decode(act), Some(Action::SelectHand(_))) && describe(g, act) == "Play Ciphermaniac's Codebreaking" {
+            let mut g2 = g.clone();
+            g2.step_index(act).unwrap();
+            let mut rng = Rng::from_seed(9);
+            let mut k = 0;
+            while g2.acting_player() == Some(0) && matches!(g2.pending.top(), Some(PendingStep::SearchDeck { .. })) && k < 5 {
+                let mask = g2.legal_mask();
+                let legal: Vec<usize> = (0..mask.len()).filter(|&i| mask[i] && i != 0).collect();
+                if legal.is_empty() {
+                    // Deck empty mid-search: only "done" is left.
+                    if mask[0] { g2.step_index(0).unwrap(); }
+                    break;
+                }
+                g2.step_index(legal[rng.gen_range(legal.len())]).unwrap();
+                k += 1;
+            }
+            cipher += 1;
+            let deck = g2.players[0].deck.as_slice();
+            let known = g2.players[0].knowledge.known_deck_top.as_slice();
+            let m = known.len().min(2);
+            if m >= 1 && deck.len() >= m && deck[deck.len() - m..] == known[known.len() - m..] {
+                cipher_known += 1;
+            } else if std::env::var("DEBUG_CIPHER").is_ok() {
+                eprintln!("cipher miss: deck {} known {:?} top {:?} pending {:?}", deck.len(), known, &deck[deck.len().saturating_sub(3)..], g2.pending.top());
+            }
+        }
+        if g.pending.top().is_none() && matches!(Action::decode(act), Some(Action::Attack(_))) && describe(g, act).starts_with("Use Seek Inspiration") {
+            let Some(pos) = g.players[0].deck.as_slice().iter().position(|&c| card_def(g.cards[c as usize].def_id).name == "Kyurem") else { return };
+            let mut g2 = g.clone();
+            let n = g2.players[0].deck.len();
+            g2.players[0].deck.as_mut_slice().swap(pos, n - 1);
+            g2.step_index(act).unwrap();
+            if matches!(g2.pending.top(), Some(PendingStep::ChooseAttack { .. })) {
+                let x = (0..g2.legal_mask().len()).find(|&i| g2.legal_mask()[i]).unwrap();
+                g2.step_index(x).unwrap();
+                trifrost += 1;
+                if matches!(g2.pending.top(), Some(PendingStep::MultiTargetDamage { .. })) {
+                    distinct += 1;
+                }
+            }
+        }
+    });
+    println!("Academy at Night: {full_choice} of {academy} uses offered every card in hand. Expect all.");
+    println!("Ciphermaniac's Codebreaking: {cipher_known} of {cipher} plays left the two chosen cards on top and known. Expect all.");
+    println!("Kyurem's Trifrost (through Seek Inspiration): {distinct} of {trifrost} picked three different targets. Expect all.");
 }

@@ -133,7 +133,7 @@ It's a model, not the real game. Checked against real Limitless matchups between
 
 ### Full-game simulator (separate tool)
 
-`tools/ptcg-sim/` plays whole games card by card on [ct-engine](https://github.com/chenxiao-guan/ct-engine), an MIT-licensed Rust rules engine. A look-ahead pilot plays both decks without seeing hidden cards. The site doesn't use it. Run `tools/ptcg-sim/setup.sh` once. Then, from that folder, run `./target/release/run <deck A> <deck B> 400 2 --samples 48` for one matchup, or `./target/release/gauntlet <deck> decks/meta/order.txt 100 2 --samples 48` for the current top 20. Its README covers the pilot, the deck files, the local engine fixes (Meganium's Wild Growth, Rabsca, Rare Candy, Crustle) and which matchups it gets close to real results.
+`tools/ptcg-sim/` plays whole games card by card on [ct-engine](https://github.com/chenxiao-guan/ct-engine), an MIT-licensed Rust rules engine. A look-ahead pilot plays both decks without seeing hidden cards. The site doesn't use it. Run `tools/ptcg-sim/setup.sh` once. Then, from that folder, run `./target/release/run <deck A> <deck B> 400 2 --samples 48` for one matchup, or `./target/release/gauntlet <deck> decks/meta/order.txt 100 2 --cfg samples=64` for the current top 20. Its README covers the pilot and its settings, the deck files and their plan lines, the local engine fixes (Meganium's Wild Growth, Rabsca, Rare Candy, Crustle, Night Joker, Talonflame ex, Academy at Night, Ciphermaniac's Codebreaking, Trifrost) and which matchups it gets close to real results.
 
 ## Sources
 

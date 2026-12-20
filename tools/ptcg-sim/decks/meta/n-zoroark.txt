@@ -1,5 +1,6 @@
 # n-zoroark: Vinícius Fernandez, 1st at LAIC 2026–27 — https://limitlesstcg.com/decks/list/31359 (from data/guides/n-zoroark.md)
 # Set codes: CRI is written CHR and 30C is written 30TH, as ct-engine spells them.
+# attackers: N's Zoroark ex=1/2
 Pokémon: 17
 4 N's Zorua JTG 97
 4 N's Zoroark ex JTG 98

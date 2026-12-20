@@ -1,4 +1,5 @@
 # ogerpon-meganium-hydrapple: Martín Hödar Salazar, 29th at LAIC 2026–27 — https://limitlesstcg.com/decks/list/31379 (from data/guides/ogerpon-meganium-hydrapple.md)
+# attackers: Teal Mask Ogerpon ex=0.6/3; Hydrapple ex=0.4/3
 Pokémon: 20
 4 Teal Mask Ogerpon ex TWM 25
 2 Applin TWM 17

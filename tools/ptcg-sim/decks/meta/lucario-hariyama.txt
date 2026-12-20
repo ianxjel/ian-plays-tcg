@@ -1,4 +1,5 @@
 # lucario-hariyama: Julian Patz, 3rd at Regional Stuttgart (November 2026) — via pokecardsdatabase.com/decks/mega-lucario
+# attackers: Mega Lucario ex=0.8/2; Hariyama=0.2/2
 Pokémon: 17
 3 Riolu MEG 76
 3 Mega Lucario ex MEG 77
