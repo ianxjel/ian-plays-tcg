@@ -71,8 +71,20 @@ cores take about 7 minutes.
 `decks/meta/order.txt` lists the top 20 decks with their share, and each id
 points to `decks/meta/<id>.txt`. The gauntlet plays your deck against each one
 and prints a table: win rate, going first, going second. It ends with a
-share-weighted average. `--cfg` and `--seed` work as in `run`. 100 games
-against each of the 20 at `samples=64` take about 45 minutes on two cores.
+share-weighted average with its standard error. `--cfg` and `--seed` work as
+in `run`. 100 games against each of the 20 at `samples=64` take about 75
+minutes on two cores.
+
+- `--total N` splits N games across the decks by share instead of the same
+  number each (the `<games>` argument becomes the minimum per deck). That
+  gives the share-weighted average the smallest error for the time. 800
+  games at `samples=32` take about 15 minutes.
+- An order line can name its deck file as a third field, relative to the
+  order file: `dragapult 8.79 ../moltres-field/dragapult.txt`.
+  `decks/meta/order-moltres.txt` uses this for a field where every Dragapult
+  build plays Moltres.
+- With the same seed and deck, games against a given opponent come out the
+  same, so two runs that change one opponent list differ only in its rows.
 
 ## How the pilot plays
 
@@ -161,6 +173,14 @@ is `30TH` (Limitless writes `30C`).
 - **`dragapult-owyn-laic.txt`** is the same list as `decks/meta/dragapult.txt`.
 - **`dragapult-owyn-moltres.txt`** swaps one Risky Ruins for Moltres PFL 14.
   That cut is a guess, not a real list.
+- **`dragapult-toucannon-ian.txt`** is Ian's Dragapult Toucannon (his Atlanta
+  second option, with one Moltres), with prints ct-engine knows.
+- **`moltres-field/`** has Dragapult, Dragapult Dudunsparce and Dragapult
+  Blaziken, each with one card swapped for Moltres PFL 14. It is a worst case
+  for Ian's Hydrapple, not real lists.
+- **`atlanta-variants/`** holds the versions of Ian's Atlanta 60 compared in
+  `results/` (the current list, its earlier versions, one-card changes and the
+  two test builds). Each file's first line says what it changes.
 
 Each deck file also carries its plan in comment lines the pilot reads:
 
@@ -208,6 +228,21 @@ found these that weren't working, and the patch fixes them:
   knowledge in step.
 - **Kyurem (SFA 47) Trifrost.** It could hit the same Pokémon three times.
   Now it hits three different Pokémon.
+- **Bug Catching Set.** It only took Basic Grass Energy. It now takes Grass
+  Pokémon too, as the card says.
+- **Celebi (MEG 12) Traverse Time.** It searched for any 3 cards. Now it is
+  Grass Pokémon and Stadiums only.
+- **Hydrapple ex (SCR) Ripening Charge.** The Energy could only go to the
+  Active. Now it goes to any of your Pokémon, and that one heals 30.
+- **Unfair Stamp.** It had no script, so playing it did nothing. Now it needs
+  a Knock Out of yours in the opponent's last turn, and the hands become 5
+  and 2.
+- **Chesnaught (CRI 7) Needly Armor.** Not implemented. Now an attack that
+  damages an Active Chesnaught takes 3 damage counters per Grass Energy on it
+  (Wild Growth counts twice).
+- **Briar.** It could be played at any time, and its extra prize stayed on
+  until another Supporter was played. Now it needs the opponent at exactly 2
+  prizes, and it lasts one turn.
 
 `./target/release/check_mechanics` plays quick games and prints a line for
 each of these and a few other cards. Each line says what to expect.
@@ -220,7 +255,8 @@ ct-engine's `TODO(engine)` notes are only partly up to date:
   Ruins, Festival Lead, Shaymin's Flower Curtain, Slowking's Seek
   Inspiration and Legendary Pyroduct.
 - **Not on the list, but broken:** Rabsca, Rare Candy, Night Joker,
-  Academy at Night and Trifrost.
+  Academy at Night, Trifrost, Bug Catching Set, Traverse Time, Ripening
+  Charge, Unfair Stamp and Briar.
 
 So test a card in play rather than trusting the notes.
 
@@ -236,6 +272,9 @@ So use the sim to compare two versions of a list against the same opponent, and 
 
 ## Results
 
+- `results/2026-12-20-hydrapple-vs-toucannon-moltres.md`: Hydrapple Atlanta
+  vs Dragapult Toucannon, each against the normal field and the Moltres
+  field, plus the first four Atlanta list variants.
 - `results/2026-12-20-hydrapple-atlanta-vs-meta-v3.md`: Hydrapple Atlanta 60 vs the top 20 with the current bot and engine, 100 games each, next to the real results and the first run.
 - `results/2026-12-20-hydrapple-atlanta-vs-meta.md`: the first run, before deck plans, the smart look-ahead and the last five engine fixes (Night Joker, Talonflame ex, Academy at Night, Codebreaking, Trifrost).
 - Moltres check, run earlier on December 20 (before deck plans and the last five engine fixes), 200 games each, `--samples 48`, `--seed 7`:

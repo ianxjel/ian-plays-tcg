@@ -1,5 +1,5 @@
 diff --git a/core/src/effect.rs b/core/src/effect.rs
-index bef84f5..b21b73e 100644
+index bef84f5..dab98d4 100644
 --- a/core/src/effect.rs
 +++ b/core/src/effect.rs
 @@ -5,7 +5,7 @@ use crate::cards::{
@@ -22,7 +22,24 @@ index bef84f5..b21b73e 100644
          }
          CardFilter::NonRuleBoxPokemon => {
              def.kind == CardKind::Pokemon && !def.flags.contains(CardFlags::IS_RULE_BOX)
-@@ -258,11 +260,19 @@ pub fn query_provided_energy_ext(
+@@ -116,6 +118,16 @@ pub fn matches_card_filter(def_id: CardDefId, filter: CardFilter) -> bool {
+         CardFilter::TmTool => {
+             def.kind == CardKind::Trainer && def.flags.contains(CardFlags::IS_TM_TOOL)
+         }
++        CardFilter::PokemonOrBasicEnergyOfType(t) => {
++            (def.kind == CardKind::Pokemon && def.energy_type == t)
++                || (def.kind == CardKind::Energy
++                    && def.flags.contains(CardFlags::IS_BASIC_ENERGY)
++                    && def.energy_type == t)
++        }
++        CardFilter::PokemonOfTypeOrStadium(t) => {
++            (def.kind == CardKind::Pokemon && def.energy_type == t)
++                || (def.kind == CardKind::Trainer && def.trainer_kind == Some(TrainerKind::Stadium))
++        }
+         CardFilter::NonRuleBoxPokemonOrBasicEnergy => {
+             (def.kind == CardKind::Pokemon && !def.flags.contains(CardFlags::IS_RULE_BOX))
+                 || (def.kind == CardKind::Energy
+@@ -258,11 +270,19 @@ pub fn query_provided_energy_ext(
  ) -> ([u8; EnergyType::COUNT], u8) {
      let mut counts = [0u8; EnergyType::COUNT];
      let mut any_count = 0u8;
@@ -43,7 +60,7 @@ index bef84f5..b21b73e 100644
              } else if let Some(hooks) = script_hooks() {
                  (hooks.query_special_energy)(state, slot, def.id, &mut counts, &mut any_count);
              } else {
-@@ -652,3 +662,45 @@ pub fn is_slot_cannot_attack(state: &GameState, player: PlayerId) -> bool {
+@@ -652,3 +672,45 @@ pub fn is_slot_cannot_attack(state: &GameState, player: PlayerId) -> bool {
  pub fn opponent_of(player: PlayerId) -> PlayerId {
      opponent(player)
  }
@@ -90,7 +107,7 @@ index bef84f5..b21b73e 100644
 +    slot.energies.as_slice().iter().map(|&c| energy_card_units(state, c)).sum()
 +}
 diff --git a/core/src/engine.rs b/core/src/engine.rs
-index b862301..70503d7 100644
+index b862301..0a736f3 100644
 --- a/core/src/engine.rs
 +++ b/core/src/engine.rs
 @@ -23,6 +23,9 @@ use crate::types::{
@@ -143,7 +160,25 @@ index b862301..70503d7 100644
                          self.pending.push(PendingStep::DrawCards {
                              player,
                              count: draw_after,
-@@ -3016,15 +3026,21 @@ impl GameState {
+@@ -2835,6 +2845,7 @@ impl GameState {
+                     remaining,
+                     slot_filter,
+                     count_into_last_count,
++                    heal_after,
+                     ..
+                 },
+                 Action::SelectSlot(s_idx),
+@@ -2851,6 +2862,9 @@ impl GameState {
+                     .take()
+                     .ok_or("missing in-flight energy")?;
+                 get_slot_mut(self, player, sref).energies.push(card);
++                if heal_after > 0 {
++                    crate::effect::heal_slot(self, player, sref, heal_after);
++                }
+                 if count_into_last_count {
+                     self.step_ctx.last_count = self.step_ctx.last_count.saturating_add(1);
+                 }
+@@ -3016,15 +3030,21 @@ impl GameState {
                      self.step_ctx.top_deck_selected.clear();
                  }
                  if matches!(dest, SearchDest::TopDeck) {
@@ -167,7 +202,7 @@ index b862301..70503d7 100644
                  }
                  if shuffle_after {
                      self.shuffle_player_deck(player);
-@@ -3153,6 +3169,8 @@ impl GameState {
+@@ -3153,6 +3173,8 @@ impl GameState {
                          picked[..n].copy_from_slice(self.step_ctx.top_deck_selected.as_slice());
                          for &c in &picked[..n] {
                              self.players[player as usize].deck.push(c);
@@ -176,7 +211,7 @@ index b862301..70503d7 100644
                          }
                          self.step_ctx.top_deck_selected.clear();
                      } else if shuffle_after {
-@@ -3435,6 +3453,8 @@ impl GameState {
+@@ -3435,6 +3457,8 @@ impl GameState {
                          picked[..n].copy_from_slice(self.step_ctx.top_deck_selected.as_slice());
                          for &c in &picked[..n] {
                              self.players[player as usize].deck.push(c);
@@ -185,7 +220,7 @@ index b862301..70503d7 100644
                          }
                          self.step_ctx.top_deck_selected.clear();
                      } else if let Some(next_filter) = then_filter {
-@@ -4257,19 +4277,26 @@ impl GameState {
+@@ -4257,19 +4281,26 @@ impl GameState {
                  },
                  Action::SelectActiveEnergy(e_idx),
              ) => {
@@ -214,6 +249,60 @@ index b862301..70503d7 100644
                  }
                  Ok(())
              }
+diff --git a/core/src/pending.rs b/core/src/pending.rs
+index 8b820d6..54010eb 100644
+--- a/core/src/pending.rs
++++ b/core/src/pending.rs
+@@ -64,6 +64,10 @@ pub enum CardFilter {
+     TmTool,
+     /// A Pokémon without a Rule Box or a Basic Energy card.
+     NonRuleBoxPokemonOrBasicEnergy,
++    /// Local patch: a Pokémon of a given type or a Stadium card (Celebi's Traverse Time).
++    PokemonOfTypeOrStadium(EnergyType),
++    /// Local patch: a Pokémon or a Basic Energy card of a given type (Bug Catching Set).
++    PokemonOrBasicEnergyOfType(EnergyType),
+ }
+ 
+ /// Where a card chosen from the opponent's hand goes.
+@@ -243,6 +247,10 @@ pub enum PendingStep {
+         /// `DealAccumulatedDamage` follow-ups such as Gorebyss).
+         #[serde(default)]
+         count_into_last_count: bool,
++        /// Local patch: heal this much from the Pokémon the Energy went to
++        /// (Hydrapple ex's Ripening Charge).
++        #[serde(default)]
++        heal_after: u16,
+     },
+     /// Discard up to `remaining` attached Energy cards matching `filter` from
+     /// the player's own Pokémon (`fixed_source` limits to one slot), then deal
+diff --git a/sets/src/primitives.rs b/sets/src/primitives.rs
+index 9f82572..ea9d02a 100644
+--- a/sets/src/primitives.rs
++++ b/sets/src/primitives.rs
+@@ -169,6 +169,7 @@ pub fn attach_hand_energy(
+         slot_filter,
+         allow_done,
+         count_into_last_count: false,
++        heal_after: 0,
+     });
+     true
+ }
+diff --git a/sets/src/scripts/mega_pokemon_a.rs b/sets/src/scripts/mega_pokemon_a.rs
+index 944d9bf..3238ac1 100644
+--- a/sets/src/scripts/mega_pokemon_a.rs
++++ b/sets/src/scripts/mega_pokemon_a.rs
+@@ -2447,8 +2447,10 @@ pub fn execute_attack(
+             true
+         }
+         (CELEBI, 0) => {
++            // Local patch: up to 3 in any combination of {G} Pokémon and Stadium cards
++            // (was any 3 cards).
+             if !state.players[attacker as usize].deck.is_empty() {
+-                primitives::search_deck_to_hand(state, attacker, CardFilter::Any, 3, true);
++                primitives::search_deck_to_hand(state, attacker, CardFilter::PokemonOfTypeOrStadium(EnergyType::Grass), 3, true);
+             }
+             true
+         }
 diff --git a/sets/src/scripts/mod.rs b/sets/src/scripts/mod.rs
 index 6bde79e..1298c75 100644
 --- a/sets/src/scripts/mod.rs
@@ -251,10 +340,35 @@ index 6bde79e..1298c75 100644
      let d = sv_extra_trainers::query_incoming_damage(state, attacker, target_owner, target_slot, d)?;
      mega_trainers::query_incoming_damage(state, attacker, target_owner, target_slot, d)
 diff --git a/sets/src/scripts/pokemon_b.rs b/sets/src/scripts/pokemon_b.rs
-index 5196c8c..b6a0600 100644
+index 5196c8c..ab47514 100644
 --- a/sets/src/scripts/pokemon_b.rs
 +++ b/sets/src/scripts/pokemon_b.rs
-@@ -4479,9 +4479,21 @@ pub fn execute_attack(
+@@ -1046,14 +1046,17 @@ pub fn use_ability(
+         1400 => {
+             // Hydrapple ex — Ripening Charge
+             get_slot_mut(state, player, slot).ability_used_turn = cur_turn;
+-            if attach_first_basic_energy_from_hand(
+-                state,
++            // Local patch: the Energy goes to any of your Pokémon (was always the
++            // Active), and that Pokémon heals 30.
++            state.pending.push(PendingStep::AttachHandEnergy {
+                 player,
+-                CardFilter::BasicEnergyOfType(EnergyType::Grass),
+-                SlotRef::Active,
+-            ) {
+-                heal_slot(state, player, SlotRef::Active, 30);
+-            }
++                filter: CardFilter::BasicEnergyOfType(EnergyType::Grass),
++                remaining: 1,
++                slot_filter: SlotFilter::Any,
++                allow_done: false,
++                count_into_last_count: false,
++                heal_after: 30,
++            });
+             true
+         }
+         1501 => {
+@@ -4479,9 +4482,21 @@ pub fn execute_attack(
          // 1370 Kyurem — Trifrost: discard all Energy, 110 to 3 opp Pokémon
          (1370, 0) => {
              discard_all_energy_from_slot(state, attacker, SlotRef::Active);
@@ -278,7 +392,7 @@ index 5196c8c..b6a0600 100644
              }
              true
          }
-@@ -4592,7 +4604,11 @@ pub fn execute_attack(
+@@ -4592,7 +4607,11 @@ pub fn execute_attack(
          }
          // 1400 Hydrapple ex — Syrup Storm: 30 + 30 per {G} Energy on own Pokémon
          (1400, 0) => {
@@ -292,7 +406,7 @@ index 5196c8c..b6a0600 100644
              true
          }
 diff --git a/sets/src/scripts/pokemon_c.rs b/sets/src/scripts/pokemon_c.rs
-index def5466..1433baf 100644
+index def5466..49413ae 100644
 --- a/sets/src/scripts/pokemon_c.rs
 +++ b/sets/src/scripts/pokemon_c.rs
 @@ -3836,10 +3836,35 @@ pub fn execute_attack(
@@ -331,11 +445,102 @@ index def5466..1433baf 100644
                  state.players[attacker as usize].discard.push(card);
                  let def = card_def(state.cards[card as usize].def_id);
                  if def.kind == CardKind::Pokemon
+@@ -5202,6 +5227,7 @@ pub fn execute_attack(
+                     slot_filter: SlotFilter::ActiveOnly,
+                     allow_done: true,
+                     count_into_last_count: true,
++                    heal_after: 0,
+                 });
+             }
+             true
 diff --git a/sets/src/scripts/special_mechanics.rs b/sets/src/scripts/special_mechanics.rs
-index a203005..90dee89 100644
+index a203005..54ae3c8 100644
 --- a/sets/src/scripts/special_mechanics.rs
 +++ b/sets/src/scripts/special_mechanics.rs
-@@ -882,7 +882,8 @@ pub fn query_special_energy(
+@@ -77,6 +77,8 @@ pub const CARD_KLINKLANG_BLK: CardDefId = 2169;
+ pub const CARD_HYDREIGON_EX_WHT: CardDefId = 2256;
+ pub const CARD_MUNKIDORI_EX: CardDefId = 1360;
+ pub const CARD_BRIAR: CardDefId = 1515;
++/// Local patch: Unfair Stamp (TWM 165) had no script, so playing it did nothing.
++pub const CARD_UNFAIR_STAMP: CardDefId = 1321;
+ pub const CARD_ANTHEA_CONCORDIA: CardDefId = 2707;
+ pub const CARD_HUNTAIL: CardDefId = 1980;
+ pub const CARD_PECHARUNT_EX: CardDefId = 1362;
+@@ -188,6 +190,7 @@ pub const fn patch(cards: &mut [CardDef; NUM_STANDARD_CARDS]) {
+         CARD_GREAT_BALL,
+         CARD_BUG_CATCHING_SET,
+         CARD_DUSK_BALL,
++        CARD_UNFAIR_STAMP,
+     ];
+     let mut i = 0;
+     while i < items.len() {
+@@ -386,6 +389,11 @@ pub fn can_play_item(state: &GameState, player: PlayerId, def_id: CardDefId) ->
+         CARD_POKEGEAR_30 | CARD_GREAT_BALL | CARD_BUG_CATCHING_SET | CARD_DUSK_BALL => {
+             Some(!pl.deck.is_empty())
+         }
++        // Local patch: Unfair Stamp only if one of your Pokémon was Knocked Out during
++        // your opponent's last turn.
++        CARD_UNFAIR_STAMP => Some(pl.last_ko_turn != 0 && pl.last_ko_turn + 1 == state.turn),
++        // Local patch: Briar only when the opponent has exactly 2 Prize cards left.
++        CARD_BRIAR => Some(state.players[opponent(player) as usize].prizes_left() == 2),
+         id if FOSSIL_DOLLS.contains(&id) => Some(pl.first_empty_bench().is_some()),
+         _ => None,
+     }
+@@ -393,6 +401,13 @@ pub fn can_play_item(state: &GameState, player: PlayerId, def_id: CardDefId) ->
+ 
+ pub fn play_item(state: &mut GameState, player: PlayerId, def_id: CardDefId) -> bool {
+     match def_id {
++        // Local patch: each player shuffles their hand into their deck; you draw 5 and
++        // your opponent draws 2.
++        CARD_UNFAIR_STAMP => {
++            primitives::shuffle_hand_and_draw(state, opponent(player), 2);
++            primitives::shuffle_hand_and_draw(state, player, 5);
++            true
++        }
+         CARD_ELECTRIC_GENERATOR => {
+             state.pending.push(PendingStep::SearchTopDeck {
+                 player,
+@@ -438,7 +453,8 @@ pub fn play_item(state: &mut GameState, player: PlayerId, def_id: CardDefId) ->
+             state.pending.push(PendingStep::SearchTopDeck {
+                 player,
+                 look_count: 7,
+-                filter: CardFilter::BasicEnergyOfType(EnergyType::Grass),
++                // Local patch: Grass Pokémon or Basic Grass Energy (was Energy only).
++                filter: CardFilter::PokemonOrBasicEnergyOfType(EnergyType::Grass),
+                 remaining: 2,
+                 dest: SearchDest::Hand,
+                 shuffle_remainder: true,
+@@ -640,6 +656,29 @@ pub fn on_after_damage(
+         return;
+     }
+ 
++    // Local patch: Chesnaught (CHR 7) Needly Armor. Damaged by an attack while Active
++    // (even if Knocked Out): 3 damage counters on the Attacking Pokémon for each {G}
++    // Energy attached. Basic {G} under Wild Growth counts twice (TPCi ruling).
++    if let Some(top) = get_slot(state, target_owner, target_slot).top_card() {
++        if state.cards[top as usize].def_id == 2803
++            && !ct_core::effect::query_ability_locked(state, target_owner, target_slot)
++            && !get_slot(state, attacker, SlotRef::Active).is_empty()
++        {
++            let grass: u16 = get_slot(state, target_owner, target_slot)
++                .energies
++                .as_slice()
++                .iter()
++                .filter(|&&e| card_def(state.cards[e as usize].def_id).energy_type == EnergyType::Grass)
++                .map(|&e| ct_core::effect::energy_card_units(state, e))
++                .sum();
++            if grass > 0 {
++                let a = get_slot_mut(state, attacker, SlotRef::Active);
++                a.damage = a.damage.saturating_add(30 * grass);
++                state.pending.push(PendingStep::RunCheckState);
++            }
++        }
++    }
++
+     let has_tools = !get_slot(state, target_owner, target_slot).tools.is_empty() && !tools_blocked(state);
+     if has_tools {
+         // Deluxe Bomb: 12 counters on the Attacking Pokémon, then discard the Tool.
+@@ -882,7 +921,8 @@ pub fn query_special_energy(
              *any_count = any_count.saturating_add(1);
          }
          CARD_NEO_UPPER_ENERGY => {
@@ -345,7 +550,7 @@ index a203005..90dee89 100644
                  *any_count = any_count.saturating_add(2);
              } else {
                  counts[EnergyType::Colorless.idx()] = counts[EnergyType::Colorless.idx()].saturating_add(1);
-@@ -896,7 +897,8 @@ pub fn query_special_energy(
+@@ -896,7 +936,8 @@ pub fn query_special_energy(
              }
          }
          CARD_IGNITION_ENERGY => {
@@ -355,7 +560,19 @@ index a203005..90dee89 100644
                  3
              } else {
                  1
-@@ -1714,6 +1716,13 @@ pub fn query_prevent_counter_placement(
+@@ -1135,8 +1176,10 @@ pub fn query_ko_prize_delta(state: &GameState, ko_owner: PlayerId, ko_slot: Slot
+         {
+             delta += 1;
+         }
+-        // Briar: Tera attacker, +1 Prize.
++        // Briar: Tera attacker, +1 Prize. Local patch: only during the turn Briar was
++        // played (the last Supporter played stayed recorded in later turns).
+         if attacker_ok
++            && state.players[att as usize].supporter_played_turn == state.turn
+             && state.players[att as usize]
+                 .playing_trainer
+                 .map(|c| state.cards[c as usize].def_id == CARD_BRIAR)
+@@ -1714,6 +1757,13 @@ pub fn query_prevent_counter_placement(
      ) {
          return true;
      }
@@ -369,7 +586,7 @@ index a203005..90dee89 100644
      let Some(top) = get_slot(state, owner, slot).top_card() else {
          return false;
      };
-@@ -2123,3 +2132,23 @@ pub fn on_evolve_global(
+@@ -2123,3 +2173,23 @@ pub fn on_evolve_global(
      }
      handled
  }
@@ -394,10 +611,18 @@ index a203005..90dee89 100644
 +    false
 +}
 diff --git a/sets/src/scripts/sv_extra_trainers.rs b/sets/src/scripts/sv_extra_trainers.rs
-index 3b4ad7b..7e0b1cd 100644
+index 3b4ad7b..cb82b49 100644
 --- a/sets/src/scripts/sv_extra_trainers.rs
 +++ b/sets/src/scripts/sv_extra_trainers.rs
-@@ -2106,10 +2106,13 @@ pub fn use_stadium(state: &mut GameState, player: PlayerId, def_id: CardDefId) -
+@@ -1516,6 +1516,7 @@ pub fn play(state: &mut GameState, player: PlayerId, def_id: CardDefId) -> bool
+                         slot_filter: SlotFilter::ActiveOnly,
+                         allow_done: true,
+                         count_into_last_count: false,
++                        heal_after: 0,
+                     });
+                 }
+                 state.pending.push(PendingStep::ChooseAttachedCard {
+@@ -2106,10 +2107,13 @@ pub fn use_stadium(state: &mut GameState, player: PlayerId, def_id: CardDefId) -
              true
          }
          CARD_ACADEMY_AT_NIGHT => {

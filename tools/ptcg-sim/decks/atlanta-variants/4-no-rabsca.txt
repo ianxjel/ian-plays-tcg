@@ -1,0 +1,32 @@
+# Current list with 2 Grass Energy instead of Rellor and Rabsca.
+# Set codes: CRI is written CHR, as ct-engine spells it.
+# attackers: Hydrapple ex=0.5/2; Teal Mask Ogerpon ex=0.4/3; Tapu Bulu=0.1/4
+Pokémon: 20
+1 Teal Mask Ogerpon ex TWM 25
+3 Teal Mask Ogerpon ex TWM 25
+1 Fezandipiti ex SFA 84
+1 Tapu Bulu SFA 6
+2 Dipplin TWM 170
+2 Chikorita MEG 8
+1 Meowth ex POR 107
+2 Applin TWM 17
+1 Celebi MEG 12
+2 Hydrapple ex SCR 167
+2 Meganium MEG 10
+2 Bayleef MEG 9
+
+Trainer: 25
+4 Bug Catching Set TWM 143
+4 Lillie's Determination MEG 119
+1 Judge POR 76
+1 Unfair Stamp TWM 165
+3 Boss's Orders MEG 114
+3 Forest of Vitality POR 109
+2 Dawn PFL 129
+1 Lana's Aid TWM 155
+1 Night Stretcher ASC 196
+3 Ultra Ball MEG 131
+2 Poké Pad POR 113
+
+Energy: 15
+15 Basic {G} Energy SVE 1

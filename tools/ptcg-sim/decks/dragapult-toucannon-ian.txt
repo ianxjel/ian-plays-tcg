@@ -1,0 +1,35 @@
+# Ian's Dragapult Toucannon (data/decks/dragapult-toucannon-ian.json, the list he sent Dec 20), with prints ct-engine knows:
+# Dreepy/Drakloak ASC 247/248 are TWM 128/129, Dragapult ex PRE 165 is TWM 130, Budew ASC 221 is ASC 16, Fezandipiti ex SFA 92 is SFA 84,
+# Meowth ex POR 121 is POR 107, Crispin PRE 171 is SCR 133, Judge DRI 222 is POR 76, Crushing Hammer UPR 166 is SVI 168, Poffin TWM 223 is TEF 144,
+# Poké Pad POR 113 is POR 81, Rare Candy GRI 165 is MEG 125, Area Zero SCR 174 is SCR 131, plus the usual Lillie's, Boss's Orders, Ultra Ball, Night Stretcher swaps.
+# attackers: Dragapult ex=0.7/2; Toucannon=0.25/1; Moltres=0.05/1
+Pokémon: 20
+4 Dreepy TWM 128
+4 Drakloak TWM 129
+2 Dragapult ex TWM 130
+2 Pikipek PBL 66
+1 Trumbeak PBL 67
+2 Toucannon PBL 94
+2 Budew ASC 16
+1 Moltres PFL 14
+1 Fezandipiti ex SFA 84
+1 Meowth ex POR 107
+
+Trainer: 32
+4 Lillie's Determination MEG 119
+2 Boss's Orders MEG 114
+2 Crispin SCR 133
+1 Judge POR 76
+1 Rosa's Encouragement POR 114
+4 Crushing Hammer SVI 168
+4 Buddy-Buddy Poffin TEF 144
+4 Poké Pad POR 81
+2 Ultra Ball MEG 131
+3 Rare Candy MEG 125
+2 Night Stretcher ASC 196
+1 Unfair Stamp TWM 165
+2 Area Zero Underdepths SCR 131
+
+Energy: 8
+4 Psychic Energy MEE 13
+4 Fire Energy MEE 10

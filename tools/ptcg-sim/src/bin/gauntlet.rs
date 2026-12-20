@@ -1,4 +1,8 @@
-//! gauntlet <my deck.txt> <order.txt> <games per opponent> <threads> [--samples N] [--seed S] [--out file.md]
+//! gauntlet <my deck.txt> <order.txt> <games per opponent> <threads> [--samples N] [--seed S] [--cfg k=v,...] [--total N] [--out file.md]
+//! Each order line is `<id> <share> [deck file]`; the file defaults to <id>.txt next to
+//! the order file. With --total N, games are split across the decks in proportion to their share
+//! (at least the <games per opponent> value, rounded up to an even number), which
+//! gives the share-weighted average the smallest error for N games.
 //! Plays one deck against every list named in order.txt (ids resolve to <same dir>/<id>.txt),
 //! seats alternating, and prints a table plus a share-weighted average.
 
@@ -31,6 +35,7 @@ fn main() {
     let threads: usize = args[4].parse().unwrap();
     let mut pilot = Pilot { samples: 48, ..Pilot::default() };
     let mut base_seed = 1u64;
+    let mut total: Option<usize> = None;
     let mut out: Option<String> = None;
     for i in 0..args.len() {
         match args[i].as_str() {
@@ -38,6 +43,7 @@ fn main() {
             "--seed" => base_seed = args[i + 1].parse().unwrap(),
             "--out" => out = Some(args[i + 1].clone()),
             "--cfg" => pilot.apply_cfg(&args[i + 1]),
+            "--total" => total = Some(args[i + 1].parse::<usize>().unwrap()),
             _ => {}
         }
     }
@@ -50,11 +56,33 @@ fn main() {
         let mut it = line.split_whitespace();
         let id = it.next().unwrap().to_string();
         let share: f64 = it.next().map(|x| x.parse().unwrap()).unwrap_or(1.0);
-        let text = std::fs::read_to_string(dir.join(format!("{id}.txt"))).expect("deck file");
+        // Optional third field: the deck file, relative to the order file (default <id>.txt).
+        let file = it.next().map(|x| x.to_string()).unwrap_or(format!("{id}.txt"));
+        let text = std::fs::read_to_string(dir.join(&file)).unwrap_or_else(|_| panic!("deck file {file}"));
         let deck = parse_ptcgl_decklist(&text).unwrap_or_else(|e| panic!("{id}: {e}"));
         opps.push((id, share, deck, ptcgsim::Plan::from_deck_text(&text)));
     }
-    let jobs: Vec<(usize, usize)> = (0..games).flat_map(|g| (0..opps.len()).map(move |o| (o, g))).collect();
+    let share_sum: f64 = opps.iter().map(|o| o.1).sum();
+    let per_opp: Vec<usize> = opps
+        .iter()
+        .map(|o| match total {
+            Some(n) => {
+                let k = ((n as f64 * o.1 / share_sum).round() as usize).max(games);
+                k + k % 2
+            }
+            None => games,
+        })
+        .collect();
+    let max_n = *per_opp.iter().max().unwrap_or(&games);
+    let mut jobs: Vec<(usize, usize)> = Vec::new();
+    for g in 0..max_n {
+        for (o, &n) in per_opp.iter().enumerate() {
+            if g < n {
+                jobs.push((o, g));
+            }
+        }
+    }
+    let per_opp_note = if total.is_some() { format!("{} games split by share", jobs.len()) } else { format!("{games} games per deck") };
     let jobs = Arc::new(jobs);
     let next = Arc::new(AtomicUsize::new(0));
     let tally = Arc::new(Mutex::new(vec![T::default(); opps.len()]));
@@ -100,19 +128,26 @@ fn main() {
     let t = tally.lock().unwrap().clone();
     let pct = |w: u32, n: u32| if n == 0 { "-".to_string() } else { format!("{:.0}% ({w}/{n})", 100.0 * w as f64 / n as f64) };
     let mut md = String::new();
-    md.push_str(&format!("{} vs the meta: {} games per deck, --samples {}, --seed {}\n\n", args[1], games, pilot.samples, base_seed));
+    md.push_str(&format!("{} vs the meta: {}, --samples {}, --seed {}\n\n", args[1], per_opp_note, pilot.samples, base_seed));
     md.push_str("| Deck | Share | Win | Going first | Going second |\n|---|---|---|---|---|\n");
-    let (mut wsum, mut ssum) = (0.0, 0.0);
+    let (mut wsum, mut ssum, mut var) = (0.0, 0.0, 0.0);
     for (i, (id, share, _, _)) in opps.iter().enumerate() {
         let e = t[i];
         let (w, n) = (e.fw + e.sw, e.fn_ + e.sn);
         md.push_str(&format!("| {id} | {share:.2}% | {} | {} | {} |\n", pct(w, n), pct(e.fw, e.fn_), pct(e.sw, e.sn)));
         if n > 0 {
-            wsum += share * w as f64 / n as f64;
+            let p = w as f64 / n as f64;
+            wsum += share * p;
             ssum += share;
+            // Binomial variance, with a floor so a 0% or 100% row still counts.
+            var += share * share * p.clamp(0.05, 0.95) * (1.0 - p.clamp(0.05, 0.95)) / n as f64;
         }
     }
-    md.push_str(&format!("\nShare-weighted win rate against these decks: {:.1}%\n", 100.0 * wsum / ssum.max(1e-9)));
+    md.push_str(&format!(
+        "\nShare-weighted win rate against these decks: {:.1}% (one standard error: {:.1} points)\n",
+        100.0 * wsum / ssum.max(1e-9),
+        100.0 * var.sqrt() / ssum.max(1e-9)
+    ));
     md.push_str(&format!("Run time: {:.0} s on {} threads\n", t0.elapsed().as_secs_f64(), threads));
     print!("{md}");
     if let Some(p) = out {

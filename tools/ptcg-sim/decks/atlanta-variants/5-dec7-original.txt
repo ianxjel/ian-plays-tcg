@@ -1,0 +1,32 @@
+# Dec 7 original: 15 Grass, 2 Celebi, 1 Dawn, 2 Boss's Orders, 4 Ultra Ball, no Rellor/Rabsca.
+# Set codes: CRI is written CHR, as ct-engine spells it.
+# attackers: Hydrapple ex=0.5/2; Teal Mask Ogerpon ex=0.4/3; Tapu Bulu=0.1/4
+Pokémon: 21
+1 Teal Mask Ogerpon ex TWM 25
+3 Teal Mask Ogerpon ex TWM 25
+1 Fezandipiti ex SFA 84
+1 Tapu Bulu SFA 6
+2 Dipplin TWM 170
+2 Chikorita MEG 8
+1 Meowth ex POR 107
+2 Applin TWM 17
+2 Celebi MEG 12
+2 Hydrapple ex SCR 167
+2 Meganium MEG 10
+2 Bayleef MEG 9
+
+Trainer: 24
+4 Bug Catching Set TWM 143
+4 Lillie's Determination MEG 119
+1 Judge POR 76
+1 Unfair Stamp TWM 165
+2 Boss's Orders MEG 114
+3 Forest of Vitality POR 109
+1 Dawn PFL 129
+1 Lana's Aid TWM 155
+1 Night Stretcher ASC 196
+4 Ultra Ball MEG 131
+2 Poké Pad POR 113
+
+Energy: 15
+15 Basic {G} Energy SVE 1

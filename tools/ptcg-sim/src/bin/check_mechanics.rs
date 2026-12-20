@@ -13,6 +13,12 @@
 //! - Academy at Night (local patch): the player picks the card to put on top.
 //! - Ciphermaniac's Codebreaking (local patch): the two cards stay on top, and are known.
 //! - Kyurem's Trifrost (local patch): three different Pokémon.
+//! - Chesnaught's Needly Armor (local patch): counters on the Attacking Pokémon.
+//! - Briar (local patch): only at 2 prizes, and only on the turn it is played.
+//! - Bug Catching Set (local patch): Grass Pokémon as well as Basic Grass Energy.
+//! - Celebi's Traverse Time (local patch): only Grass Pokémon and Stadiums.
+//! - Hydrapple ex's Ripening Charge (local patch): the Energy can go to any Pokémon.
+//! - Unfair Stamp (local patch): only after a Knock Out in the opponent's last turn; hands become 5 and 2.
 
 use ct_core::action::Action;
 use ct_core::cards::card_def;
@@ -319,4 +325,131 @@ fn main() {
     println!("Academy at Night: {full_choice} of {academy} uses offered every card in hand. Expect all.");
     println!("Ciphermaniac's Codebreaking: {cipher_known} of {cipher} plays left the two chosen cards on top and known. Expect all.");
     println!("Kyurem's Trifrost (through Seek Inspiration): {distinct} of {trifrost} picked three different targets. Expect all.");
+
+    // Needly Armor and Briar, from the Chesnaught test build.
+    let ches = deck("decks/atlanta-variants/7-chesnaught-test-build.txt");
+    let (mut hits, mut hits_g, mut armor_ok, mut briar_plays, mut briar_bad) = (0, 0, 0, 0, 0);
+    games(&ches, &drag, 300, |g, act| {
+        let me = g.acting_player();
+        if me == Some(1) && g.pending.top().is_none() && matches!(Action::decode(act), Some(Action::Attack(_))) && name_at(g, 0, 0) == "Chesnaught" {
+            let grass: u32 = get_slot(g, 0, SlotRef::Active).energies.as_slice().iter()
+                .filter(|&&e| card_def(g.cards[e as usize].def_id).energy_type == ct_core::types::EnergyType::Grass)
+                .map(|&e| ct_core::effect::energy_card_units(g, e) as u32).sum();
+            let before_att = get_slot(g, 1, SlotRef::Active).damage as u32;
+            let before_def = get_slot(g, 0, SlotRef::Active).damage as u32;
+            let mut g2 = g.clone();
+            g2.step_index(act).unwrap();
+            let mut rng = Rng::from_seed(3);
+            let mut k = 0;
+            while !g2.is_over() && g2.pending.top().is_some() && k < 40 {
+                let x = fast_policy(&g2, &mut rng);
+                if x == usize::MAX { break; }
+                g2.step_index(x).unwrap();
+                k += 1;
+            }
+            let damaged = get_slot(&g2, 0, SlotRef::Active).damage as u32 > before_def || name_at(&g2, 0, 0) != "Chesnaught";
+            if damaged && grass > 0 && !g2.is_over() {
+                hits += 1;
+                hits_g += 1;
+                let after_att = get_slot(&g2, 1, SlotRef::Active).damage as u32;
+                // Either the attacker took 30 per Grass unit, or it was Knocked Out by it.
+                // (An attacker that left the Active Spot, like Meowth ex after Tuck Tail, took them with it.)
+                if after_att >= before_att + 30 * grass || get_slot(&g2, 1, SlotRef::Active).is_empty() || name_at(&g2, 1, 0) != name_at(g, 1, 0) || g2.players[0].prizes_left() < g.players[0].prizes_left() {
+                    armor_ok += 1;
+                } else if std::env::var("DEBUG_ARMOR").is_ok() {
+                    eprintln!("armor miss: {} grass {grass} att {} -> {} def {} -> {} | {} vs {}", describe(g, act), before_att, after_att, before_def, get_slot(&g2, 0, SlotRef::Active).damage, name_at(g, 1, 0), name_at(&g2, 1, 0));
+                }
+            }
+        }
+        if me == Some(0) && g.pending.top().is_none() && matches!(Action::decode(act), Some(Action::SelectHand(_))) && describe(g, act) == "Play Briar" {
+            briar_plays += 1;
+            if g.players[1].prizes_left() != 2 {
+                briar_bad += 1;
+            }
+        }
+    });
+    let _ = hits_g;
+    println!("Chesnaught: {armor_ok} of {hits} attacks that damaged an Active Chesnaught with Grass attached put the counters back. Expect all.");
+    println!("Briar: played {briar_plays} times, {briar_bad} of them when the opponent didn't have exactly 2 prizes. Expect 0.");
+
+    // Bug Catching Set, Traverse Time and Ripening Charge in Ian's current list.
+    let (mut bcs, mut bcs_poke, mut tt, mut tt_bad, mut rc, mut rc_bench) = (0, 0, 0, 0, 0, 0);
+    let (mut stamps, mut stamp_bad, mut stamp_hands) = (0, 0, 0);
+    games(&ian, &drag, 300, |g, act| {
+        if g.acting_player() != Some(0) || g.pending.top().is_some() {
+            return;
+        }
+        let label = describe(g, act);
+        let mut g2 = g.clone();
+        if label == "Play Bug Catching Set" {
+            let n = g.players[0].deck.len();
+            let top7_poke = g.players[0].deck.as_slice()[n.saturating_sub(7)..].iter().any(|&c| {
+                let d = card_def(g.cards[c as usize].def_id);
+                d.kind == CardKind::Pokemon && d.energy_type == ct_core::types::EnergyType::Grass
+            });
+            if !top7_poke { return; }
+            bcs += 1;
+            g2.step_index(act).unwrap();
+            let mask = g2.legal_mask();
+            let offered = (0..mask.len()).filter(|&i| mask[i]).any(|i| {
+                let l = describe(&g2, i);
+                ["Ogerpon", "Chikorita", "Applin", "Celebi", "Tapu Bulu", "Rellor", "Bayleef", "Meganium", "Dipplin", "Hydrapple", "Rabsca"].iter().any(|n| l.contains(n))
+            });
+            if offered { bcs_poke += 1; }
+        }
+        let mask0 = g.legal_mask();
+        let tt_act = (0..mask0.len()).find(|&i| mask0[i] && matches!(Action::decode(i), Some(Action::Attack(_))) && describe(g, i).starts_with("Use Traverse Time"));
+        if let (Some(ta), true) = (tt_act, tt < 300) {
+            let mut g2 = g.clone();
+            tt += 1;
+            g2.step_index(ta).unwrap();
+            let mask = g2.legal_mask();
+            for i in 0..mask.len() {
+                if !mask[i] { continue; }
+                if let Some(Action::SelectDeck(d)) = Action::decode(i) {
+                    let c = g2.players[0].deck.as_slice()[d as usize];
+                    let def = card_def(g2.cards[c as usize].def_id);
+                    let ok = (def.kind == CardKind::Pokemon && def.energy_type == ct_core::types::EnergyType::Grass)
+                        || (def.kind == CardKind::Trainer && def.trainer_kind == Some(ct_core::types::TrainerKind::Stadium));
+                    if !ok { tt_bad += 1; break; }
+                }
+            }
+        }
+        if label == "Play Unfair Stamp" {
+            stamps += 1;
+            if !(g.players[0].last_ko_turn != 0 && g.players[0].last_ko_turn + 1 == g.turn) {
+                stamp_bad += 1;
+            }
+            let mut g3 = g.clone();
+            g3.step_index(act).unwrap();
+            let mut k = 0;
+            let mut r = Rng::from_seed(1);
+            while g3.pending.top().is_some() && k < 10 {
+                let x = fast_policy(&g3, &mut r);
+                if x == usize::MAX { break; }
+                g3.step_index(x).unwrap();
+                k += 1;
+            }
+            if g3.players[0].hand.len() == 5.min(g3.players[0].hand.len() + g3.players[0].deck.len()) && g3.players[1].hand.len() == 2 {
+                stamp_hands += 1;
+            }
+        }
+        let mut g2 = g.clone();
+        if label == "Use Hydrapple ex's ability" && g.players[0].bench_count() > 0 {
+            rc += 1;
+            g2.step_index(act).unwrap();
+            let mask = g2.legal_mask();
+            if let Some(h) = (0..mask.len()).find(|&i| mask[i] && matches!(Action::decode(i), Some(Action::SelectHand(_)))) {
+                g2.step_index(h).unwrap();
+                let m2 = g2.legal_mask();
+                if (0..m2.len()).any(|i| m2[i] && matches!(Action::decode(i), Some(Action::SelectSlot(s)) if s > 0)) {
+                    rc_bench += 1;
+                }
+            }
+        }
+    });
+    println!("Bug Catching Set: offered a Grass Pokémon in {bcs_poke} of {bcs} plays with one in the top 7. Expect all.");
+    println!("Celebi's Traverse Time: {tt_bad} of {tt} uses offered a card that isn't a Grass Pokémon or a Stadium. Expect 0.");
+    println!("Unfair Stamp: played {stamps} times, {stamp_bad} without a Knock Out in the opponent's last turn; hands were 5 and 2 after {stamp_hands}. Expect 0 and all.");
+    println!("Hydrapple ex's Ripening Charge: could attach to the Bench in {rc_bench} of {rc} uses with a Benched Pokémon. Expect all.");
 }
