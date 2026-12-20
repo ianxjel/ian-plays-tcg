@@ -1,6 +1,7 @@
 # Current Atlanta 60 (Dec 18): 3 Boss's Orders, 1 Celebi, 2 Dawn, Rellor/Rabsca, 13 Grass.
 # Set codes: CRI is written CHR, as ct-engine spells it.
 # attackers: Hydrapple ex=0.5/2; Teal Mask Ogerpon ex=0.4/3; Tapu Bulu=0.1/4
+# support: Rabsca=30; Rellor=12
 Pokémon: 22
 1 Teal Mask Ogerpon ex TWM 25
 3 Teal Mask Ogerpon ex TWM 25

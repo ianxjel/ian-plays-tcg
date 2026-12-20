@@ -1,4 +1,5 @@
 # attackers: Hydrapple ex=0.5/2; Teal Mask Ogerpon ex=0.4/3; Tapu Bulu=0.1/4
+# support: Rabsca=30; Rellor=12
 Pokémon: 23
 1 Teal Mask Ogerpon ex TWM 25
 3 Teal Mask Ogerpon ex TWM 25
