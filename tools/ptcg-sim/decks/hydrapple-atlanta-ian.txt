@@ -1,0 +1,31 @@
+Pokémon: 23
+1 Teal Mask Ogerpon ex TWM 25
+3 Teal Mask Ogerpon ex TWM 25
+1 Fezandipiti ex SFA 84
+1 Tapu Bulu SFA 6
+1 Rellor TEF 23
+1 Rabsca TEF 24
+2 Dipplin TWM 170
+2 Chikorita MEG 8
+1 Meowth ex POR 107
+2 Applin TWM 17
+1 Celebi MEG 12
+2 Hydrapple ex SCR 167
+2 Meganium MEG 10
+2 Bayleef MEG 9
+
+Trainer: 24
+4 Bug Catching Set TWM 143
+4 Lillie's Determination MEG 119
+1 Judge POR 76
+1 Unfair Stamp TWM 165
+3 Boss's Orders MEG 114
+3 Forest of Vitality POR 109
+2 Dawn PFL 129
+1 Lana's Aid TWM 155
+1 Night Stretcher ASC 196
+3 Ultra Ball MEG 131
+2 Poké Pad POR 113
+
+Energy: 13
+13 Basic {G} Energy SVE 1

@@ -131,6 +131,10 @@ Each simulated game is a race to six prizes between two deck models. Your deck c
 
 It's a model, not the real game. Checked against real Limitless matchups between the top 10 decks, it picks the favored side about 4 times in 5 but is still off by around 7 points on average, so its raw numbers are pulled about two-thirds of the way toward 50% before they're shown (the exact factor is in `data/sim-calibration.json`). The real-data columns are the score; the sim is for understanding why.
 
+### Full-game simulator (separate tool)
+
+`tools/ptcg-sim/` plays whole games card by card on [ct-engine](https://github.com/chenxiao-guan/ct-engine), an MIT-licensed Rust rules engine. A look-ahead pilot plays both decks without seeing hidden cards. The site doesn't use it. Run `tools/ptcg-sim/setup.sh` once, then for example `./target/release/run decks/hydrapple-atlanta-ian.txt decks/dragapult-owyn-laic.txt 400 2 --samples 48` from that folder. Its README covers the pilot, the deck files and the local patch that adds Meganium's Wild Growth, which ct-engine is missing.
+
 ## Sources
 
 - Limitless: https://limitlesstcg.com and https://play.limitlesstcg.com

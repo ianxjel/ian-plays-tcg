@@ -1,0 +1,155 @@
+diff --git a/core/src/effect.rs b/core/src/effect.rs
+index bef84f5..576efd8 100644
+--- a/core/src/effect.rs
++++ b/core/src/effect.rs
+@@ -5,7 +5,7 @@ use crate::cards::{
+ use crate::pending::{CardFilter, SlotFilter};
+ use crate::state::{GameState, ModifierKind, PokemonSlot};
+ use crate::types::{
+-    CardDefId, CardFlags, CardKind, DEFAULT_BENCH_LIMIT, EnergyType, EventMask, MAX_BENCH,
++    CardDefId, CardFlags, CardInstId, CardKind, DEFAULT_BENCH_LIMIT, EnergyType, EventMask, MAX_BENCH,
+     PlayerId, SlotRef, Stage, TrainerKind, ZoneMask, opponent,
+ };
+ 
+@@ -258,11 +258,19 @@ pub fn query_provided_energy_ext(
+ ) -> ([u8; EnergyType::COUNT], u8) {
+     let mut counts = [0u8; EnergyType::COUNT];
+     let mut any_count = 0u8;
++    // Local patch: Meganium (MEG 10) Wild Growth — each Basic {G} provides {G}{G}.
++    let wg = slot
++        .energies
++        .as_slice()
++        .first()
++        .map(|&c| wild_growth_active(state, state.cards[c as usize].owner))
++        .unwrap_or(false);
+     for &inst_id in slot.energies.as_slice() {
+         let def = card_def(state.cards[inst_id as usize].def_id);
+         if def.kind == CardKind::Energy {
+             if def.flags.contains(CardFlags::IS_BASIC_ENERGY) {
+-                counts[def.energy_type.idx()] = counts[def.energy_type.idx()].saturating_add(1);
++                let units = if wg && def.energy_type == EnergyType::Grass { 2 } else { 1 };
++                counts[def.energy_type.idx()] = counts[def.energy_type.idx()].saturating_add(units);
+             } else if let Some(hooks) = script_hooks() {
+                 (hooks.query_special_energy)(state, slot, def.id, &mut counts, &mut any_count);
+             } else {
+@@ -652,3 +660,45 @@ pub fn is_slot_cannot_attack(state: &GameState, player: PlayerId) -> bool {
+ pub fn opponent_of(player: PlayerId) -> PlayerId {
+     opponent(player)
+ }
++
++
++// ---------------------------------------------------------------------------
++// Local patch: Meganium (MEG 10, def 2380) Wild Growth.
++// "Each Basic {G} Energy attached to all of your Pokémon provides {G}{G} Energy.
++//  The effect of Wild Growth doesn't stack."
++// ---------------------------------------------------------------------------
++pub const MEGANIUM_WILD_GROWTH_DEF: CardDefId = 2380;
++
++pub fn wild_growth_active(state: &GameState, player: PlayerId) -> bool {
++    for i in 0..crate::types::MAX_SLOTS {
++        let sr = SlotRef::from_index(i).unwrap();
++        let slot = get_slot(state, player, sr);
++        if let Some(top) = slot.top_card() {
++            if state.cards[top as usize].def_id == MEGANIUM_WILD_GROWTH_DEF
++                && !query_ability_locked(state, player, sr)
++            {
++                return true;
++            }
++        }
++    }
++    false
++}
++
++/// Energy units one attached Energy card provides (2 for Basic {G} under Wild Growth).
++pub fn energy_card_units(state: &GameState, inst: CardInstId) -> u16 {
++    let def = card_def(state.cards[inst as usize].def_id);
++    if def.kind == CardKind::Energy
++        && def.flags.contains(CardFlags::IS_BASIC_ENERGY)
++        && def.energy_type == EnergyType::Grass
++        && wild_growth_active(state, state.cards[inst as usize].owner)
++    {
++        2
++    } else {
++        1
++    }
++}
++
++/// Total Energy units attached to a slot.
++pub fn slot_energy_units(state: &GameState, slot: &PokemonSlot) -> u16 {
++    slot.energies.as_slice().iter().map(|&c| energy_card_units(state, c)).sum()
++}
+diff --git a/core/src/engine.rs b/core/src/engine.rs
+index b862301..7c61575 100644
+--- a/core/src/engine.rs
++++ b/core/src/engine.rs
+@@ -1438,7 +1438,7 @@ impl GameState {
+             && !is_slot_cannot_retreat(self, p)
+         {
+             let retreat_cost = query_retreat_cost(self, p);
+-            if pl.active.energies.len() >= retreat_cost as usize {
++            if crate::effect::slot_energy_units(self, &pl.active) >= retreat_cost as u16 {
+                 for b in 0..MAX_BENCH {
+                     if !pl.bench[b].is_empty() {
+                         mask[Action::RetreatToBench(b as u8).encode()] = true;
+@@ -4257,19 +4257,26 @@ impl GameState {
+                 },
+                 Action::SelectActiveEnergy(e_idx),
+             ) => {
++                let units = self.players[player as usize]
++                    .active
++                    .energies
++                    .get(e_idx as usize)
++                    .map(|c| crate::effect::energy_card_units(self, c))
++                    .unwrap_or(1)
++                    .min(255) as u8;
+                 let card = self.players[player as usize]
+                     .active
+                     .energies
+                     .remove_at(e_idx as usize)
+                     .ok_or("bad energy idx")?;
+                 self.players[player as usize].discard.push(card);
+-                if remaining <= 1 {
++                if remaining <= units {
+                     self.pending.pop();
+                     self.complete_retreat_swap(player, bench_idx);
+                 } else if let Some(PendingStep::DiscardRetreatEnergy { remaining: r, .. }) =
+                     self.pending.top_mut()
+                 {
+-                    *r -= 1;
++                    *r -= units;
+                 }
+                 Ok(())
+             }
+diff --git a/sets/src/scripts/pokemon_b.rs b/sets/src/scripts/pokemon_b.rs
+index 5196c8c..f638827 100644
+--- a/sets/src/scripts/pokemon_b.rs
++++ b/sets/src/scripts/pokemon_b.rs
+@@ -4592,7 +4592,11 @@ pub fn execute_attack(
+         }
+         // 1400 Hydrapple ex — Syrup Storm: 30 + 30 per {G} Energy on own Pokémon
+         (1400, 0) => {
+-            let n = count_all_own_energy_of_type(state, attacker, EnergyType::Grass);
++            let mut n = count_all_own_energy_of_type(state, attacker, EnergyType::Grass);
++            // Local patch: Wild Growth — each Basic {G} provides {G}{G}.
++            if ct_core::effect::wild_growth_active(state, attacker) {
++                n = n.saturating_mul(2);
++            }
+             state.deal_active_damage(attacker, 30u16.saturating_add(n.saturating_mul(30)));
+             true
+         }
+diff --git a/sets/src/standard.rs b/sets/src/standard.rs
+index e2e0726..40f3eff 100644
+--- a/sets/src/standard.rs
++++ b/sets/src/standard.rs
+@@ -790,8 +790,9 @@ fn execute_attack(
+         }
+         (CARD_TEAL_MASK_OGERPON_EX_TWM, 0) => {
+             // Myriad Leaf Shower: 30 + 30 for each Energy attached to both Active Pokémon
+-            let total_e = state.players[attacker as usize].active.energies.len()
+-                + state.players[defender as usize].active.energies.len();
++            // Local patch: count Energy provided (Wild Growth makes Basic {G} count twice).
++            let total_e = ct_core::effect::slot_energy_units(state, &state.players[attacker as usize].active)
++                + ct_core::effect::slot_energy_units(state, &state.players[defender as usize].active);
+             let dmg = 30u16.saturating_add((total_e as u16) * 30);
+             state.deal_active_damage(attacker, dmg);
+             true
