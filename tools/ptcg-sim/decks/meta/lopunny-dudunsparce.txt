@@ -1,0 +1,27 @@
+# lopunny-dudunsparce: delulurick, 1st of 70 at Circuito TCG #7 (online) — https://play.limitlesstcg.com/tournament/6af435bf00d53a11f5b90fd1/player/delulurick/decklist (from data/guides/lopunny-dudunsparce.md)
+# Set codes: CRI is written CHR and 30C is written 30TH, as ct-engine spells them.
+Pokémon: 19
+4 Dunsparce TEF 128
+3 Dudunsparce TEF 129
+1 Dudunsparce ex JTG 121
+2 Buneary PFL 83
+2 Mega Lopunny ex PFL 84
+2 Snorunt ASC 46
+2 Mega Froslass ex ASC 47
+2 Fan Rotom SCR 118
+1 Psyduck ASC 39
+Trainer: 34
+4 Hilda WHT 84
+4 Lillie's Determination MEG 119
+3 Boss's Orders MEG 114
+3 Wally's Compassion MEG 132
+4 Buddy-Buddy Poffin TEF 144
+4 Poké Pad POR 81
+3 Ultra Ball MEG 131
+3 Pokégear 3.0 SVI 186
+2 Air Balloon ASC 181
+1 Hero's Cape TEF 152
+3 Battle Cage PFL 85
+Energy: 7
+4 Mist Energy TEF 161
+3 Bubbly Water Energy CHR 84

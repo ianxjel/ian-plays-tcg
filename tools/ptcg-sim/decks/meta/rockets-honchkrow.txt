@@ -1,0 +1,24 @@
+# rockets-honchkrow: Michel Eugenio, 32nd at LAIC 2026–27 — https://limitlesstcg.com/decks/list/31381 (from data/guides/rockets-honchkrow.md)
+Pokémon: 12
+4 Team Rocket's Murkrow DRI 127
+3 Team Rocket's Honchkrow ASC 127
+2 Team Rocket's Porygon DRI 153
+1 Team Rocket's Porygon2 DRI 154
+2 Team Rocket's Articuno DRI 51
+Trainer: 40
+4 Team Rocket's Ariana DRI 171
+4 Team Rocket's Archer DRI 170
+4 Team Rocket's Petrel DRI 176
+4 Team Rocket's Giovanni DRI 174
+4 Team Rocket's Proton DRI 177
+1 Aarune DLR 89
+4 Team Rocket's Transceiver DRI 178
+4 Poké Pad POR 81
+4 Roto-Stick PRE 127
+2 Night Stretcher ASC 196
+1 Miracle Headset SSP 183
+1 Lucky Helmet TWM 158
+3 Team Rocket's Factory DRI 173
+Energy: 8
+4 Team Rocket's Energy DRI 182
+4 Ignition Energy WHT 86

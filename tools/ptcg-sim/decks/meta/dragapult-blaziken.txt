@@ -1,0 +1,29 @@
+# dragapult-blaziken: CornDog_XX, 1st of 105 at SEASAC League Challenge #24 (online) — https://play.limitlesstcg.com/tournament/6aeeb490c931f53978d954e2/player/corndog_xx/decklist (from data/guides/dragapult-blaziken.md)
+Pokémon: 21
+4 Dreepy TWM 128
+4 Drakloak TWM 129
+2 Dragapult ex TWM 130
+2 Torchic DRI 40
+1 Combusken DRI 41
+2 Blaziken ex JTG 24
+2 Munkidori TWM 95
+1 Budew ASC 16
+1 Fezandipiti ex ASC 142
+1 Meowth ex POR 62
+1 Chi-Yu TWM 39
+Trainer: 31
+4 Lillie's Determination MEG 119
+3 Boss's Orders MEG 114
+2 Crispin SCR 133
+2 Judge POR 76
+4 Poké Pad POR 81
+4 Buddy-Buddy Poffin TEF 144
+4 Ultra Ball MEG 131
+2 Rare Candy MEG 125
+2 Night Stretcher ASC 196
+1 Unfair Stamp TWM 165
+3 Team Rocket's Watchtower DRI 180
+Energy: 8
+3 Psychic Energy MEE 13
+3 Fire Energy MEE 10
+2 Darkness Energy MEE 15

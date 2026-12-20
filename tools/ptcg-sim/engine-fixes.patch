@@ -120,6 +120,42 @@ index b862301..7c61575 100644
                  }
                  Ok(())
              }
+diff --git a/sets/src/scripts/mod.rs b/sets/src/scripts/mod.rs
+index 6bde79e..1298c75 100644
+--- a/sets/src/scripts/mod.rs
++++ b/sets/src/scripts/mod.rs
+@@ -300,6 +300,31 @@ pub fn query_incoming_damage(
+     target_slot: SlotRef,
+     damage: u16,
+ ) -> Option<u16> {
++    // Local patch: Crustle (DRI 12) Mysterious Rock Inn — no damage from attacks by
++    // the opponent's Pokémon ex.
++    if attacker != target_owner {
++        if let Some(top) = ct_core::effect::get_slot(state, target_owner, target_slot).top_card() {
++            if state.cards[top as usize].def_id == 1938
++                && !ct_core::effect::query_ability_locked(state, target_owner, target_slot)
++            {
++                if let Some(a) = state.players[attacker as usize].active.top_card() {
++                    if ct_core::cards::card_def(state.cards[a as usize].def_id)
++                        .flags
++                        .contains(ct_core::types::CardFlags::IS_EX)
++                    {
++                        return None;
++                    }
++                }
++            }
++        }
++    }
++    // Local patch: Rabsca (TEF 24) Spherical Shield — no attack damage to the Bench.
++    if matches!(target_slot, SlotRef::Bench(_))
++        && attacker != target_owner
++        && special_mechanics::rabsca_shield_active(state, target_owner)
++    {
++        return None;
++    }
+     let d = special_mechanics::query_incoming_damage(state, attacker, target_owner, target_slot, damage)?;
+     let d = sv_extra_trainers::query_incoming_damage(state, attacker, target_owner, target_slot, d)?;
+     mega_trainers::query_incoming_damage(state, attacker, target_owner, target_slot, d)
 diff --git a/sets/src/scripts/pokemon_b.rs b/sets/src/scripts/pokemon_b.rs
 index 5196c8c..f638827 100644
 --- a/sets/src/scripts/pokemon_b.rs
@@ -137,11 +173,90 @@ index 5196c8c..f638827 100644
              state.deal_active_damage(attacker, 30u16.saturating_add(n.saturating_mul(30)));
              true
          }
+diff --git a/sets/src/scripts/special_mechanics.rs b/sets/src/scripts/special_mechanics.rs
+index a203005..e93e7ff 100644
+--- a/sets/src/scripts/special_mechanics.rs
++++ b/sets/src/scripts/special_mechanics.rs
+@@ -1714,6 +1714,13 @@ pub fn query_prevent_counter_placement(
+     ) {
+         return true;
+     }
++    // Local patch: Rabsca (TEF 24) Spherical Shield blocks counters from the opponent's attacks.
++    if rabsca_shield_active(state, owner)
++        && state.phase == ct_core::state::GamePhase::Attack
++        && state.last_attacker == Some(1 - owner)
++    {
++        return true;
++    }
+     let Some(top) = get_slot(state, owner, slot).top_card() else {
+         return false;
+     };
+@@ -2123,3 +2130,23 @@ pub fn on_evolve_global(
+     }
+     handled
+ }
++
++
++// ---------------------------------------------------------------------------
++// Local patch: Rabsca (TEF 24, def 1020) Spherical Shield.
++// "Prevent all damage from and effects of attacks from your opponent's Pokémon
++//  done to your Benched Pokémon."
++// ---------------------------------------------------------------------------
++pub const CARD_RABSCA_TEF: CardDefId = 1020;
++
++pub fn rabsca_shield_active(state: &GameState, owner: PlayerId) -> bool {
++    for i in 0..9usize {
++        let sr = SlotRef::from_index(i).unwrap();
++        if let Some(top) = get_slot(state, owner, sr).top_card() {
++            if state.cards[top as usize].def_id == CARD_RABSCA_TEF && !query_ability_locked(state, owner, sr) {
++                return true;
++            }
++        }
++    }
++    false
++}
 diff --git a/sets/src/standard.rs b/sets/src/standard.rs
-index e2e0726..40f3eff 100644
+index e2e0726..a31d45e 100644
 --- a/sets/src/standard.rs
 +++ b/sets/src/standard.rs
-@@ -790,8 +790,9 @@ fn execute_attack(
+@@ -324,6 +324,22 @@ fn player_has_tera_in_play(state: &GameState, player: PlayerId) -> bool {
+     })
+ }
+ 
++/// Local patch: (Basic name_id, Stage 1 name_id) pairs that form an evolution line.
++fn rare_candy_lines() -> &'static std::collections::HashSet<(u16, u16)> {
++    static LINES: std::sync::OnceLock<std::collections::HashSet<(u16, u16)>> = std::sync::OnceLock::new();
++    LINES.get_or_init(|| {
++        let mut set = std::collections::HashSet::new();
++        for d in ct_core::cards::all_card_defs() {
++            if d.stage == Stage::Stage1 {
++                if let Some(b) = d.evolves_from {
++                    set.insert((b, d.name_id));
++                }
++            }
++        }
++        set
++    })
++}
++
+ fn hook_can_rare_candy_evolve(_state: &GameState, basic_def: CardDefId, stage2_def: CardDefId) -> bool {
+     let b_name = card_def(basic_def).name_id;
+     let s2 = card_def(stage2_def);
+@@ -331,6 +347,13 @@ fn hook_can_rare_candy_evolve(_state: &GameState, basic_def: CardDefId, stage2_d
+         return false;
+     }
+     // Zero-string matching via static name_id evolution lines for meta Stage 2s
++    // Local patch: accept any real Basic -> Stage 1 -> Stage 2 line, not only the
++    // five hard-coded meta lines below (Alakazam, Garchomp and others need it).
++    if let Some(s1_name) = s2.evolves_from {
++        if rare_candy_lines().contains(&(b_name, s1_name)) {
++            return true;
++        }
++    }
+     let b_char = card_def(CARD_CHARMANDER_OBF).name_id;
+     let b_pidg = card_def(CARD_PIDGEY_OBF).name_id;
+     let b_dusk = card_def(CARD_DUSKULL_SFA).name_id;
+@@ -790,8 +813,9 @@ fn execute_attack(
          }
          (CARD_TEAL_MASK_OGERPON_EX_TWM, 0) => {
              // Myriad Leaf Shower: 30 + 30 for each Energy attached to both Active Pokémon
