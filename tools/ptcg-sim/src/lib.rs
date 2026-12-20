@@ -597,3 +597,66 @@ pub fn board_line(s: &GameState, p: PlayerId) -> String {
         parts.join(", ")
     )
 }
+
+// ---------------------------------------------------------------------------
+// Playing whole games.
+// ---------------------------------------------------------------------------
+
+pub struct GameResult {
+    /// Some(true) if deck A won, Some(false) if it lost, None for a draw.
+    pub a_won: Option<bool>,
+    pub a_first: bool,
+    pub turns: u16,
+    pub decisions: u64,
+}
+
+/// Play one game: deck A in seat `a_seat` piloted by `pa`, deck B by `pb`.
+pub fn play_game(
+    a: [ct_core::types::CardDefId; 60],
+    b: [ct_core::types::CardDefId; 60],
+    seed: u64,
+    a_seat: u8,
+    pa: &Pilot,
+    pb: &Pilot,
+    log: bool,
+) -> GameResult {
+    let (d0, d1) = if a_seat == 0 { (a, b) } else { (b, a) };
+    let mut g = GameState::new(d0, d1, seed);
+    let mut rng = Rng::from_seed(seed ^ 0x5151_7272);
+    let mut decisions = 0u64;
+    let mut last_turn = u16::MAX;
+    let mut guard = 0;
+    while !g.is_over() && guard < 5000 {
+        if log && g.turn != last_turn {
+            last_turn = g.turn;
+            println!("--- turn {} (P{} to act; deck A is P{})", g.turn, g.active_player, a_seat);
+            println!("  {}", board_line(&g, 0));
+            println!("  {}", board_line(&g, 1));
+        }
+        let Some(actor) = g.acting_player() else { break };
+        let pilot = if actor == a_seat { pa } else { pb };
+        let d = pilot.choose(&g, &mut rng);
+        if log {
+            if d.n_cand > 1 {
+                println!("  P{actor}: {}  [{} options, score {:.0}]", describe(&g, d.action), d.n_cand, d.best);
+            } else {
+                println!("  P{actor}: {}", describe(&g, d.action));
+            }
+        }
+        if g.step_index(d.action).is_err() {
+            break;
+        }
+        decisions += 1;
+        guard += 1;
+    }
+    let a_won = match g.winner {
+        Some(GameOutcome::Winner(p)) => Some(p == a_seat),
+        _ => None,
+    };
+    if log {
+        println!("=== result: {:?} (A went first: {}) turn {}", a_won, g.first_player == a_seat, g.turn);
+        println!("  {}", board_line(&g, 0));
+        println!("  {}", board_line(&g, 1));
+    }
+    GameResult { a_won, a_first: g.first_player == a_seat, turns: g.turn, decisions }
+}

@@ -1,0 +1,27 @@
+# dhelmise: the list Victória Bechara took to 45th at LAIC 2026–27 — https://limitlesstcg.com/decks/list/30856 (from data/guides/dhelmise.md)
+# Set codes: CRI is written CHR and 30C is written 30TH, as ct-engine spells them.
+Pokémon: 26
+4 Poltchageist PBL 5
+2 Sinistcha PBL 6
+4 Dhelmise PBL 39
+3 Shuppet PBL 33
+4 Banette PBL 34
+2 Dunsparce JTG 120
+2 Dudunsparce TEF 129
+1 Dudunsparce ex JTG 121
+2 Lillie's Clefairy ex JTG 56
+1 Bloodmoon Ursaluna ex TWM 141
+1 Latias ex SSP 76
+Trainer: 27
+4 Gwynn PBL 78
+4 Lillie's Determination MEG 119
+3 Boss's Orders MEG 114
+2 Explorer's Guidance TEF 147
+4 Ultra Ball MEG 131
+4 Poké Pad POR 81
+3 Night Stretcher ASC 196
+3 Prism Tower CHR 80
+Energy: 7
+4 Telepathic Psychic Energy POR 88
+2 Psychic Energy MEE 13
+1 Legacy Energy TWM 167

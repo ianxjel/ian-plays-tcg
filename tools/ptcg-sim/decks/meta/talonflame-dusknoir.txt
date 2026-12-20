@@ -1,0 +1,30 @@
+# talonflame-dusknoir: Damian Fernandez Urroz, 2nd at LAIC 2026–27 — https://limitlesstcg.com/decks/list/31360 (from data/guides/talonflame-dusknoir.md)
+# Set codes: CRI is written CHR and 30C is written 30TH, as ct-engine spells them.
+Pokémon: 23
+4 Duskull PRE 35
+3 Dusclops PRE 36
+3 Dusknoir PRE 37
+4 Mega Kangaskhan ex MEG 104
+3 Talonflame ex DLR 88
+2 Latias ex SSP 76
+2 Meowth ex POR 62
+1 Fezandipiti ex ASC 142
+1 Bloodmoon Ursaluna ex TWM 141
+Trainer: 32
+3 Lillie's Determination MEG 119
+3 Hilda WHT 84
+3 Boss's Orders MEG 114
+2 Black Belt's Training JTG 143
+1 Judge POR 76
+1 Dawn PFL 87
+4 Dusk Ball SSP 175
+4 Ultra Ball MEG 131
+3 Rare Candy MEG 125
+2 Buddy-Buddy Poffin TEF 144
+2 Special Red Card CHR 82
+1 Night Stretcher ASC 196
+1 Switch MEG 130
+2 Jamming Tower TWM 153
+Energy: 5
+4 Ignition Energy WHT 86
+1 Neo Upper Energy TEF 162

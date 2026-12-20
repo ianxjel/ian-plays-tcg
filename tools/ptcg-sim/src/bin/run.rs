@@ -6,11 +6,8 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Instant;
 
-use ct_core::rng::Rng;
-use ct_core::state::{GameOutcome, GameState};
-use ct_core::types::CardDefId;
 use ct_sets::{init_standard, parse_ptcgl_decklist};
-use ptcgsim::{board_line, describe, Pilot};
+use ptcgsim::Pilot;
 
 #[derive(Default, Clone, Copy, Debug)]
 struct Tally {
@@ -21,53 +18,6 @@ struct Tally {
     draws: u32,
     turns: u64,
     decisions: u64,
-}
-
-fn play(
-    a: [CardDefId; 60],
-    b: [CardDefId; 60],
-    seed: u64,
-    a_seat: u8,
-    pa: &Pilot,
-    pb: &Pilot,
-    log: bool,
-) -> (Option<bool>, bool, u16, u64) {
-    let (d0, d1) = if a_seat == 0 { (a, b) } else { (b, a) };
-    let mut g = GameState::new(d0, d1, seed);
-    let mut rng = Rng::from_seed(seed ^ 0x5151_7272);
-    let mut decisions = 0u64;
-    let mut last_turn = u16::MAX;
-    let mut guard = 0;
-    while !g.is_over() && guard < 5000 {
-        if log && g.turn != last_turn {
-            last_turn = g.turn;
-            println!("--- turn {} (P{} to act; deck A is P{})", g.turn, g.active_player, a_seat);
-            println!("  {}", board_line(&g, 0));
-            println!("  {}", board_line(&g, 1));
-        }
-        let actor = g.acting_player().unwrap();
-        let pilot = if actor == a_seat { pa } else { pb };
-        let d = pilot.choose(&g, &mut rng);
-        if log && d.n_cand > 1 || log && guard < 3 {
-            println!("  P{actor}: {}  [{} options, score {:.0}]", describe(&g, d.action), d.n_cand, d.best);
-        } else if log {
-            println!("  P{actor}: {}", describe(&g, d.action));
-        }
-        g.step_index(d.action).expect("legal");
-        decisions += 1;
-        guard += 1;
-    }
-    let a_first = g.first_player == a_seat;
-    let res = match g.winner {
-        Some(GameOutcome::Winner(p)) => Some(p == a_seat),
-        _ => None,
-    };
-    if log {
-        println!("=== result: {:?} (A went first: {a_first}) turn {}", res, g.turn);
-        println!("  {}", board_line(&g, 0));
-        println!("  {}", board_line(&g, 1));
-    }
-    (res, a_first, g.turn, decisions)
 }
 
 fn main() {
@@ -120,7 +70,8 @@ fn main() {
             }
             let seed = base_seed.wrapping_mul(1_000_003).wrapping_add(i as u64 * 7919);
             let seat = (i % 2) as u8;
-            let (res, a_first, turns, dec) = play(deck_a, deck_b, seed, seat, &pilot, &pilot_b, log);
+            let r = ptcgsim::play_game(deck_a, deck_b, seed, seat, &pilot, &pilot_b, log);
+            let (res, a_first, turns, dec) = (r.a_won, r.a_first, r.turns, r.decisions);
             let mut t = tally.lock().unwrap();
             match (res, a_first) {
                 (Some(w), true) => {
