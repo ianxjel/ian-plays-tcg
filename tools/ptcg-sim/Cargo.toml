@@ -1,0 +1,21 @@
+[package]
+name = "ptcg-sim"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+name = "ptcgsim"
+path = "src/lib.rs"
+
+[dependencies]
+# ct-engine (MIT, https://github.com/chenxiao-guan/ct-engine), cloned and patched by setup.sh.
+ct-core = { path = "ct-engine/core" }
+ct-sets = { path = "ct-engine/sets" }
+
+# Same settings as ct-engine's workspace. Without them the generated card table
+# takes over ten minutes to compile.
+[profile.release]
+lto = "thin"
+codegen-units = 1
+opt-level = 3

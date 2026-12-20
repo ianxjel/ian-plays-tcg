@@ -32,6 +32,10 @@ Ian's decks can have a printable matchup cheat sheet: `data/cheatsheets/<deck id
 - Win rates, games and rank come from the meta file; don't write them in the notes.
 - When the top 20 changes, add rows for new decks and remove old ones (`node tools/check.mjs` fails until every top-20 deck has a row). Then print it (headless Chrome `--print-to-pdf`) and check it still fits on two pages.
 
+## Full-game simulator
+
+`tools/ptcg-sim/` is a Rust self-play simulator on ct-engine (`setup.sh` clones it at a pinned commit and applies `wild-growth.patch`). Before trusting a matchup, check the decks' key cards against ct-engine's `TODO(engine)` notes in `ct-engine/sets/src/scripts/` and patch what's missing. Use `--samples 48` or more; report results as estimates, with turn order split and game counts.
+
 ## Merging
 
 Ian always allows merging: open a PR and merge it yourself once `node tools/check.mjs` passes.
